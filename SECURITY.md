@@ -42,5 +42,11 @@ sandbox workspaces and review outputs before copying anything into source.
 
 ## Reporting
 
-This repository is not public yet. Until it is, report security issues directly
-to the project owner through the private channel where you received access.
+Do not open a public issue for a suspected vulnerability or leaked credential.
+Use GitHub's private vulnerability-reporting form for this repository:
+
+https://github.com/mumpix/wydcode/security/advisories/new
+
+Include the affected version, reproduction steps, impact, and any suggested
+mitigation. If the report includes a credential, provide only enough of the
+value to identify it; never paste a complete live secret.

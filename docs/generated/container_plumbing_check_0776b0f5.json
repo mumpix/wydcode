@@ -145,7 +145,7 @@
         "stub-fixture-oracle-v1",
         "--force"
       ],
-      "cwd": "/home/claude/socra2",
+      "cwd": "<home>/socra2",
       "returncode": 0,
       "elapsed_ms": 237,
       "stdout_tail": "Initialized Socra config: /tmp/socra-five-step-8e40ww50/product-five-step-2102789f/.socra/config.json\nProject: /tmp/socra-five-step-8e40ww50/product-five-step-2102789f\nPackage manager: npm\nTest command: npm run test\nEndpoint: http://127.0.0.1:18080/v1 (reachable)\n",
@@ -166,7 +166,7 @@
         "--declared-file",
         "src/math.js"
       ],
-      "cwd": "/home/claude/socra2",
+      "cwd": "<home>/socra2",
       "returncode": 0,
       "elapsed_ms": 1164,
       "stdout_tail": "Created fix job: five-step-check-001\nProject: /tmp/socra-five-step-8e40ww50/product-five-step-2102789f\nJob dir: /tmp/socra-five-step-8e40ww50/product-five-step-2102789f/.socra/jobs/five-step-check-001\nPhase: paused\nRan task: task-002\nExecution mode: model_creator_json_contract_sandbox_only\nEndpoint health: ok\nSandbox artifacts: /tmp/socra-five-step-8e40ww50/product-five-step-2102789f/.socra/jobs/five-step-check-001/sandbox/tasks/task-002\nFiles written: 1\nReady tasks now: none\nMilestone runner passed: product-fix-tests\n",
@@ -186,7 +186,7 @@
         "--reviewer-name",
         "Socra Smoke"
       ],
-      "cwd": "/home/claude/socra2",
+      "cwd": "<home>/socra2",
       "returncode": 0,
       "elapsed_ms": 152,
       "stdout_tail": "# Promotion Diff: task-002\n\n## src/math.js\n\n```diff\n--- a/src/math.js\n+++ b/src/math.js\n@@ -1,3 +1,3 @@\n export function add(a, b) {\n-  return a - b;\n+  return a + b;\n }\n```\n",
@@ -208,7 +208,7 @@
         "--notes",
         "five-step check approval"
       ],
-      "cwd": "/home/claude/socra2",
+      "cwd": "<home>/socra2",
       "returncode": 0,
       "elapsed_ms": 130,
       "stdout_tail": "Promotion human authorization recorded: task-002\nAuthorized for source promotion: True\n",
@@ -226,7 +226,7 @@
         "--job-id",
         "five-step-check-001"
       ],
-      "cwd": "/home/claude/socra2",
+      "cwd": "<home>/socra2",
       "returncode": 0,
       "elapsed_ms": 129,
       "stdout_tail": "Promotion applied: task-002\nApplied files: 1\nReceipt: artifacts/tasks/task-002/promotion-apply/promotion-apply-receipt.json\n",
@@ -376,5 +376,13 @@
     }
   ],
   "final_source": "export function add(a, b) {\n  return a + b;\n}\n",
-  "workdir_retained": true
+  "workdir_retained": true,
+  "_public_redaction": {
+    "derivative_of": "docs/generated/container_plumbing_check_0776b0f5.json",
+    "original_sha256": "dc93c15df0923e43c7ba773ff1e51958b81130465acbefb8e8360c5ba544f53f",
+    "policy": "REDACTIONS.md",
+    "substitutions": [
+      "linux_home_directory"
+    ]
+  }
 }

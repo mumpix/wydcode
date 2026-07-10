@@ -95,6 +95,8 @@ def render_package_json(package_dir: Path, version: str) -> None:
             "socra_harness/**/*.py",
             "README.md",
             "SECURITY.md",
+            "NOTICE",
+            "TRADEMARKS.md",
             "pyproject.toml",
             "LICENSE",
         ],

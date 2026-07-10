@@ -278,6 +278,16 @@ This is the launch gate.
 - The npm metadata links must resolve publicly before the next public publish.
 - The two-stranger gate must pass before the launch post is published.
 
+## Source And Contributions
+
+The source is licensed under BUSL-1.1; see [LICENSE](LICENSE). The `wydcode`,
+Socra Harness, Socra, and MumpixDB names and logos are not licensed with the
+source; see [TRADEMARKS.md](TRADEMARKS.md).
+
+Security reports belong in the repository's private vulnerability-reporting
+form, not a public issue. External code contributions require the contributor
+terms described in [CONTRIBUTING.md](CONTRIBUTING.md) before merge.
+
 ## Current Limits
 
 - v1 scope inference uses path and filename signals. v1.1 will add

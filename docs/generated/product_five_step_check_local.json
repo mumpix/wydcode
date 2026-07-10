@@ -86,7 +86,7 @@
       "local workstation smoke; model already resident and warm"
     ]
   },
-  "fixture_root": "/var/folders/p5/t_ym7sk56jv4m9rp_x36r2g40000gn/T/socra-five-step-0qpny434/product-five-step-68650a6c",
+  "fixture_root": "<temporary>/socra-five-step-0qpny434/product-five-step-68650a6c",
   "job_id": "five-step-check-001",
   "task_id": "task-002",
   "steps": [
@@ -96,10 +96,10 @@
         "git",
         "init"
       ],
-      "cwd": "/var/folders/p5/t_ym7sk56jv4m9rp_x36r2g40000gn/T/socra-five-step-0qpny434/product-five-step-68650a6c",
+      "cwd": "<temporary>/socra-five-step-0qpny434/product-five-step-68650a6c",
       "returncode": 0,
       "elapsed_ms": 24,
-      "stdout_tail": "Initialized empty Git repository in /private/var/folders/p5/t_ym7sk56jv4m9rp_x36r2g40000gn/T/socra-five-step-0qpny434/product-five-step-68650a6c/.git/\n",
+      "stdout_tail": "Initialized empty Git repository in <temporary>/socra-five-step-0qpny434/product-five-step-68650a6c/.git/\n",
       "stderr_tail": ""
     },
     {
@@ -109,7 +109,7 @@
         "add",
         "."
       ],
-      "cwd": "/var/folders/p5/t_ym7sk56jv4m9rp_x36r2g40000gn/T/socra-five-step-0qpny434/product-five-step-68650a6c",
+      "cwd": "<temporary>/socra-five-step-0qpny434/product-five-step-68650a6c",
       "returncode": 0,
       "elapsed_ms": 15,
       "stdout_tail": "",
@@ -127,7 +127,7 @@
         "-m",
         "fixture"
       ],
-      "cwd": "/var/folders/p5/t_ym7sk56jv4m9rp_x36r2g40000gn/T/socra-five-step-0qpny434/product-five-step-68650a6c",
+      "cwd": "<temporary>/socra-five-step-0qpny434/product-five-step-68650a6c",
       "returncode": 0,
       "elapsed_ms": 20,
       "stdout_tail": "[main (root-commit) 69dfcd3] fixture\n 3 files changed, 20 insertions(+)\n create mode 100644 package.json\n create mode 100644 src/math.js\n create mode 100644 test/math.test.js\n",
@@ -141,7 +141,7 @@
         "socra_harness.cli",
         "init",
         "--project",
-        "/var/folders/p5/t_ym7sk56jv4m9rp_x36r2g40000gn/T/socra-five-step-0qpny434/product-five-step-68650a6c",
+        "<temporary>/socra-five-step-0qpny434/product-five-step-68650a6c",
         "--endpoint",
         "http://127.0.0.1:11439/v1",
         "--model",
@@ -151,7 +151,7 @@
       "cwd": "<workspace>/wydcode",
       "returncode": 0,
       "elapsed_ms": 93,
-      "stdout_tail": "Initialized Socra config: /private/var/folders/p5/t_ym7sk56jv4m9rp_x36r2g40000gn/T/socra-five-step-0qpny434/product-five-step-68650a6c/.socra/config.json\nProject: /private/var/folders/p5/t_ym7sk56jv4m9rp_x36r2g40000gn/T/socra-five-step-0qpny434/product-five-step-68650a6c\nPackage manager: npm\nTest command: npm run test\nEndpoint: http://127.0.0.1:11439/v1 (reachable)\n",
+      "stdout_tail": "Initialized Socra config: <temporary>/socra-five-step-0qpny434/product-five-step-68650a6c/.socra/config.json\nProject: <temporary>/socra-five-step-0qpny434/product-five-step-68650a6c\nPackage manager: npm\nTest command: npm run test\nEndpoint: http://127.0.0.1:11439/v1 (reachable)\n",
       "stderr_tail": ""
     },
     {
@@ -163,7 +163,7 @@
         "fix",
         "Fix add so it returns the sum",
         "--project",
-        "/var/folders/p5/t_ym7sk56jv4m9rp_x36r2g40000gn/T/socra-five-step-0qpny434/product-five-step-68650a6c",
+        "<temporary>/socra-five-step-0qpny434/product-five-step-68650a6c",
         "--job-id",
         "five-step-check-001",
         "--declared-file",
@@ -172,7 +172,7 @@
       "cwd": "<workspace>/wydcode",
       "returncode": 0,
       "elapsed_ms": 3707,
-      "stdout_tail": "Created fix job: five-step-check-001\nProject: /private/var/folders/p5/t_ym7sk56jv4m9rp_x36r2g40000gn/T/socra-five-step-0qpny434/product-five-step-68650a6c\nJob dir: /private/var/folders/p5/t_ym7sk56jv4m9rp_x36r2g40000gn/T/socra-five-step-0qpny434/product-five-step-68650a6c/.socra/jobs/five-step-check-001\nPhase: paused\nRan task: task-002\nExecution mode: model_creator_json_contract_sandbox_only\nEndpoint health: ok\nSandbox artifacts: /private/var/folders/p5/t_ym7sk56jv4m9rp_x36r2g40000gn/T/socra-five-step-0qpny434/product-five-step-68650a6c/.socra/jobs/five-step-check-001/sandbox/tasks/task-002\nFiles written: 1\nReady tasks now: none\nMilestone runner passed: product-fix-tests\n",
+      "stdout_tail": "Created fix job: five-step-check-001\nProject: <temporary>/socra-five-step-0qpny434/product-five-step-68650a6c\nJob dir: <temporary>/socra-five-step-0qpny434/product-five-step-68650a6c/.socra/jobs/five-step-check-001\nPhase: paused\nRan task: task-002\nExecution mode: model_creator_json_contract_sandbox_only\nEndpoint health: ok\nSandbox artifacts: <temporary>/socra-five-step-0qpny434/product-five-step-68650a6c/.socra/jobs/five-step-check-001/sandbox/tasks/task-002\nFiles written: 1\nReady tasks now: none\nMilestone runner passed: product-fix-tests\n",
       "stderr_tail": ""
     },
     {
@@ -183,7 +183,7 @@
         "socra_harness.cli",
         "review",
         "--project",
-        "/var/folders/p5/t_ym7sk56jv4m9rp_x36r2g40000gn/T/socra-five-step-0qpny434/product-five-step-68650a6c",
+        "<temporary>/socra-five-step-0qpny434/product-five-step-68650a6c",
         "--job-id",
         "five-step-check-001",
         "--reviewer-name",
@@ -203,7 +203,7 @@
         "socra_harness.cli",
         "approve",
         "--project",
-        "/var/folders/p5/t_ym7sk56jv4m9rp_x36r2g40000gn/T/socra-five-step-0qpny434/product-five-step-68650a6c",
+        "<temporary>/socra-five-step-0qpny434/product-five-step-68650a6c",
         "--job-id",
         "five-step-check-001",
         "--reviewer-name",
@@ -225,7 +225,7 @@
         "socra_harness.cli",
         "promote",
         "--project",
-        "/var/folders/p5/t_ym7sk56jv4m9rp_x36r2g40000gn/T/socra-five-step-0qpny434/product-five-step-68650a6c",
+        "<temporary>/socra-five-step-0qpny434/product-five-step-68650a6c",
         "--job-id",
         "five-step-check-001"
       ],
@@ -241,7 +241,7 @@
         "npm",
         "test"
       ],
-      "cwd": "/var/folders/p5/t_ym7sk56jv4m9rp_x36r2g40000gn/T/socra-five-step-0qpny434/product-five-step-68650a6c",
+      "cwd": "<temporary>/socra-five-step-0qpny434/product-five-step-68650a6c",
       "returncode": 0,
       "elapsed_ms": 148,
       "stdout_tail": "\n> socra-failing-node-fixture@0.0.0 test\n> node --test\n\n\u2714 add returns the arithmetic sum (0.235083ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 39.829625\n",
@@ -394,7 +394,8 @@
     "policy": "REDACTIONS.md",
     "substitutions": [
       "canonical_builder_path",
-      "home_directory"
+      "home_directory",
+      "macos_temporary_directory"
     ]
   }
 }

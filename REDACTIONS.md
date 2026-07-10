@@ -6,7 +6,7 @@ derivatives of private originals. Every changed JSON receipt embeds its
 sidecar. Redactions substitute machine paths and maintainer identifiers only.
 They do not alter outcomes, measurements, classifications, or artifact hashes.
 
-Private canonical source commit: `f45cb41c3400e28384b7829caa5512a31252f308`
+Private canonical source commit: `909465605b24dd1c26b8331ac45a67724ed4fb88`
 
 Files intentionally omitted from the public snapshot:
 
@@ -19,8 +19,9 @@ Files intentionally omitted from the public snapshot:
 | Public derivative | Original SHA-256 | Public SHA-256 | Substitutions | Provenance |
 | --- | --- | --- | --- | --- |
 | `docs/SOCRA_V1_OPEN_SOURCE_MILESTONE.md` | `7888056c01941560bdceda1a0779af53633c61ded3c412fb41be10c0add59d45` | `2b6119eb6ca35e73957a29e955cafd3248667fb6945c6bfe0d56966fa8101098` | `operator_identifier` | `docs/SOCRA_V1_OPEN_SOURCE_MILESTONE.md.redaction.json` |
+| `docs/generated/container_plumbing_check_0776b0f5.json` | `dc93c15df0923e43c7ba773ff1e51958b81130465acbefb8e8360c5ba544f53f` | `56f7fa7dd37b8cb1190e476fcae32124467f9a50d86cf8fa106cde2703364cc9` | `linux_home_directory` | `embedded` |
 | `docs/generated/npm_package_smoke_20260709.json` | `d7b1145e8c2a72fb5f7a7fd348474510fa1b8062130f21b1e3644dafa449910a` | `0cf820c1f93d7a5504e378f4194b86467b29e32f11a6545bfa7e08c2243ac5cc` | `canonical_builder_path`, `temporary_directory` | `embedded` |
-| `docs/generated/product_five_step_check_local.json` | `f9f0ecb8cd1ae35bb06b23c61913799a4ed6373be4d8a076d07fcf5363cf4da2` | `44f68ace5b0d6293744a52471e1c03cfcc4fba10a7ce1de27c94dd5fbf6ef97f` | `canonical_builder_path`, `home_directory` | `embedded` |
+| `docs/generated/product_five_step_check_local.json` | `f9f0ecb8cd1ae35bb06b23c61913799a4ed6373be4d8a076d07fcf5363cf4da2` | `c7e394cc5ae5d1461a7eb7c3fb7a9a10b3918f3026417aa76a728ea282731425` | `canonical_builder_path`, `home_directory`, `macos_temporary_directory` | `embedded` |
 | `docs/generated/readme_rehearsal_builder_machine_20260709.json` | `b019d418d02c8d1c5d333b4e879335193c72bd8e66857e4efe8fbdac9e4edb92` | `93f85585d13f4f9f366e2b88a0627e5dd8a18d5f51b45cc24d9497de7a6de50e` | `temporary_directory` | `embedded` |
 | `docs/generated/wydcode_full_loop_rehearsal_20260710.json` | `6ae43587838785bc9fced8d0937a2b4c8d72a3a308fd967bf76b784174a57016` | `be6b20563e2c688234deb782d60a8f5d8aa6f906b5b8e6d198795aa970744adc` | `temporary_directory` | `embedded` |
 | `docs/generated/wydcode_public_rehearsal_20260710.json` | `7928c5825a8e78ffc688f994a603420b670543b3f05ee451634327fb46ce05bc` | `bd5b9068ebdd21b8ecb031c62af117195ba5bd85088868bbb4907b3c0a95b3fc` | `canonical_builder_path`, `temporary_directory` | `embedded` |
