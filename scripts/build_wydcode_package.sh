@@ -12,7 +12,7 @@ tree first, then rebuild.
 USAGE
 }
 
-VERSION="0.3.3"
+VERSION="0.3.4"
 SOURCE_REF="WORKTREE"
 OUT_DIR=""
 

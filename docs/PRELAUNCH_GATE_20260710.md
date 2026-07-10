@@ -18,17 +18,15 @@ complete:
 7. Every stall is recorded verbatim, fixed in docs, and rerun with a fresh
    tester when required.
 
-Current blocker:
+Metadata remediation in progress:
 
-- `wydcode@0.3.2` npm metadata was read from `https://registry.npmjs.org/wydcode/0.3.2`
-  on 2026-07-10. It advertises:
+- `wydcode@0.3.3` advertises:
   - `repository.url = git+https://github.com/mumpix/wydcode.git`
   - `bugs.url = https://github.com/mumpix/wydcode/issues`
   - `homepage = https://mumpixdb.com/wydcode`
-- `https://github.com/mumpix/wydcode` returned 404 from both unauthenticated curl
-  and the GitHub connector in this environment.
-- `https://github.com/mumpix/wydcode/issues` returned 404.
-- `https://mumpixdb.com/wydcode` returned 404.
+- The repository and issue URLs now resolve publicly.
+- The old homepage returned HTTP 500 and is not a durable product endpoint.
+- `wydcode@0.3.4` changes `homepage` to the public GitHub repository. This item
+  remains open until the registry metadata and tarball are verified after publish.
 
-Those metadata links must resolve publicly before the next public publish or
-stranger test.
+All metadata links must resolve publicly before the stranger test.

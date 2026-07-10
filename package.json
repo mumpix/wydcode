@@ -1,10 +1,10 @@
 {
   "name": "wydcode",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "description": "Local-first code fixes staged behind hash-bound human review.",
   "license": "BUSL-1.1",
   "author": "Mumpix",
-  "homepage": "https://mumpixdb.com/wydcode",
+  "homepage": "https://github.com/mumpix/wydcode",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/mumpix/wydcode.git"

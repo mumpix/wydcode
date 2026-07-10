@@ -100,7 +100,7 @@ def render_package_json(package_dir: Path, version: str) -> None:
         ],
         "keywords": KEYWORDS,
         "repository": {"type": "git", "url": "git+https://github.com/mumpix/wydcode.git"},
-        "homepage": "https://mumpixdb.com/wydcode",
+        "homepage": "https://github.com/mumpix/wydcode",
         "bugs": {"url": "https://github.com/mumpix/wydcode/issues"},
         "publishConfig": {"access": "public"},
     }
@@ -115,6 +115,7 @@ def render_pyproject(path: Path, version: str) -> None:
         'version = "0.1.0"': f'version = "{version}"',
         'version = "0.3.2"': f'version = "{version}"',
         'version = "0.3.3"': f'version = "{version}"',
+        'version = "0.3.4"': f'version = "{version}"',
         'description = "Local-first Socra harness for wrapping any GGUF with benchmark, repair, route, and terminal UI tooling."': 'description = "Local-first long-running bug fixer with hash-bound human review."',
         'license = {text = "Proprietary"}': 'license = {text = "BUSL-1.1"}',
         'license = {text = "Apache-2.0"}': 'license = {text = "BUSL-1.1"}',
