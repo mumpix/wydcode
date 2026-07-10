@@ -1,0 +1,66 @@
+{
+  "checks": [
+    {
+      "command": "node bin/socra-harness.js --help",
+      "label": "node wrapper source-tree help",
+      "result": "exit 0; printed Python CLI help"
+    },
+    {
+      "command": "npm pack --dry-run --cache <temporary>/socra-harness-npm-cache",
+      "label": "npm pack dry-run",
+      "result": "exit 0; 83 files; no __pycache__ files included; npm_package_smoke receipt excluded to avoid self-referential tarball hash"
+    },
+    {
+      "command": "npm install -g --prefix <temporary>/socra-npm-smoke socra-harness-0.1.0.tgz",
+      "label": "tarball temp-prefix install",
+      "result": "exit 0"
+    },
+    {
+      "command": "<temporary>/socra-npm-smoke/bin/socra-harness --help",
+      "label": "installed bin help",
+      "result": "exit 0; printed Python CLI help"
+    },
+    {
+      "command": "install tarball into temp npm prefix; create separate git repo; run /prefix/bin/socra-harness init --skip-endpoint-probe --force from that repo",
+      "label": "installed bin init cwd regression",
+      "result": "exit 0; .socra/config.json written to the user repo; no .socra/config.json written inside node_modules package root"
+    }
+  ],
+  "date": "2026-07-09",
+  "fixes": [
+    {
+      "fix": "Wrapper now runs Python from process.cwd() and uses PYTHONPATH only for import resolution.",
+      "issue": "Initial npm wrapper ran Python with cwd set to the installed package root, so product commands such as init looked for git repos inside node_modules instead of the user working directory.",
+      "regression": "installed bin init cwd regression"
+    }
+  ],
+  "implementation": {
+    "bin": "bin/socra-harness.js",
+    "launcher": "Node wrapper selects SOCRA_PYTHON, python3.12, python3.11, then python3; requires Python >=3.11; runs python -m socra_harness.cli from the user current working directory with PYTHONPATH set to package root.",
+    "package_json": "package.json"
+  },
+  "package": {
+    "excluded_from_tarball": [
+      "docs/generated/npm_package_smoke_20260709.json"
+    ],
+    "name": "socra-harness",
+    "sha1": "026d2cf893e13a5985f523acf25e5775af62322b",
+    "sha256": "592476108cd12986b11364bb11268407679c09a3ed95e35a09b6786bd9b99073",
+    "size_bytes": 215216,
+    "tarball": "<workspace>/wydcode/socra-harness-0.1.0.tgz",
+    "version": "0.1.0"
+  },
+  "publish_note": "This receipt verifies local npm packaging only. It does not publish to npm and does not reserve the package name.",
+  "receipt_scope": "npm_package_smoke",
+  "schema_version": 1,
+  "status": "passed_after_cwd_fix",
+  "_public_redaction": {
+    "derivative_of": "docs/generated/npm_package_smoke_20260709.json",
+    "original_sha256": "d7b1145e8c2a72fb5f7a7fd348474510fa1b8062130f21b1e3644dafa449910a",
+    "policy": "REDACTIONS.md",
+    "substitutions": [
+      "canonical_builder_path",
+      "temporary_directory"
+    ]
+  }
+}

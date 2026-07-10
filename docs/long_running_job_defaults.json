@@ -1,0 +1,396 @@
+{
+  "version": 1,
+  "job_root": ".socra/jobs",
+  "default_mode": "sandbox",
+  "max_agent_loop_passes_per_task": 3,
+  "max_tasks_per_job": 50,
+  "checkpoint_after_each_task": true,
+  "task_granularity_rule": "one_creator_turn_declared_file_set",
+  "if_task_exceeds_one_creator_turn": "planning_failure_split_task",
+  "planner_policy": {
+    "plan_to": "task_granularity_rule",
+    "preregistered_task_count_is": "reference_not_target",
+    "if_actual_count_differs_from_preregistered": "emit_plan_count_delta_recorded_event",
+    "forbidden": "padding_or_merging_tasks_to_match_expected_count"
+  },
+  "scheduler": {
+    "plan_is_dag": true,
+    "selection": "next_ready_task_lowest_available_risk_tier",
+    "ready_when": ["dependencies_passed_or_skipped", "status_pending"],
+    "on_max_attempts": "task_blocked_emit_event_replan"
+  },
+  "task_required_fields": [
+    "id",
+    "description",
+    "acceptance",
+    "risk_tier",
+    "status",
+    "depends_on",
+    "declared_files",
+    "attempt_count",
+    "produced_artifacts"
+  ],
+  "task_statuses": [
+    "pending",
+    "running",
+    "passed",
+    "failed",
+    "blocked",
+    "skipped"
+  ],
+  "runtime_effective_states": [
+    "planning",
+    "executing",
+    "reviewing",
+    "running",
+    "promoting",
+    "done",
+    "paused",
+    "blocked",
+    "failed"
+  ],
+  "context_budget": {
+    "include": [
+      "active_task_spec",
+      "handoff_md",
+      "declared_task_files",
+      "last_relevant_task_events",
+      "current_attempt_reviewer_runner_notes"
+    ],
+    "exclude_by_default": [
+      "full_agent_loop_jsonl",
+      "full_events_jsonl",
+      "undeclared_project_files"
+    ],
+    "if_more_context_needed": "planner_updates_declared_files_or_splits_task"
+  },
+  "resume_source_of_truth": "events_jsonl",
+  "checkpoint_role": "acceleration_cache",
+  "event_schema_version": 1,
+  "event_required_fields": [
+    "schema_version",
+    "seq",
+    "event_id",
+    "timestamp",
+    "job_id",
+    "type",
+    "payload"
+  ],
+  "event_ordering": "monotonic_seq",
+  "timestamp_ordering_allowed": false,
+  "event_id_policy": "derived_from_seq_monotonic_within_job",
+  "planner_event_policy": {
+    "task_events": "one_task_added_event_per_task",
+    "commit_event": "plan_committed_with_canonical_immutable_task_spec_hash",
+    "task_hash_excludes": ["status", "attempt_count", "produced_artifacts"],
+    "replan_event": "plan_revised_then_fresh_task_added_events",
+    "plan_json_role": "materialized_view_not_source_of_truth"
+  },
+  "creator_event_policy": {
+    "config_event": "creator_configured",
+    "config_required_before_first_task": true,
+    "config_fields": ["model_alias", "model", "expected_served_model_id", "endpoint", "backend", "temperature", "context_budget_tokens", "max_output_tokens", "hosted_fallback"],
+    "preflight_event": "creator_endpoint_health_checked",
+    "preflight_requires": ["endpoint_live", "exact_served_model_id_match"],
+    "output_contract": {
+      "format": "json_object",
+      "schema": {
+        "files": [{"path": "relative/path", "content_lines": ["full replacement file content line 1", "line 2"]}],
+        "notes": "short implementation notes"
+      },
+      "content_string_also_accepted": true,
+      "content_lines_preferred_for_multiline_code": true,
+      "single_declared_file_raw_code_output_allowed": true,
+      "full_file_contents_required": true,
+      "diffs_allowed": false,
+      "markdown_json_fences_stripped_before_parse": true,
+      "project_conventions_required": true,
+      "javascript_module_system_rule": "read package.json type; when type=module, prompt Creator to use ESM import/export with explicit .js relative import extensions and forbid require/module.exports",
+      "single_declared_file_raw_code_recovery": {
+        "enabled": true,
+        "event": "creator_output_repaired",
+        "requires_exactly_one_declared_file": true,
+        "path_guessing_allowed": false
+      },
+      "json_contract_task_shape_limit": {
+        "max_declared_files": 2,
+        "source_events": ["task-018", "task-018a", "task-018b", "task-018c"],
+        "policy": "three-file JSON contracts are blocked for this serving/model configuration and must be split or converted to single-file raw mode"
+      }
+    },
+    "large_context_json_policy": {
+      "source_events": ["large_context_json_diagnostic_started", "large_context_json_diagnostic_completed", "large_context_json_policy_decided"],
+      "context_window_tokens": 32768,
+      "limit_type": "current_serving_window_not_native_model_limit",
+      "monolithic_full_file_json": "unsupported_when_prompt_leaves_insufficient_output_headroom",
+      "planner_default": "prefer_module_sized_declared_files",
+      "when_declared_files_include_large_monolith": "split_task_or_use_single_file_mode_with_regression_surface_checks",
+      "larger_context_experiment_knobs": ["larger_ctx_size", "--cache-type-k q8_0", "--cache-type-v q8_0", "prompt_context_pruning"],
+      "evidence_from_mumpix_admin_stress_v1": {
+        "four_file_server_shape": "prompt_exceeded_context_window_before_generation",
+        "two_file_server_artifact_shape": "fit_prompt_but_finished_length_at_context_limit_and_malformed_json",
+        "module_sized_two_file_shape": "json_contract_passed"
+      }
+    },
+    "start_event": "task_started",
+    "request_event": "creator_request_written",
+    "output_event": "creator_output_received",
+    "artifact_event": "task_artifacts",
+    "artifact_hashes_required": true,
+    "artifact_fields": ["output_mode", "sandbox_path", "path", "sha256", "bytes", "lines"],
+    "sandbox_write_policy": "atomic_stage_validate_then_rename",
+    "declared_file_boundary_event": "declared_file_violation",
+    "outside_declared_files": "hard_fail_task_and_replan",
+    "do_not_auto_expand_declared_files_after_creator_output": true,
+    "failure_attribution": [
+      "creator_output_malformed",
+      "declared_file_violation",
+      "review_failed",
+      "creator_call_failed"
+    ],
+    "raw_mode_requires_syntax_review_for": [".js", ".jsx", ".ts", ".tsx"]
+  },
+  "event_log_integrity": {
+    "append_policy": "write_one_json_line_flush_fsync",
+    "torn_final_line_policy": "drop_incomplete_tail_warn_and_replay_previous_complete_event",
+    "invalid_middle_line_policy": "hard_fail",
+    "single_writer_lock": ".lock",
+    "lock_payload": ["pid", "created_at"],
+    "stale_lock_policy": "remove_only_if_pid_not_alive_or_stale"
+  },
+  "checkpoint_validation": {
+    "on_resume": true,
+    "if_checkpoint_disagrees_with_replay": "trust_replayed_events_mark_checkpoint_stale",
+    "if_event_schema_unknown": "fail_schema_migration_required"
+  },
+  "handoff_policy": {
+    "regenerate_on_each_checkpoint": true,
+    "append_only": false,
+    "purpose": "compact_resume_context"
+  },
+  "checkpoint_semantics": {
+    "when": "after_task_passes_reviewer_and_runner",
+    "never_mid_task": true,
+    "resume_from": "last_passed_task_checkpoint",
+    "on_crashed_task": "rerun_from_clean_sandbox_state",
+    "contents": [
+      "sandbox_git_commit_or_source_manifest",
+      "job_json_snapshot",
+      "plan_json_snapshot",
+      "handoff_md",
+      "produced_artifact_manifest"
+    ]
+  },
+  "review_gates": {
+    "per_task_reviewer": [
+      "cheap_static_checks",
+      "syntax_checks",
+      "file_existence",
+      "import_sanity",
+      "declared_file_boundary",
+      "raw_mode_js_ts_syntax"
+    ],
+    "per_milestone_runner": [
+      "tests",
+      "build",
+      "preview_smoke",
+      "health_checks",
+      "partial_smoke_task_reverification"
+    ],
+    "promotion_requires": ["reviewer_pass", "runner_pass"],
+    "milestone_review_levels": {
+      "static_gate_only": {"promotion_grade": false},
+      "build_gate": {"promotion_grade": true},
+      "preview_gate": {"promotion_grade": true}
+    },
+    "partial_smoke_policy": {
+      "may_unblock_scheduler": true,
+      "promotion_grade": false,
+      "milestone_runner_failure": "partial_smoke_tasks_require_reverification",
+      "requires_explicit_reverification_event": true,
+      "reverification_event": "task_reverified",
+      "criterion_statuses": ["pass", "fail", "not_checked"],
+      "clears_partial_smoke_only_when_all_criteria_pass": true
+    },
+    "sandbox_dependency_preparation": {
+      "event": "sandbox_env_prepared",
+      "modes": ["none", "npm-ci", "npm-install"],
+      "records": ["package_json_hash", "lockfile_hash", "returncode", "node_modules_exists"],
+      "purpose": "avoid depending on stale real-project node_modules for build/preview gates"
+    }
+  },
+  "promotion_semantics": {
+    "atomic_per_file": true,
+    "single_filesystem_transaction": false,
+    "partial_promotion_allowed": false,
+    "partial_write_failure_semantics": {
+      "policy": "partial promotion is not allowed as a final state",
+      "on_mid_apply_failure": "record applied subset, attempt rollback from rollback content snapshot, emit promotion_failed with rollback result",
+      "success_requires": ["all_preimage_hash_checks_pass", "all_post_write_hash_checks_pass"]
+    },
+    "human_source_promotion_authorization": {
+      "required": true,
+      "required_event": "promotion_human_authorized",
+      "required_field": "human_source_promotion_authorized",
+      "requires_prior_event": "promotion_diff_presented",
+      "requires_separate_invocation_from_presentation": true,
+      "ai_review_scope": "prescreen_only",
+      "policy": "AI-reviewed diffs can prepare a bundle, but only human authorization tied to a presented artifact hash can authorize real project writes."
+    },
+    "diff_presentation": {
+      "event": "promotion_diff_presented",
+      "records": ["artifact_path", "artifact_hash", "presentation_method", "rendered_line_count", "process_exit_status", "elapsed_ms", "displayed_hash_matched_approval_target"],
+      "purpose": "prove the approver was presented the same artifact hash that promotion will apply; it does not prove comprehension"
+    },
+    "human_review_attestation": {
+      "event": "promotion_human_review_attested",
+      "required": false,
+      "scope": "self_declared_review_claim"
+    },
+    "dependency_vulnerability_policy": {
+      "source_event": "sandbox_env_prepared",
+      "critical": "block_promotion",
+      "high": "block_promotion",
+      "moderate": "record_in_promotion_event",
+      "low": "record_in_promotion_event",
+      "unknown_or_unparsed": "record_and_require_manual_decision"
+    },
+    "steps": [
+      "create_rollback_patch_or_restore_manifest",
+      "present_exact_diff_artifact",
+      "record_human_source_promotion_authorization",
+      "optionally_record_human_review_attestation",
+      "apply_milestone_patch_bundle",
+      "rerun_promotion_gate",
+      "rollback_all_files_on_failure",
+      "emit_promotion_event"
+    ]
+  },
+  "latency_optimization_policy": {
+    "route_level_skip": {
+      "status": "production_design_principle",
+      "metric": "route_hit_wall_ms_vs_creator_call_ms",
+      "claim": "the fastest generated token is the token skipped by governed replay",
+      "must_preserve": ["route_scope", "suppression", "zero_regression"]
+    },
+    "prompt_layout": {
+      "current": "stable_prefix_v1_system_handoff_files_task_feedback",
+      "reason": "system contract, handoff, and declared files are more cacheable than task and retry feedback",
+      "event_fields": ["prompt_layout", "creator_call_ms", "task_wall_ms", "usage"]
+    },
+    "llama_cpp_lookup_speculation": {
+      "status": "experiment_only",
+      "supported_server_flag_family": "--spec-type ngram-cache|ngram-simple|ngram-map-k|ngram-map-k4v|ngram-mod",
+      "promotion_requires": ["lower_non_route_wall_clock_latency", "same_outputs_or_same_acceptance", "streaming_unchanged", "route_replay_unchanged"]
+    },
+    "grammar_constrained_json": {
+      "status": "planned",
+      "goal": "turn malformed Creator JSON retries into impossible states",
+      "metric": "creator_output_malformed_rate_before_after"
+    },
+    "ios_tiered_runtime": {
+      "principle": "recognition_and_retrieval_on_device_generation_tiered",
+      "phone_scope": ["shape_lookup", "mumpixdb_recall", "small_verifier"],
+      "not_phone_scope": ["ornith_35b_creator_generation"]
+    }
+  },
+  "network_default": false,
+  "installs_default": false,
+  "command_workspace": ".socra/run-sandbox/command-workspace",
+  "phases": [
+    "created",
+    "planning",
+    "executing_task",
+    "reviewing",
+    "running",
+    "repairing",
+    "awaiting_approval",
+    "promoting",
+    "complete",
+    "failed",
+    "paused"
+  ],
+  "risk_levels": [
+    {
+      "level": 0,
+      "name": "read_only_plan",
+      "allowed": ["scan", "plan", "summarize"],
+      "requires_approval": false
+    },
+    {
+      "level": 1,
+      "name": "low_risk_edits",
+      "allowed": ["source_edits", "docs", "static_files"],
+      "requires_approval": false
+    },
+    {
+      "level": 2,
+      "name": "multi_file_feature",
+      "allowed": ["multi_file_edits", "feature_slices"],
+      "requires_approval": false,
+      "gate": ["reviewer_pass", "runner_pass"]
+    },
+    {
+      "level": 3,
+      "name": "sandbox_dependencies",
+      "allowed": ["download", "install", "git_clone"],
+      "requires_flags": ["allow_sandbox_network", "allow_sandbox_installs"]
+    },
+    {
+      "level": 4,
+      "name": "sandbox_project_commands",
+      "allowed": ["test", "build", "run_preview"],
+      "gate": ["captured_logs", "sandbox_only"]
+    },
+    {
+      "level": 5,
+      "name": "promote_to_project",
+      "allowed": ["apply_patch_to_project", "direct_write"],
+      "requires_approval": true
+    }
+  ],
+  "artifacts": [
+    "job.json",
+    "plan.json",
+    "events.jsonl",
+    "agent-loop.jsonl",
+    "handoff.md",
+    "patches/",
+    "sandbox/",
+    "checkpoints/"
+  ],
+  "stop_rules": [
+    "all_tasks_complete",
+    "max_repair_attempts_exceeded",
+    "approval_required",
+    "sandbox_permission_missing",
+    "user_paused",
+    "time_or_disk_budget_reached"
+  ],
+  "failure_demotion_policy": [
+    {
+      "from": "reviewer_failure",
+      "risk_levels": [1, 2],
+      "action": "same_task_creator_repair"
+    },
+    {
+      "from": "runner_failure",
+      "risk_levels": [2],
+      "action": "same_task_creator_repair_with_runner_logs"
+    },
+    {
+      "from": "runner_failure",
+      "risk_levels": [3, 4],
+      "action": "demote_to_planning_when_structural"
+    },
+    {
+      "from": "repeated_level_3_or_4_failure",
+      "action": "awaiting_approval_with_logs"
+    },
+    {
+      "from": "promotion_failure",
+      "risk_levels": [5],
+      "action": "halt_until_user_approval"
+    }
+  ]
+}

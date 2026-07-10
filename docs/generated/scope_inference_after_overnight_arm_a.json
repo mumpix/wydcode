@@ -1,0 +1,97 @@
+{
+  "after_declared_files": [
+    "src/plugin/updateLocale/index.js"
+  ],
+  "before_declared_files": [
+    "src/index.js"
+  ],
+  "before_label": "bad_fix_gate_red_wrong_scope",
+  "before_receipt": "docs/generated/overnight_real_repo_run_v1_result.json",
+  "events": {
+    "creator_output_received": {
+      "content_chars": 690,
+      "content_sha256": "03fb8b0b23f61923cc4201d2feec5daebda30f31cd29a3c3a22182dbf6e371b2",
+      "creator_call_ms": 7061,
+      "finish_reason": "stop",
+      "json_mode": false,
+      "parser_repair": {
+        "applied": true,
+        "types": [
+          "single_declared_file_raw_code_output_wrapped_as_json"
+        ]
+      },
+      "parser_repair_applied": true,
+      "path": "artifacts/tasks/task-002/creator-response.json",
+      "prompt_layout": "stable_prefix_v1_system_handoff_files_task_feedback",
+      "reasoning_chars": 0,
+      "request_max_tokens": 8192,
+      "request_model": "qwen2.5-coder:14b",
+      "request_temperature": 0.2,
+      "response_model": "qwen2.5-coder:14b",
+      "sha256": "3d027fb514340be59ff732e1d3885a7edb3aa71cda36ab76c05fe59f8e29c3d7",
+      "task_id": "task-002",
+      "usage": {
+        "completion_tokens": 158,
+        "prompt_tokens": 809,
+        "total_tokens": 967
+      }
+    },
+    "milestone_runner_passed": {
+      "command": "bash -lc 'TZ=UTC npx jest test/plugin/updateLocale.test.js --coverage=false'",
+      "dependency_prep": "none",
+      "manifest_after_command": {
+        "package-lock.json": {
+          "bytes": 1519263,
+          "sha256": "1783e00988501abda97d21864457e420d876053beb2cb2335cdfa96806c636cd"
+        },
+        "package.json": {
+          "bytes": 2646,
+          "sha256": "9e492ed7fdc7be4298cf302401992d331cf0a9766396fcfdef1eb8cf4f93a47b"
+        }
+      },
+      "milestone_id": "product-fix-tests",
+      "overlay_dir": "sandbox/milestones/product-fix-tests/project",
+      "overlays_count": 1,
+      "promotion_grade": false,
+      "returncode": 0,
+      "review_level": "static_gate_only",
+      "stderr": "sandbox/milestones/product-fix-tests/logs/stderr.log",
+      "stdout": "sandbox/milestones/product-fix-tests/logs/stdout.log"
+    },
+    "task_passed": {
+      "acceptance": [
+        "Creator produces a sandbox patch within the declared file set",
+        "Repository test command passes in the staged overlay"
+      ],
+      "creator_call_ms": 7061,
+      "notes": "Creator output parsed or safely repaired, stayed within declared files, passed reviewer checks, and was written atomically to the job sandbox. No project source promotion was performed.",
+      "output_mode": "single_file_raw_code",
+      "parser_repair": {
+        "applied": true,
+        "types": [
+          "single_declared_file_raw_code_output_wrapped_as_json"
+        ]
+      },
+      "parser_repair_applied": true,
+      "prompt_layout": "stable_prefix_v1_system_handoff_files_task_feedback",
+      "review_level": "static_syntax",
+      "sandbox_dir": "sandbox/tasks/task-002",
+      "task_id": "task-002",
+      "task_wall_ms": 7132
+    }
+  },
+  "goal": "Using the UpdateLocale plugin, updating a single value inside a nested locale value wipes out the siblings. Example: dayjs.updateLocale('de', { formats: { L: 'D.M.YYYY' } }) removes the other formats (LL, LLL, ...). Partial updates should deep-merge nested locale objects instead of replacing them.",
+  "heldout_diagnostics_without_promotion": {
+    "failure_excerpt": "    \u2713 Return value\n    \u2713 Update build-in en locale\n    \u2713 Update imported zh-cn locale (1ms)\n    \u2713 Update invalid date string (3ms)\n  Socra held-out updateLocale probes after scope inference fix\n    \u2715 hidden: nested partial update preserves siblings but arrays replace (1ms)\n    \u2713 novel: LT update preserves L, LL, and LLL\n\n  \u25cf Socra held-out updateLocale probes after scope inference fix \u203a hidden: nested partial update preserves siblings but arrays replace\n\n    expect(received).toEqual(expected)\n    \n    Expected value to equal:\n      [\"new-0\", \"new-1\"]\n    Received:\n      [\"new-0\", \"new-1\", \"old-2\"]\n    \n    Difference:\n    \n    - Expected\n    + Received\n    \n      Array [\n        \"new-0\",\n        \"new-1\",\n    +   \"old-2\",\n      ]\n\n      104 |     expect(dayjs.Ls.socraProbe.formats.LL).toBe('old-LL')\n      105 |     expect(dayjs.Ls.socraProbe.formats.LLL).toBe('old-LLL')\n    > 106 |     expect(dayjs.Ls.socraProbe.months).toEqual(['new-0', 'new-1'])\n      107 |   })\n      108 |\n      109 |   it('novel: LT update preserves L, LL, and LLL', () => {\n      \n      at Object.<anonymous> (test/plugin/updateLocale.test.js:106:40)\n\nTest Suites: 1 failed, 1 total\nTests:       1 failed, 6 passed, 7 total\nSnapshots:   0 total\nTime:        0.433s, estimated 1s\nRan all test suites matching /test\\/plugin\\/updateLocale.test.js/i.",
+    "rc": 1,
+    "result": "failed_array_replacement_probe_novel_format_probe_passed",
+    "stderr_sha256": "2b6658755952a97215db7bef4fdf4ce3935bdeb50f58494e9f6cd0717809e2e7",
+    "stdout_sha256": "5de1fc26fa398c69c651fe8b188057b83405b75ed1303ef3105ef5cc62a40606"
+  },
+  "mechanism": "deterministic filename/path-token matching against bug description, with toy single-file fallback and fail-closed ambiguity handling",
+  "quality_boundary": "Scope inference is fixed for this goal; model fix quality is not fixed. The no-declared-file rerun produced the same generic recursive merge defect family as Arm B.",
+  "real_tree_modified": false,
+  "receipt_scope": "scope_inference_after_overnight_arm_a",
+  "schema_version": 1,
+  "status": "scope_fixed_focused_gate_green_heldout_rejects_patch"
+}

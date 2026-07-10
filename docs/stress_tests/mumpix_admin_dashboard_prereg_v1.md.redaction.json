@@ -1,0 +1,9 @@
+{
+  "receipt_type": "public_redaction_provenance",
+  "derivative_of": "docs/stress_tests/mumpix_admin_dashboard_prereg_v1.md",
+  "original_sha256": "ee96190b045dad7a1870780079e578795593a570adc1c335e92ac83a63ab8a3c",
+  "policy": "REDACTIONS.md",
+  "substitutions": [
+    "workspace_path"
+  ]
+}

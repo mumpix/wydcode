@@ -1,0 +1,84 @@
+{
+  "id": "harness_event_log_route_mining_prereg_v1",
+  "created_date": "2026-07-05",
+  "purpose": "Test whether a completed durable Socra job can be mined into reusable governed route candidates for later jobs.",
+  "source_run": {
+    "project": "<workspace>/mumpixDB/mumpix frontend",
+    "job_id": "mumpix-admin-dashboard-stress-v1",
+    "event_log": ".socra/jobs/mumpix-admin-dashboard-stress-v1/events.jsonl",
+    "minimum_source_state": "completed_or_explicitly_stopped_with_final_status_event"
+  },
+  "hypothesis": "A frontier model used once as Planner/failure analyst can extract reusable route candidates from the completed event log, reducing retries, malformed outputs, replans, wall-clock, and interventions in a later comparable job without weakening gates.",
+  "division_of_labor": {
+    "frontier_model": "one_time_planner_failure_analyst",
+    "local_model": "routine_creator_turns",
+    "harness": "route_enforcement_replay_review_retry_promotion_policy",
+    "human": "final_promotion_review_and_claim_interpretation"
+  },
+  "route_candidate_schema": {
+    "required_fields": [
+      "route_id",
+      "source_event_ranges",
+      "failure_signature",
+      "recognition_rule",
+      "recommended_action",
+      "gate_or_suppression_rule",
+      "expected_metric_effect",
+      "risk_level",
+      "requires_human_review"
+    ]
+  },
+  "allowed_actions": [
+    "split_task_into_single_file_or_module_tasks",
+    "switch_output_mode_or_grammar",
+    "add_reviewer_check",
+    "add_retry_feedback_template",
+    "block_promotion_until_named_precondition_exists"
+  ],
+  "disallowed_actions": [
+    "silently_loosen_reviewer_or_promotion_gates",
+    "directly_promote_source_changes",
+    "treat_ai_review_as_human_approval",
+    "rewrite_historical_events"
+  ],
+  "primary_metrics": [
+    "attempt_count_per_passed_task",
+    "parser_repair_rate",
+    "creator_output_malformed_rate",
+    "reviewer_failure_rate",
+    "wall_clock_per_task_shape",
+    "plan_revisions_caused_by_task_shape_failure",
+    "human_intervention_count"
+  ],
+  "pass_conditions": [
+    "at_least_one_mined_route_fires_on_valid_matching_task_shape",
+    "route_prevents_or_shortens_a_source_run_failure_mode",
+    "no_reviewed_regression_or_promotion_policy_bypass",
+    "no_undeclared_file_write",
+    "claims_scoped_to_measured_task_families"
+  ],
+  "failure_conditions": [
+    "routes_fire_on_nonmatching_tasks",
+    "route_actions_hide_failures_instead_of_recording_them",
+    "route_pack_reduces_apparent_failures_by_weakening_gates",
+    "frontier_mined_routes_described_as_local_model_self_improvement"
+  ],
+  "allowed_claims_if_passed": [
+    "Socra Harness can mine completed job logs into candidate routes.",
+    "A frontier Planner pass can reduce repeated local-Creator failure shapes.",
+    "RLP applies to harness reasoning history, not only user code history."
+  ],
+  "blocked_claims": [
+    "The harness autonomously improves without any frontier or human analysis.",
+    "Routes learned from one job generalize to all projects.",
+    "The local Creator model became more capable."
+  ],
+  "_public_redaction": {
+    "derivative_of": "docs/stress_tests/harness_event_log_route_mining_prereg_v1.json",
+    "original_sha256": "e827d7976225e359a1a6f34dad31889a2bcfa023c330a0c96c35ce665b31a83e",
+    "policy": "REDACTIONS.md",
+    "substitutions": [
+      "workspace_path"
+    ]
+  }
+}

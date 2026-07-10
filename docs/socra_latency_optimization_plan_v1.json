@@ -1,0 +1,117 @@
+{
+  "version": 1,
+  "status": "measurement_ready",
+  "principle": "routes_skip_generation; speculation_only_accelerates_generation_that_remains",
+  "prompt_layout": "stable_prefix_v1_system_handoff_files_task_feedback",
+  "levers": [
+    {
+      "id": "route_level_skip",
+      "rank": 1,
+      "scope": "production_route_replay",
+      "primary_metric": "route_hit_wall_ms_vs_creator_call_ms",
+      "promotion_boundary": "already_production_when_governed_route_scope_and_suppression_hold"
+    },
+    {
+      "id": "llama_cpp_ngram_lookup_speculation",
+      "rank": 2,
+      "scope": "experiment_only_non_route_generation",
+      "server_flags": [
+        "--spec-type ngram-cache",
+        "--spec-type ngram-simple",
+        "--spec-type ngram-map-k",
+        "--spec-type ngram-map-k4v",
+        "--spec-type ngram-mod"
+      ],
+      "primary_metric": "non_route_creator_call_ms_before_after",
+      "experiment_rule": "same_task_shape_ab_test_before_enabling_for_job_stream",
+      "mid_run_policy": "do_not_enable_mid_stream_when_measuring_task_throughput",
+      "promotion_requires": [
+        "lower_non_route_wall_clock_latency",
+        "same_acceptance_or_better",
+        "route_replay_unchanged",
+        "streaming_unchanged",
+        "local_first_counters_clean"
+      ]
+    },
+    {
+      "id": "prefix_kv_cache_discipline",
+      "rank": 3,
+      "scope": "creator_prompt_layout",
+      "current_layout": "system_then_handoff_then_declared_files_then_task_then_retry_feedback",
+      "event_fields": [
+        "prompt_layout",
+        "creator_call_ms",
+        "task_wall_ms",
+        "usage.prompt_tokens",
+        "usage.completion_tokens",
+        "reasoning_chars"
+      ]
+    },
+    {
+      "id": "grammar_constrained_json",
+      "rank": 4,
+      "scope": "creator_json_contract",
+      "status": "planned",
+      "primary_metric": "creator_output_malformed_rate_before_after",
+      "promotion_requires": [
+        "declared_file_boundary_still_enforced",
+        "multi_file_json_validity_improves",
+        "no_loss_of_content_lines_support"
+      ]
+    },
+    {
+      "id": "ios_tiered_runtime",
+      "rank": 5,
+      "scope": "deployment_architecture",
+      "phone_native": [
+        "shape_lookup",
+        "mumpixdb_recall",
+        "route_suppression",
+        "small_verifier"
+      ],
+      "tiered_generation": [
+        "mac_creator_model",
+        "jetson_creator_model",
+        "other_local_host_creator_model"
+      ],
+      "non_claim": "ornith_35b_runs_on_iphone"
+    }
+  ],
+  "job_event_metrics": [
+    "creator_call_ms",
+    "task_wall_ms",
+    "prompt_layout",
+    "usage",
+    "content_chars",
+    "reasoning_chars",
+    "finish_reason",
+    "output_mode",
+    "review_level"
+  ],
+  "context_window_findings": {
+    "current_serving_ctx_tokens": 32768,
+    "native_model_context_note": "Ornith reports a larger trained/native context, but current serving window is the operational limit.",
+    "mumpix_admin_dashboard_stress_v1": {
+      "four_file_server_decomposition": {
+        "prompt_tokens": 34980,
+        "result": "prompt_exceeded_current_serving_context_before_generation"
+      },
+      "two_file_server_artifact": {
+        "prompt_tokens": 28947,
+        "total_tokens": 32768,
+        "finish_reason": "length",
+        "result": "output_truncated_at_current_serving_context"
+      },
+      "module_sized_tasks": {
+        "result": "json_contract_passed"
+      }
+    },
+    "planner_policy": "prefer_module_sized_declared_files_at_32k",
+    "future_knobs": [
+      "larger_ctx_size_when_memory_allows",
+      "--cache-type-k q8_0",
+      "--cache-type-v q8_0",
+      "prompt_context_pruning"
+    ]
+  }
+}

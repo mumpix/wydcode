@@ -1,0 +1,9 @@
+{
+  "receipt_type": "public_redaction_provenance",
+  "derivative_of": "docs/preregistrations/overnight_real_repo_run_v1.md",
+  "original_sha256": "6226addc0ebd6afc7414dbbbb7ca08fe3928c279b39e9b5f9c03c0da7e22d23e",
+  "policy": "REDACTIONS.md",
+  "substitutions": [
+    "operator_identifier"
+  ]
+}

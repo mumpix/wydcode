@@ -1,0 +1,80 @@
+{
+  "receipt_type": "readme_rehearsal_public_package_full_loop",
+  "scope": "wydcode_full_fixture_loop_generated_tarball",
+  "date": "2026-07-10",
+  "package": {
+    "name": "wydcode",
+    "version": "0.3.1",
+    "source": "<temporary>/wydcode-generated-check2/wydcode-0.3.1.tgz"
+  },
+  "model": {
+    "endpoint": "http://127.0.0.1:11439/v1",
+    "model": "ornith-1.0-35b-Q6_K.gguf"
+  },
+  "workdir": "<temporary>/wydcode-full-loop.mH8h1U/repo",
+  "steps": [
+    {
+      "label": "install generated tarball",
+      "command": "npm install <temporary>/wydcode-generated-check2/wydcode-0.3.1.tgz",
+      "result": "pass"
+    },
+    {
+      "label": "wydcode init",
+      "command": "wydcode init --endpoint http://127.0.0.1:11439/v1 --model ornith-1.0-35b-Q6_K.gguf --force",
+      "result": "pass",
+      "observed": [
+        "Initialized Socra config in the user repo",
+        "Package manager: npm",
+        "Test command: npm run test",
+        "Endpoint: http://127.0.0.1:11439/v1 (reachable)"
+      ]
+    },
+    {
+      "label": "wydcode fix",
+      "command": "wydcode fix 'Fix add so it returns the sum' --declared-file src/math.js",
+      "result": "pass",
+      "observed": [
+        "Ran task: task-002",
+        "Execution mode: model_creator_json_contract_sandbox_only",
+        "Endpoint health: ok",
+        "Files written: 1",
+        "Milestone runner passed: product-fix-tests"
+      ]
+    },
+    {
+      "label": "wydcode review",
+      "command": "wydcode review",
+      "result": "pass",
+      "observed_diff": "src/math.js changed from `return a - b` to `return a + b`"
+    },
+    {
+      "label": "wydcode approve",
+      "command": "wydcode approve --reviewer-name 'Wydcode Rehearsal'",
+      "result": "pass",
+      "observed": "Promotion human authorization recorded: task-002"
+    },
+    {
+      "label": "wydcode promote",
+      "command": "wydcode promote",
+      "result": "pass",
+      "observed": [
+        "Promotion applied: task-002",
+        "Applied files: 1"
+      ]
+    },
+    {
+      "label": "real tree test",
+      "command": "npm test",
+      "result": "pass"
+    }
+  ],
+  "conclusion": "The public command identity, wydcode, completed the full five-step fixture loop through a generated npm tarball: init, fix, review, approve, promote, and real-tree tests green.",
+  "_public_redaction": {
+    "derivative_of": "docs/generated/wydcode_full_loop_rehearsal_20260710.json",
+    "original_sha256": "6ae43587838785bc9fced8d0937a2b4c8d72a3a308fd967bf76b784174a57016",
+    "policy": "REDACTIONS.md",
+    "substitutions": [
+      "temporary_directory"
+    ]
+  }
+}

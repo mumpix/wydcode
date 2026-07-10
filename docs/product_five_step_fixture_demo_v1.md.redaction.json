@@ -1,0 +1,9 @@
+{
+  "receipt_type": "public_redaction_provenance",
+  "derivative_of": "docs/product_five_step_fixture_demo_v1.md",
+  "original_sha256": "ad85f19c2be1d872c58e7c74f37277792b55ed39a9782e610a4ff3398f396e70",
+  "policy": "REDACTIONS.md",
+  "substitutions": [
+    "temporary_directory"
+  ]
+}

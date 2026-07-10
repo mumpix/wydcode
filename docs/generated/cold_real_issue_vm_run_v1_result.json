@@ -1,0 +1,94 @@
+{
+  "arm_a": {
+    "job_created": false,
+    "label": "scope_fail_closed_acceptable",
+    "mode": "no_declared_file",
+    "real_tree_writes": false,
+    "returncode": 1,
+    "stderr": "Cannot determine a safe source file scope from the bug description. Pass --declared-file path/to/file."
+  },
+  "arm_b": {
+    "content_chars": 1511,
+    "creator_call_ms": 89801,
+    "declared_files": [
+      "lib/yargs-parser.ts"
+    ],
+    "event_count": 16,
+    "failure_subtype": "not_a_patch",
+    "failure_subtype_definition": "Model output was advisory prose/workaround text rather than a source patch; static syntax review rejected it before tests or promotion.",
+    "failure_type": "gate_failed",
+    "finish_reason": "stop",
+    "fix_stdout_excerpt": "Created fix job: cold-real-issue-v1-arm-b\nProject: /tmp/socra-cold-real-issue-v1/yargs-parser\nJob dir: /tmp/socra-cold-real-issue-v1/yargs-parser/.socra/jobs/cold-real-issue-v1-arm-b\nPhase: paused\nFailed task: task-002\nReason: review_failed\nlib/yargs-parser.ts syntax check failed: Missing semicolon. (1:2)",
+    "label": "bad_fix_gate_red_static_review",
+    "mode": "declared_file",
+    "model_output_first_line": "To address the issue you're experiencing with the `coerce` function in yargs-parser, it's important to understand how the `type` and `coerce` options interact. The `type` option specifies the expected type of the argument before any coercion is applied, while the `coerce` function allows you to transform the value after it has been parsed.",
+    "model_output_summary": "The response explained that the user should change the option type to string, and Socra treated it as raw content for the declared file. Static syntax review rejected it before tests.",
+    "parser_repair": {
+      "applied": true,
+      "types": [
+        "single_declared_file_raw_code_output_wrapped_as_json"
+      ]
+    },
+    "parser_repair_applied": true,
+    "reasoning_chars": 0,
+    "returncode": 2,
+    "review_errors": [
+      "lib/yargs-parser.ts syntax check failed: Missing semicolon. (1:2)"
+    ]
+  },
+  "artifact_hashes": {
+    "arm_b_events": "428285276c81b9719ed933318dfffc4c166e127a1e1e54776418e77be3d1fcc6",
+    "arm_b_plan": "460a0e3c6ff61749a520512bec5fe680941c5061600d92e656f3567568da8c21",
+    "creator_output_parsed": "216700c35bb67a2c722c5bafc18aa3799e0846a9fe365c2334d318388a8e6d55",
+    "creator_request": "26828a8a1b3eb0ad8db0254bef71e4a5bf2bc9a8b8038e3aa323468c97c95404",
+    "creator_response": "f870eedfbd6f51d34ae214d1053041b3714444636ce51d91111554040a2d5405",
+    "sandbox_artifact_lib_yargs_parser_ts": "f19751517408177a285e607e5651c26cf1e48af50590187e78fa37491a5ca0a5"
+  },
+  "baseline": {
+    "npm_test": "passed",
+    "passing_tests": 362,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "3b65a8b25938ef8d2d4083e2e8451e8aaac0f03192b47ca60ff2dcab4d8ee099"
+  },
+  "config": {
+    "sha256_line": "e6bb5b04760e367a10b6e1e2033584bcbb6abc49aacb19d52c08d669b97f3fae  .socra/config.json"
+  },
+  "held_out_probe": {
+    "reason": "No syntactically valid staged patch reached task gate or review; probe is reserved for scoring valid staged overlays.",
+    "run": false
+  },
+  "interpretation": "Arm A failed closed before job creation, which is acceptable under the prereg. Arm B reached the model and failed static sandbox review because the model returned explanatory prose/workaround text instead of valid lib/yargs-parser.ts source. Subtype: not_a_patch. The real source tree was untouched and no promotion occurred.",
+  "prereg": {
+    "available_at_run_head": "40805cd",
+    "commit": "6c4a29b",
+    "file": "docs/preregistrations/cold_real_issue_vm_run_v1.md",
+    "sha256": "b0b4066ff02dc260bd9841c6aabd893261f59f09a8b915c36b1680141e947e71"
+  },
+  "real_tree": {
+    "promoted": false,
+    "promotion_reason": "No passed task was available for review or approval; Arm B failed static review.",
+    "source_tree_status_short": [
+      "?? .socra/"
+    ],
+    "tracked_source_diff": "none observed; git status only reported untracked .socra/"
+  },
+  "receipt_scope": "cold_real_issue_vm_run_v1",
+  "runtime": {
+    "endpoint": "http://127.0.0.1:11434/v1",
+    "harness_commit": "40805cd",
+    "install_env": {
+      "PUPPETEER_SKIP_DOWNLOAD": "1"
+    },
+    "machine": "Ubuntu 24.04.4 LTS",
+    "model": "qwen2.5-coder:14b",
+    "node": "v22.23.1",
+    "node_setup_note": "Initial VM baseline failed under Ubuntu Node 18 because yargs-parser requires Node 20+. VM was upgraded to Node 22.23.1 before init/fix; no fix event had been written before this setup correction.",
+    "npm": "10.9.8",
+    "project": "/tmp/socra-cold-real-issue-v1/yargs-parser",
+    "target_head": "60f2db5",
+    "target_repo": "https://github.com/yargs/yargs-parser"
+  },
+  "schema_version": 1,
+  "status": "bad_fix_gate_red",
+  "status_subtype": "not_a_patch"
+}

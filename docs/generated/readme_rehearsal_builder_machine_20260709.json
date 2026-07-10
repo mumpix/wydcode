@@ -1,0 +1,63 @@
+{
+  "date": "2026-07-09",
+  "docs_patch_summary": [
+    "Prerequisites now say Python 3.11+, internet access, and ollama for the Ollama path.",
+    "Install block now mechanically selects Python 3.12/3.11/3, validates >=3.11, upgrades pip, then installs editable.",
+    "Expected receipt output now uses an ellipsis for the absolute path."
+  ],
+  "environment": {
+    "builder_machine_caveat": "Ollama and model were already present on the Mac; loopback and PyPI access required tool escalation because of Codex sandbox policy.",
+    "endpoint": "http://127.0.0.1:11434/v1",
+    "model": "qwen2.5-coder:14b",
+    "shell": "fresh zsh via env -i with minimal PATH",
+    "workdir": "<temporary>/socra-readme-rehearsal"
+  },
+  "final_literal_commands": {
+    "fixture_loop": "python scripts/run_product_five_step_check.py --endpoint http://127.0.0.1:11434/v1 --model qwen2.5-coder:14b --receipt-scope local_workstation_smoke --keep-workdir",
+    "install_block": "PYTHON=\"$(command -v python3.12 || command -v python3.11 || command -v python3)\"; version check; venv; pip upgrade; pip install -e .",
+    "model_pull": "ollama pull qwen2.5-coder:14b"
+  },
+  "fixture_loop": {
+    "artifact_hashes": {
+      "dry_run_diff": "6c66aed9bc5154caa9d5242df0f073956f226826bf5e76397070ba6f8f9be1c8",
+      "events_jsonl": "97816ef8fc4fd3b23d0f06e17677e84c7ae8fca92f8e518f329398ac7737d99b",
+      "promoted_source": "762c16d89d6c4d34a056925c95168a210e18cf5028d66c2455d4817884059874",
+      "promotion_apply_receipt": "6398dc8a10293d537e34419f630ba04fd6f26dc565309a25204ab3ff48a2e50d",
+      "promotion_patch_bundle": "19ca4617880619f83ee83b3642ae06151cded008768143069f78d00210ebad2d"
+    },
+    "elapsed_seconds": 6.059,
+    "fix_loop_seconds": 5.91,
+    "fixture_root": "/tmp/socra-five-step-c0219c5m/product-five-step-9f0fb3f4",
+    "receipt_scope": "local_workstation_smoke",
+    "receipt_sha256": "124e555649dcc653e202c19cea7e373f22175dd8b8f424780ea495ff0aebc48b",
+    "socra_setup_seconds": 0.104,
+    "status": "passed",
+    "workdir_retained": true
+  },
+  "non_docs_environment_notes": [
+    "ollama serve first failed inside the Codex sandbox with bind operation not permitted; outside the sandbox it reported port already in use, meaning Ollama was already running.",
+    "ollama pull and pip install needed network/loopback escalation because of Codex sandbox policy; the same commands succeeded outside that sandbox."
+  ],
+  "receipt_scope": "readme_rehearsal_builder_machine",
+  "schema_version": 1,
+  "scope": {
+    "does_not_prove": "Fresh-user conceptual clarity, clean-machine dependency availability, model download time, or stranger onboarding success.",
+    "proves": "Literal README command fidelity on the builder Mac: commands are copy-pasteable after the documented setup, expected output shape matches, and no hidden project context is needed for the fixture loop."
+  },
+  "stalls": [
+    {
+      "fix": "README now requires Python 3.11+, selects python3.12/python3.11/python3 mechanically, validates the version, and upgrades pip before python -m pip install -e .",
+      "observed": "Original README used python3 directly. In a minimal Mac shell this resolved to Apple Python 3.9.6, creating an old-pip venv where editable install from pyproject.toml failed.",
+      "step": "Install Socra from this checkout"
+    }
+  ],
+  "status": "passed_after_docs_patch",
+  "_public_redaction": {
+    "derivative_of": "docs/generated/readme_rehearsal_builder_machine_20260709.json",
+    "original_sha256": "b019d418d02c8d1c5d333b4e879335193c72bd8e66857e4efe8fbdac9e4edb92",
+    "policy": "REDACTIONS.md",
+    "substitutions": [
+      "temporary_directory"
+    ]
+  }
+}

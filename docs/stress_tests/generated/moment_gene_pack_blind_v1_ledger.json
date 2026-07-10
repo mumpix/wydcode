@@ -1,0 +1,166 @@
+{
+  "ledger_id": "moment_gene_pack_blind_v1_ledger",
+  "source_repo_url": "https://github.com/moment/moment.git",
+  "source_repo_local_path": "<workspace>/exam-repos/moment-source",
+  "source_commit": "18aba135ab927ffe7f868ee09276979bed6993a6",
+  "extractor_blindness_status": {
+    "blind_to_dayjs_exam_results": true,
+    "blind_to_dayjs_sources": true,
+    "blind_to_dayjs_fix_commits_tests_logs": true,
+    "blind_to_parent_thread": true,
+    "only_source_used_for_behavior_extraction": "Moment source repo at <workspace>/exam-repos/moment-source pinned to 18aba135ab927ffe7f868ee09276979bed6993a6"
+  },
+  "repo_verification": {
+    "git_rev_parse_head": "18aba135ab927ffe7f868ee09276979bed6993a6",
+    "git_remote_origin": "https://github.com/moment/moment.git"
+  },
+  "module_file_sweep_list": [
+    {
+      "coverage_area": "constructor and identity detection",
+      "files_read": [
+        "src/lib/moment/constructor.js",
+        "src/lib/moment/clone.js",
+        "src/lib/create/from-anything.js",
+        "src/lib/create/from-array.js",
+        "src/lib/create/from-object.js"
+      ]
+    },
+    {
+      "coverage_area": "parsing token registration and token dispatch",
+      "files_read": [
+        "src/lib/parse/token.js",
+        "src/lib/parse/regex.js",
+        "src/lib/format/format.js",
+        "src/lib/create/from-string-and-format.js",
+        "src/lib/units/year.js",
+        "src/lib/units/day-of-year.js",
+        "src/lib/units/week.js",
+        "src/lib/units/week-year.js",
+        "src/lib/units/day-of-week.js",
+        "src/lib/units/quarter.js"
+      ]
+    },
+    {
+      "coverage_area": "week and week-year semantics",
+      "files_read": [
+        "src/lib/units/week-calendar-utils.js",
+        "src/lib/units/week.js",
+        "src/lib/units/week-year.js",
+        "src/lib/units/day-of-week.js",
+        "src/lib/create/from-array.js",
+        "src/lib/locale/base-config.js"
+      ]
+    },
+    {
+      "coverage_area": "quarter semantics",
+      "files_read": [
+        "src/lib/units/quarter.js",
+        "src/lib/duration/constructor.js",
+        "src/lib/duration/as.js",
+        "src/lib/units/aliases.js"
+      ]
+    },
+    {
+      "coverage_area": "duration add/subtract and unit conversion",
+      "files_read": [
+        "src/lib/duration/constructor.js",
+        "src/lib/duration/create.js",
+        "src/lib/duration/add-subtract.js",
+        "src/lib/duration/as.js",
+        "src/lib/duration/bubble.js",
+        "src/lib/duration/get.js",
+        "src/lib/moment/add-subtract.js",
+        "src/lib/units/aliases.js"
+      ]
+    },
+    {
+      "coverage_area": "locale nested data and locale update behavior",
+      "files_read": [
+        "src/lib/locale/set.js",
+        "src/lib/locale/constructor.js",
+        "src/lib/locale/locales.js",
+        "src/lib/locale/base-config.js",
+        "src/lib/locale/prototype.js",
+        "src/lib/units/day-of-week.js",
+        "src/lib/units/week.js"
+      ]
+    },
+    {
+      "coverage_area": "repository inventory",
+      "files_listed_not_read_for_behavior": [
+        "src/lib/**",
+        "src/locale/**",
+        "src/test/**",
+        "dist/**",
+        "min/**",
+        "locale/**",
+        "benchmarks/**",
+        "tasks/**",
+        "typing-tests/**",
+        "ts3.1-typing-tests/**"
+      ]
+    }
+  ],
+  "extraction_method": [
+    "Verified the local Moment checkout commit with `git rev-parse HEAD` and remote URL with `git remote -v`.",
+    "Enumerated repository files with `rg --files` to orient the sweep without opening downstream or Day.js materials.",
+    "Read Moment source modules by the six requested coverage areas, using line-numbered source views to capture source ranges and function names.",
+    "Extracted behavior-level genes from implementation patterns rather than from downstream exam failures, target-library fixes, or tests.",
+    "Validated the generated pack as JSON, counted genes by category from the parsed output, and computed SHA-256 over the final pack file."
+  ],
+  "gene_count": 40,
+  "category_distribution": {
+    "constructor_and_identity_detection": 6,
+    "parsing_token_registration_and_dispatch": 7,
+    "week_and_week_year_semantics": 8,
+    "quarter_semantics": 3,
+    "duration_add_subtract_and_unit_conversion": 8,
+    "locale_nested_data_and_update_behavior": 8
+  },
+  "output_pack_path": "<workspace>/wydcode/docs/stress_tests/generated/moment_gene_pack_blind_v1.json",
+  "output_pack_sha256": "d59f72c90208d18478d7e83e99b72f06a57c18b7013b767076d2c40ed359d212",
+  "output_ledger_path": "<workspace>/wydcode/docs/stress_tests/generated/moment_gene_pack_blind_v1_ledger.json",
+  "exclusions": [
+    {
+      "excluded": "Day.js exam results",
+      "reason": "Explicit blindness requirement; no downstream exam result files were opened or used."
+    },
+    {
+      "excluded": "Day.js sources",
+      "reason": "Explicit blindness requirement; extraction was based only on the pinned Moment source repo."
+    },
+    {
+      "excluded": "Day.js fix commits, tests, and logs",
+      "reason": "Explicit blindness requirement; no target fixes, tests, or logs were opened or used."
+    },
+    {
+      "excluded": "Parent thread content",
+      "reason": "Explicit blindness requirement; extraction used only local Moment source inspection in this turn."
+    },
+    {
+      "excluded": "Moment generated bundles under dist/ and min/",
+      "reason": "Generated/transpiled copies would duplicate source behavior and obscure authoritative line references."
+    },
+    {
+      "excluded": "Moment test files under src/test/",
+      "reason": "The requested pack is a broad source-derived behavioral extraction; tests were not needed for source evidence and were not opened."
+    },
+    {
+      "excluded": "Full locale corpus under src/locale/, locale/, and dist/locale/",
+      "reason": "Locale extraction focused on core locale data/update machinery rather than individual locale data tables."
+    },
+    {
+      "excluded": "Benchmarks, packaging tasks, TypeScript declarations, and metadata",
+      "reason": "Out of scope for the requested behavioral areas."
+    }
+  ],
+  "_public_redaction": {
+    "derivative_of": "docs/stress_tests/generated/moment_gene_pack_blind_v1_ledger.json",
+    "original_sha256": "70a3ec51d8993b2dfaf5b50fe9f74a41d1fe70028cff694c05493af2137ad616",
+    "policy": "REDACTIONS.md",
+    "substitutions": [
+      "canonical_builder_path",
+      "workspace_path"
+    ]
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "receipt_type": "npm_registry_action",
+  "scope": "wydcode_identity_cleanup",
+  "date": "2026-07-10",
+  "package": "wydcode",
+  "observed_packument": {
+    "versions": [
+      "0.3.0",
+      "0.3.2"
+    ],
+    "time": {
+      "created": "2026-03-13T03:43:11.280Z",
+      "modified": "2026-07-10T03:46:37.825Z",
+      "0.1.0": "2026-03-13T03:43:11.402Z",
+      "0.1.1": "2026-03-13T03:53:09.558Z",
+      "0.1.2": "2026-03-13T03:57:53.299Z",
+      "0.1.4": "2026-03-14T03:36:29.920Z",
+      "0.2.0": "2026-03-14T03:46:42.377Z",
+      "0.3.0": "2026-07-10T03:20:53.823Z",
+      "0.3.1": "2026-07-10T03:30:34.702Z",
+      "0.3.2": "2026-07-10T03:46:06.521Z"
+    }
+  },
+  "installable_versions": [
+    "0.3.0",
+    "0.3.2"
+  ],
+  "removed_or_unpublished_versions": [
+    "0.1.0",
+    "0.1.1",
+    "0.1.2",
+    "0.1.4",
+    "0.2.0",
+    "0.3.1"
+  ],
+  "latest": {
+    "version": "0.3.2",
+    "dist_shasum": "5d927d87a0b1e2d79c62a6c065843d6871c92346",
+    "canonical_source_commit": "fd295400c8f3d7f0a4ed2beaa6026245b2550142"
+  },
+  "subsequent_actions": [
+    {
+      "date": "2026-07-10",
+      "version": "0.3.3",
+      "dist_shasum": "0d744c531ff5fa1dce7b8cb8dc3ce6b93898dd93",
+      "artifact_sha256": "2435db7cde3f33de18ed75697b667e5647484feb27e759865025af30429daac0",
+      "canonical_source_commit": "74dfdc3498cab815b1671dda72dab5d5244f782c",
+      "license": "BUSL-1.1",
+      "known_disclosure": "SOCRA_SOURCE.md in the published artifact contains the builder path <workspace>/wydcode. This is a machine-location identifier, not a credential.",
+      "remediation": "Fixed forward: generated provenance uses the public repository URL, repository-relative source root, and immutable commit only. A future package release will carry the corrected stamp; 0.3.3 remains unchanged on the registry."
+    }
+  ],
+  "interpretation": "The old memory-bootstrap releases were removed from the installable versions list rather than deprecated. This is stronger than a warning-only deprecation: installs pinned to those versions may fail. The action is recorded explicitly so the launch identity history does not imply a softer migration than what the registry shows.",
+  "_public_redaction": {
+    "derivative_of": "docs/generated/wydcode_registry_action_20260710.json",
+    "original_sha256": "b12211ca8ce79166842b6d03ef3f3da4daa83f96bfd46a157bbc0af9896f0058",
+    "policy": "REDACTIONS.md",
+    "substitutions": [
+      "canonical_builder_path"
+    ]
+  }
+}

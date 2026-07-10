@@ -1,0 +1,20 @@
+{
+  "model": "<models>/ornith-1.0-35b-Q6_K.gguf",
+  "model_alias": "ornith-1.0-35b-Q6_K",
+  "llama_server": "/opt/homebrew/bin/llama-server",
+  "host": "127.0.0.1",
+  "port": 23140,
+  "endpoint": "http://127.0.0.1:23140/v1",
+  "backend_endpoint": "http://127.0.0.1:23141/v1",
+  "local_first": true,
+  "hosted_fallback": false,
+  "harness": "socra_request_response",
+  "_public_redaction": {
+    "derivative_of": "docs/stress_tests/generated/dayjs_moment_transfer_v2/server-state.json",
+    "original_sha256": "31ee2c41c5360ff1c4aaf045e33e9296b3c13d469a130bc5b43c803a92976bd5",
+    "policy": "REDACTIONS.md",
+    "substitutions": [
+      "model_directory"
+    ]
+  }
+}

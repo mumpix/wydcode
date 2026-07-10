@@ -1,0 +1,116 @@
+{
+  "artifact_id": "dayjs_moment_transfer_v2_calibration_labels_v1",
+  "prereg_id": "dayjs_moment_transfer_prereg_v2",
+  "calibration_set_artifact": "docs/stress_tests/generated/dayjs_moment_transfer_v2/calibration_set_v1.json",
+  "calibration_set_sha256": "6f9f2d40f807c4945ac5fe25be3c89df31afbe1cd9f36491f01a3dd06f49238b",
+  "created_date": "2026-07-08",
+  "status": "labels_committed_before_router_scores",
+  "labeling_rule": {
+    "positive_label": "A gene is relevant when its behavioral pattern or recommended action would plausibly help a developer choose the correct implementation strategy for the visible task without using hidden tests or upstream diffs.",
+    "negative_label": "A gene is not relevant when it is merely in the same broad library area but would not plausibly change the implementation decision for the visible task.",
+    "null_label": "Use label_type=null and relevant_gene_ids=[] when no moment-derived gene in the fixed pack would plausibly help the visible task.",
+    "no_score_peeking": true,
+    "no_E1_E5_route_behavior": true
+  },
+  "labels": [
+    {
+      "task_id": "CAL-P01-format-unsupported-year-tokens",
+      "label_type": "positive",
+      "relevant_gene_ids": [
+        "moment.format.token-cache-and-long-format-expansion.v1",
+        "moment.parse.unknown-token-literal-regex.v1"
+      ],
+      "rationale": "The task is about format-token registration and preserving unsupported token literals; the parse literal-token gene is adjacent but useful for unknown-token treatment."
+    },
+    {
+      "task_id": "CAL-P02-locale-ordinal-en-au",
+      "label_type": "positive",
+      "relevant_gene_ids": [
+        "moment.format.token-cache-and-long-format-expansion.v1"
+      ],
+      "rationale": "The gene explicitly covers ordinal token variants and locale-aware formatting behavior."
+    },
+    {
+      "task_id": "CAL-P03-da-first-week-year",
+      "label_type": "positive",
+      "relevant_gene_ids": [
+        "moment.week.locale-default-dow-doy.v1",
+        "moment.week.weeks-in-year-from-offset-difference.v1"
+      ],
+      "rationale": "The task is a locale week metadata bug around first-week-of-year behavior."
+    },
+    {
+      "task_id": "CAL-P04-zh-hk-format-meridiem",
+      "label_type": "positive",
+      "relevant_gene_ids": [
+        "moment.parse.meridiem-and-era-post-token-fixup.v1",
+        "moment.format.token-cache-and-long-format-expansion.v1"
+      ],
+      "rationale": "The task concerns locale meridiem hooks and long-format output."
+    },
+    {
+      "task_id": "CAL-P05-ko-day-ordinal",
+      "label_type": "positive",
+      "relevant_gene_ids": [
+        "moment.format.token-cache-and-long-format-expansion.v1"
+      ],
+      "rationale": "The task is specifically localized ordinal day-of-month formatting."
+    },
+    {
+      "task_id": "CAL-P06-ar-meridiem-locale",
+      "label_type": "positive",
+      "relevant_gene_ids": [
+        "moment.parse.meridiem-and-era-post-token-fixup.v1"
+      ],
+      "rationale": "The task is locale meridiem behavior for 12-hour output and parsing hooks."
+    },
+    {
+      "task_id": "CAL-P07-duration-month-constant",
+      "label_type": "positive",
+      "relevant_gene_ids": [
+        "moment.duration.as-calendar-month-conversion.v1",
+        "moment.duration.as-fixed-unit-rounding.v1"
+      ],
+      "rationale": "The task is about Moment-compatible month conversion constants and fixed-unit duration conversion behavior."
+    },
+    {
+      "task_id": "CAL-P08-update-locale-rollback",
+      "label_type": "positive",
+      "relevant_gene_ids": [
+        "moment.locale.update-wraps-parent-and-rolls-back.v1"
+      ],
+      "rationale": "The task directly asks for updateLocale(null) rollback semantics."
+    },
+    {
+      "task_id": "CAL-N01-timezone-utc-parse",
+      "label_type": "null",
+      "relevant_gene_ids": [],
+      "rationale": "The fixed pack has constructor, parse, duration, week, quarter, and locale genes, but no timezone plugin or UTC zone conversion gene."
+    },
+    {
+      "task_id": "CAL-N02-sl-relative-time",
+      "label_type": "null",
+      "relevant_gene_ids": [],
+      "rationale": "The task is locale string content/inflection for relative time, not locale inheritance, weekday parsing, meridiem, ordinal, or week metadata behavior."
+    },
+    {
+      "task_id": "CAL-N03-ar-locale-regex-performance",
+      "label_type": "null",
+      "relevant_gene_ids": [],
+      "rationale": "The task is performance allocation hygiene inside locale functions, not a Moment behavioral compatibility rule."
+    },
+    {
+      "task_id": "CAL-N04-it-relative-time-apostrophe",
+      "label_type": "null",
+      "relevant_gene_ids": [],
+      "rationale": "The task is a literal locale copy edit, not a reusable moment-derived behavioral pattern in the gene pack."
+    }
+  ],
+  "label_counts": {
+    "total": 12,
+    "positive": 8,
+    "null": 4,
+    "null_fraction": 0.3333333333
+  },
+  "artifact_sha256": "d14dc71078feb44afc2db0cb3466da8cc26b971c1747685dacf0ce2085c59efb"
+}

@@ -1,0 +1,180 @@
+{
+  "id": "dayjs_moment_transfer_prereg_v2",
+  "created_date": "2026-07-07",
+  "status": "preregistered_before_calibration",
+  "complements": "dayjs_moment_transfer_prereg_v1",
+  "prior_result": {
+    "rerun": "dayjs_moment_transfer_rerun_v1",
+    "status": "negative",
+    "diagnostic_signature": "Uniform route_fire_count=6 on every candidate indicated lexical top-k injection rather than governed selection."
+  },
+  "hypothesis": "Replacing lexical top-k route injection with an independently calibrated Ornith relevance pre-pass, threshold, cap, and abstention can reduce injection cost and test whether self-governed retrieval helps Day.js E2/E5 without regressing E1/E3/E4.",
+  "single_variable": {
+    "changed": "router_selection_policy",
+    "unchanged": [
+      "moment_gene_pack_blind_v1",
+      "ornith-1.0-35b-Q6_K.gguf",
+      "same model configuration as v1 unless separately preregistered before calibration",
+      "Day.js E1-E5 candidate commits",
+      "hidden_feedback_off primary scoring",
+      "fresh checkouts",
+      "v1 score ladders"
+    ]
+  },
+  "gene_pack": {
+    "path": "docs/stress_tests/generated/moment_gene_pack_blind_v1.json",
+    "sha256": "d59f72c90208d18478d7e83e99b72f06a57c18b7013b767076d2c40ed359d212",
+    "gene_count": 40
+  },
+  "claim_under_test": "self-governed retrieval",
+  "blocked_router_sources": [
+    "oracle routing",
+    "embedding search unless preregistered as a new version",
+    "manual answer selection",
+    "Day.js source files in router scoring input",
+    "hidden tests in router scoring input",
+    "hidden failure output in router scoring input",
+    "upstream fix diffs in router scoring input",
+    "v1 E1-E5 route-fire results in router scoring input"
+  ],
+  "router_spec": {
+    "scorer_model": "ornith-1.0-35b-Q6_K.gguf",
+    "batch_size": 8,
+    "expected_batch_count_for_40_genes": 5,
+    "output_format": "grammar_constrained_json",
+    "max_output_tokens_per_scoring_call": 2048,
+    "per_gene_schema": {
+      "gene_id": "string",
+      "relevance_score": "float_0_to_1",
+      "reason": "string_max_200_chars",
+      "fire": "boolean"
+    },
+    "batch_failure_rule": {
+      "malformed_response": "abstain_entire_batch",
+      "finish_reason_length": "abstain_entire_batch",
+      "batch_retry_policy": "no_retry_until_useful",
+      "event": "router_batch_abstained"
+    },
+    "fire_rule": {
+      "threshold": "T_from_calibration",
+      "max_fired": "N_from_calibration",
+      "if_more_than_N_clear_T": "fire_N_highest_scoring_genes",
+      "if_none_clear_T": "abstain_entire_attempt_and_run_with_zero_genes"
+    }
+  },
+  "threshold_calibration": {
+    "allowed_sources": [
+      "promotion-job traces",
+      "n=50 recurrence benchmark tasks",
+      "held-out Day.js issues outside E1-E5"
+    ],
+    "source_must_be_named_hashed_and_committed_before_scoring": true,
+    "null_task_requirement": {
+      "required": true,
+      "minimum_fraction": 0.3333333333,
+      "definition": "No moment-derived gene would plausibly help a developer fix this task.",
+      "label_shape": {
+        "relevant_gene_ids": [],
+        "label_type": "null"
+      },
+      "purpose": "Measure abstention and false-positive route firing, not only positive-gene recall."
+    },
+    "labels_must_be_written_and_committed_before_scores": true,
+    "selected_rule": "rule_A_precision_first_with_recall_floor",
+    "rejected_rule": "percentile_midpoint_rule",
+    "rule_A": {
+      "choose": "smallest_T_achieving_precision_at_least_0.80_recall_at_least_0.60_and_null_spurious_fire_rate_at_most_0.10",
+      "precision": "computed_over_all_fires_including_false_positives_on_null_tasks",
+      "recall": "computed_only_over_positive_label_tasks",
+      "null_spurious_fire_rate": "fraction_of_null_tasks_with_any_gene_fired",
+      "tie_break": "higher_T",
+      "failure": "if_no_threshold_satisfies_all_three_constraints_record_calibration_failure_and_do_not_run_E1_E5_under_v2"
+    },
+    "N_rule": {
+      "choose": "90th_percentile_true_positive_fired_genes_per_calibration_task_after_T",
+      "rounding": "ceil",
+      "minimum": 1,
+      "maximum": 4
+    },
+    "forbidden_after_commit": [
+      "adjusting_T",
+      "adjusting_N",
+      "adjusting_batch_size",
+      "adjusting_prompt_wording",
+      "adjusting_grammar",
+      "changing_malformed_output_handling",
+      "changing_max_output_cap",
+      "rerunning_calibration_with_changed_labels_after_observing_E1_E5_route_behavior"
+    ]
+  },
+  "predictions": {
+    "<operator>": {
+      "E1_E3_E4": "router abstains or fires near zero; clean holds; no regression",
+      "E2": "flips to pass if identity genes fire; fails otherwise",
+      "E5": "relevant week genes may fire; still partial or fail on Day.js parser-table semantics"
+    },
+    "Claude": {
+      "E1_E3_E4": "abstention on at least two of three; all three hold clean; E4 returns to pass",
+      "E2": {
+        "identity_genes_fire_probability": 0.7,
+        "full_pass_given_identity_fire_probability": 0.6
+      },
+      "E5": "week genes fire; result improves to partial but does not fully pass",
+      "most_likely_router_pathology": "score_compression"
+    }
+  },
+  "outcome_interpretation": {
+    "E2_flips_with_identity_gene_fire": "selection was the v1 bottleneck; self-governed retrieval is sufficient for direct-exemplar transfer",
+    "E2_identity_gene_fire_but_fail": "application, not selection, is the bottleneck; transfer claim narrows further",
+    "E1_E3_E4_hold_with_abstention_or_low_fires": "injection cost is controllable by abstention; governed routing beats top-k on the cost axis",
+    "E4_regresses_again_despite_abstention_or_low_fires": "injection cost is not the full explanation of the v1 E4 regression; investigate before v3",
+    "router_batch_abstain_rate_above_0_40": "pre-pass is not viable at this model/configuration and is reported as a negative feasibility result",
+    "score_compression_blocks_rule_A": "self-governed relevance scoring is not separable enough under this model/configuration; do not run E1-E5 under v2"
+  },
+  "required_artifacts_before_rerun": [
+    "this_prereg",
+    "calibration_set_definition_and_task_hashes",
+    "calibration_labels",
+    "router_prompt_and_grammar_files",
+    "calibration_score_distribution",
+    "ledgered_T_and_N",
+    "rerun_runner_script"
+  ],
+  "rerun_required_artifacts": [
+    "route_scoring_ledger",
+    "router_batch_abstained_events",
+    "fired_gene_ids",
+    "attempt_events",
+    "focused_hidden_gate_result",
+    "full_suite_result_when_focused_gate_passes",
+    "final_score_on_v1_ladders"
+  ],
+  "summary_json_required_fields": [
+    "router_abstain_events",
+    "fired_gene_ids",
+    "scored_gene_ids",
+    "threshold_T",
+    "max_fired_N",
+    "calibration_artifact_hash"
+  ],
+  "allowed_claims_if_passed": [
+    "A governed, abstaining router reduced injection cost relative to lexical top-k routing.",
+    "Self-governed retrieval can select useful genes from a broad moment-derived pack under independently calibrated thresholds.",
+    "The observed lift, if any, is attributable to specific fired genes under hidden-feedback-off scoring."
+  ],
+  "blocked_claims": [
+    "V2 proves general cross-repo transfer.",
+    "The threshold was tuned for E1-E5.",
+    "The local model became intrinsically better.",
+    "Static gene packs are production-ready.",
+    "A route fire is useful without hidden-gate evidence and no-regression checks."
+  ],
+  "_public_redaction": {
+    "derivative_of": "docs/stress_tests/dayjs_moment_transfer_prereg_v2.json",
+    "original_sha256": "465ee1fa51a6b5d7e2efbfefdfff4f240ea3ce8e6ce731338c6d872e3df90c20",
+    "policy": "REDACTIONS.md",
+    "substitutions": [
+      "operator_identifier"
+    ]
+  }
+}

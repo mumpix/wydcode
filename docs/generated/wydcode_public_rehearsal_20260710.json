@@ -1,0 +1,76 @@
+{
+  "receipt_type": "readme_rehearsal_public_package",
+  "scope": "public_registry_package_name_path",
+  "date": "2026-07-10",
+  "package": {
+    "name": "wydcode",
+    "version": "0.3.0",
+    "registry_shasum": "742a88242255bb695a88bad4553c9c563181222f"
+  },
+  "canonical_source": {
+    "repo": "<workspace>/wydcode",
+    "commit": "4cb8fc496f536d0862e0a1854b87fe3400c0bcce"
+  },
+  "environment": {
+    "workdir": "<temporary>/wydcode-public-rehearsal.4yexLT/repo",
+    "install": "npm install wydcode@0.3.0 --cache <temporary>/wydcode-public-npm-cache"
+  },
+  "steps": [
+    {
+      "label": "git fixture initialized",
+      "result": "pass"
+    },
+    {
+      "label": "install public package",
+      "command": "npm install wydcode@0.3.0",
+      "result": "pass"
+    },
+    {
+      "label": "wydcode help",
+      "command": "./node_modules/.bin/wydcode --help",
+      "result": "pass",
+      "stdout_head": "usage: wydcode [-h]\\n               {init,status,fix,review,approve,promote,start,job,eval,serve,scan,tui}"
+    },
+    {
+      "label": "wydcode init",
+      "command": "./node_modules/.bin/wydcode init --endpoint http://127.0.0.1:11434/v1 --model qwen2.5-coder:14b --skip-endpoint-probe --force",
+      "result": "pass",
+      "observed": [
+        "Initialized Socra config in the user repo",
+        "Package manager: npm",
+        "Test command: npm run test",
+        "Endpoint: http://127.0.0.1:11434/v1 (skipped)"
+      ]
+    },
+    {
+      "label": "wydcode fix plan-only",
+      "command": "./node_modules/.bin/wydcode fix 'Fix add so it returns the sum' --declared-file src/math.js --plan-only",
+      "result": "pass",
+      "observed": [
+        "Created fix job",
+        "Phase: paused",
+        "Plan-only mode: no endpoint preflight or agent execution was run.",
+        "Next: wydcode status"
+      ]
+    },
+    {
+      "label": "config and job location check",
+      "result": "pass",
+      "observed": [
+        ".socra/config.json existed in the user repo",
+        ".socra/jobs existed in the user repo",
+        "configured model was qwen2.5-coder:14b"
+      ]
+    }
+  ],
+  "conclusion": "The public npm package identity path works for the stranger-test command surface: users can install wydcode@0.3.0, run wydcode --help, initialize a repo, and create a plan-only fix job without falling back to the internal socra-harness command name.",
+  "_public_redaction": {
+    "derivative_of": "docs/generated/wydcode_public_rehearsal_20260710.json",
+    "original_sha256": "7928c5825a8e78ffc688f994a603420b670543b3f05ee451634327fb46ce05bc",
+    "policy": "REDACTIONS.md",
+    "substitutions": [
+      "canonical_builder_path",
+      "temporary_directory"
+    ]
+  }
+}

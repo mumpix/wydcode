@@ -1,0 +1,9 @@
+{
+  "receipt_type": "public_redaction_provenance",
+  "derivative_of": "docs/stress_tests/harness_event_log_route_mining_prereg_v1.md",
+  "original_sha256": "2ddc2d7a014c1cfe72dcc435fdf0e3f802659aa1a45dff270613cd2043fa61a8",
+  "policy": "REDACTIONS.md",
+  "substitutions": [
+    "workspace_path"
+  ]
+}

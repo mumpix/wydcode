@@ -1,0 +1,9 @@
+{
+  "receipt_type": "public_redaction_provenance",
+  "derivative_of": "docs/stress_tests/generated/dayjs_moment_transfer_v2/ornith_router_serve_events_v1.jsonl",
+  "original_sha256": "f16c786b42ef41857ff69ca163b0726de6b85a023e7c39596e4d77f0a78da35f",
+  "policy": "REDACTIONS.md",
+  "substitutions": [
+    "model_directory"
+  ]
+}

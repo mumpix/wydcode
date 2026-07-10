@@ -1,0 +1,9 @@
+{
+  "receipt_type": "public_redaction_provenance",
+  "derivative_of": "docs/SOCRA_V1_OPEN_SOURCE_MILESTONE.md",
+  "original_sha256": "7888056c01941560bdceda1a0779af53633c61ded3c412fb41be10c0add59d45",
+  "policy": "REDACTIONS.md",
+  "substitutions": [
+    "operator_identifier"
+  ]
+}

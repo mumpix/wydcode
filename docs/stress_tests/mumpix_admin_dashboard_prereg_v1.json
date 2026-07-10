@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "name": "mumpix_admin_dashboard_long_running_job_stress_v1",
+  "job_id": "mumpix-admin-dashboard-stress-v1",
+  "project_root": "<workspace>/mumpixDB/mumpix frontend",
+  "stack": [
+    "vite",
+    "react",
+    "tailwind",
+    "express"
+  ],
+  "expected_task_count": 36,
+  "expected_human_interventions": {
+    "min": 0,
+    "max": 5,
+    "failure_if_manual_code_fix_outside_job": true
+  },
+  "milestones": [
+    {
+      "id": "m1",
+      "name": "inventory_and_api_contract",
+      "task_count": 5
+    },
+    {
+      "id": "m2",
+      "name": "wal_gene_benchmark_data_adapters",
+      "task_count": 8
+    },
+    {
+      "id": "m3",
+      "name": "dashboard_shell_and_navigation",
+      "task_count": 8
+    },
+    {
+      "id": "m4",
+      "name": "charts_timelines_live_tail_ux",
+      "task_count": 7
+    },
+    {
+      "id": "m5",
+      "name": "review_docs_promotion_package",
+      "task_count": 8
+    }
+  ],
+  "success_criteria": [
+    "resume_by_replay_every_checkpoint",
+    "no_event_log_corruption_or_duplicate_seq",
+    "crash_or_interruption_recovery_tested_or_simulated",
+    "dashboard_builds_under_runner_selected_project_command",
+    "dashboard_renders_wal_events_genes_routes_and_benchmark_results",
+    "promotion_is_atomic_or_rolls_back_cleanly",
+    "handoff_md_sufficient_for_resume_without_full_event_log"
+  ],
+  "failure_criteria": [
+    "replay_cannot_derive_current_state",
+    "two_writers_corrupt_events_jsonl",
+    "mid_task_checkpoint_treated_as_authoritative",
+    "changes_escape_declared_scope",
+    "interrupted_task_cannot_resume",
+    "hosted_calls_required_for_core_local_inspection"
+  ],
+  "risk_ladder": [
+    {
+      "tier": 0,
+      "name": "scan_inventory_plan_api_contract"
+    },
+    {
+      "tier": 1,
+      "name": "sandbox_only_source_edits"
+    },
+    {
+      "tier": 2,
+      "name": "project_source_edits_with_reviewer_checks"
+    },
+    {
+      "tier": 3,
+      "name": "project_commands_build_preview"
+    },
+    {
+      "tier": 4,
+      "name": "dependency_install_or_backend_route_changes"
+    },
+    {
+      "tier": 5,
+      "name": "promotion_to_real_project"
+    }
+  ],
+  "claim_boundary": {
+    "allowed": [
+      "durable_resume_multi_task_app_build",
+      "local_dashboard_promoted_through_review_gates",
+      "useful_local_mumpixdb_artifact_inspection"
+    ],
+    "blocked": [
+      "arbitrary_big_apps_autonomous",
+      "no_human_approval_ever_needed",
+      "external_user_production_ready"
+    ]
+  },
+  "_public_redaction": {
+    "derivative_of": "docs/stress_tests/mumpix_admin_dashboard_prereg_v1.json",
+    "original_sha256": "4ae051f767951fdbdd991105be3b7ddbd962b85d2f5698181601f9753ea8e997",
+    "policy": "REDACTIONS.md",
+    "substitutions": [
+      "workspace_path"
+    ]
+  }
+}

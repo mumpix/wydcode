@@ -1,0 +1,9 @@
+root ::= object
+object ::= "{" ws "\"scores\"" ws ":" ws score-array ws "}"
+score-array ::= "[" ws score (ws "," ws score){0,7} ws "]"
+score ::= "{" ws "\"gene_id\"" ws ":" ws string ws "," ws "\"relevance_score\"" ws ":" ws number ws "," ws "\"reason\"" ws ":" ws string ws "," ws "\"fire\"" ws ":" ws boolean ws "}"
+boolean ::= "true" | "false"
+number ::= "0" ("." [0-9]+)? | "1" ("." "0"+)?
+string ::= "\"" chars "\""
+chars ::= ([^"\\] | "\\" (["\\/bfnrt] | "u" [0-9a-fA-F] [0-9a-fA-F] [0-9a-fA-F] [0-9a-fA-F]))*
+ws ::= [ \t\n\r]*

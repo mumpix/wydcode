@@ -1,0 +1,380 @@
+{
+  "schema_version": 1,
+  "receipt_scope": "container_plumbing_check",
+  "run_id": "product-five-step-2102789f",
+  "status": "passed",
+  "elapsed_ms": 2144,
+  "elapsed_seconds": 2.144,
+  "timing_contract": {
+    "budget_definition": "The five-minute setup budget governs Socra setup only: Socra install time when measured separately plus socra init. Prerequisite setup and model-dependent fix-loop time are reported but not counted against that budget.",
+    "prerequisite_setup_ms": null,
+    "prerequisite_setup_seconds": null,
+    "fixture_prep_ms": 40,
+    "fixture_prep_seconds": 0.04,
+    "socra_install_ms": 3355,
+    "socra_init_ms": 237,
+    "socra_setup_ms": 3592,
+    "socra_setup_seconds": 3.592,
+    "socra_setup_under_five_minutes": true,
+    "fix_loop_ms": 1867,
+    "fix_loop_seconds": 1.867,
+    "total_script_ms": 2144,
+    "total_script_seconds": 2.144
+  },
+  "under_five_minutes": true,
+  "endpoint": "http://127.0.0.1:18080/v1",
+  "model": "stub-fixture-oracle-v1",
+  "machine_prerequisites": {
+    "preinstalled_versions": {
+      "python": {
+        "argv": [
+          "/usr/bin/python3",
+          "--version"
+        ],
+        "available": true,
+        "path": "/usr/bin/python3",
+        "returncode": 0,
+        "stdout": "Python 3.12.3",
+        "stderr": ""
+      },
+      "git": {
+        "argv": [
+          "git",
+          "--version"
+        ],
+        "available": true,
+        "path": "/usr/bin/git",
+        "returncode": 0,
+        "stdout": "git version 2.43.0",
+        "stderr": ""
+      },
+      "node": {
+        "argv": [
+          "node",
+          "--version"
+        ],
+        "available": true,
+        "path": "/usr/bin/node",
+        "returncode": 0,
+        "stdout": "v22.22.2",
+        "stderr": ""
+      },
+      "npm": {
+        "argv": [
+          "npm",
+          "--version"
+        ],
+        "available": true,
+        "path": "/usr/bin/npm",
+        "returncode": 0,
+        "stdout": "10.9.7",
+        "stderr": ""
+      },
+      "ollama": {
+        "argv": [
+          "ollama",
+          "--version"
+        ],
+        "available": false,
+        "path": null
+      }
+    },
+    "notes": [
+      "patched 0776b0f5; STUB fixture oracle; keep-workdir retention re-verification"
+    ]
+  },
+  "fixture_root": "/tmp/socra-five-step-8e40ww50/product-five-step-2102789f",
+  "job_id": "five-step-check-001",
+  "task_id": "task-002",
+  "steps": [
+    {
+      "label": "git init",
+      "argv": [
+        "git",
+        "init"
+      ],
+      "cwd": "/tmp/socra-five-step-8e40ww50/product-five-step-2102789f",
+      "returncode": 0,
+      "elapsed_ms": 18,
+      "stdout_tail": "Initialized empty Git repository in /tmp/socra-five-step-8e40ww50/product-five-step-2102789f/.git/\n",
+      "stderr_tail": "hint: Using 'master' as the name for the initial branch. This default branch name\nhint: is subject to change. To configure the initial branch name to use in all\nhint: of your new repositories, which will suppress this warning, call:\nhint: \nhint: \tgit config --global init.defaultBranch <name>\nhint: \nhint: Names commonly chosen instead of 'master' are 'main', 'trunk' and\nhint: 'development'. The just-created branch can be renamed via this command:\nhint: \nhint: \tgit branch -m <name>\n"
+    },
+    {
+      "label": "git add",
+      "argv": [
+        "git",
+        "add",
+        "."
+      ],
+      "cwd": "/tmp/socra-five-step-8e40ww50/product-five-step-2102789f",
+      "returncode": 0,
+      "elapsed_ms": 5,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    },
+    {
+      "label": "git commit fixture",
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Socra Smoke",
+        "-c",
+        "user.email=smoke@example.invalid",
+        "commit",
+        "-m",
+        "fixture"
+      ],
+      "cwd": "/tmp/socra-five-step-8e40ww50/product-five-step-2102789f",
+      "returncode": 0,
+      "elapsed_ms": 17,
+      "stdout_tail": "[master (root-commit) bcfdcc9] fixture\n 3 files changed, 20 insertions(+)\n create mode 100644 package.json\n create mode 100644 src/math.js\n create mode 100644 test/math.test.js\n",
+      "stderr_tail": ""
+    },
+    {
+      "label": "socra init",
+      "argv": [
+        "/usr/bin/python3",
+        "-m",
+        "socra_harness.cli",
+        "init",
+        "--project",
+        "/tmp/socra-five-step-8e40ww50/product-five-step-2102789f",
+        "--endpoint",
+        "http://127.0.0.1:18080/v1",
+        "--model",
+        "stub-fixture-oracle-v1",
+        "--force"
+      ],
+      "cwd": "/home/claude/socra2",
+      "returncode": 0,
+      "elapsed_ms": 237,
+      "stdout_tail": "Initialized Socra config: /tmp/socra-five-step-8e40ww50/product-five-step-2102789f/.socra/config.json\nProject: /tmp/socra-five-step-8e40ww50/product-five-step-2102789f\nPackage manager: npm\nTest command: npm run test\nEndpoint: http://127.0.0.1:18080/v1 (reachable)\n",
+      "stderr_tail": ""
+    },
+    {
+      "label": "socra fix",
+      "argv": [
+        "/usr/bin/python3",
+        "-m",
+        "socra_harness.cli",
+        "fix",
+        "Fix add so it returns the sum",
+        "--project",
+        "/tmp/socra-five-step-8e40ww50/product-five-step-2102789f",
+        "--job-id",
+        "five-step-check-001",
+        "--declared-file",
+        "src/math.js"
+      ],
+      "cwd": "/home/claude/socra2",
+      "returncode": 0,
+      "elapsed_ms": 1164,
+      "stdout_tail": "Created fix job: five-step-check-001\nProject: /tmp/socra-five-step-8e40ww50/product-five-step-2102789f\nJob dir: /tmp/socra-five-step-8e40ww50/product-five-step-2102789f/.socra/jobs/five-step-check-001\nPhase: paused\nRan task: task-002\nExecution mode: model_creator_json_contract_sandbox_only\nEndpoint health: ok\nSandbox artifacts: /tmp/socra-five-step-8e40ww50/product-five-step-2102789f/.socra/jobs/five-step-check-001/sandbox/tasks/task-002\nFiles written: 1\nReady tasks now: none\nMilestone runner passed: product-fix-tests\n",
+      "stderr_tail": ""
+    },
+    {
+      "label": "socra review",
+      "argv": [
+        "/usr/bin/python3",
+        "-m",
+        "socra_harness.cli",
+        "review",
+        "--project",
+        "/tmp/socra-five-step-8e40ww50/product-five-step-2102789f",
+        "--job-id",
+        "five-step-check-001",
+        "--reviewer-name",
+        "Socra Smoke"
+      ],
+      "cwd": "/home/claude/socra2",
+      "returncode": 0,
+      "elapsed_ms": 152,
+      "stdout_tail": "# Promotion Diff: task-002\n\n## src/math.js\n\n```diff\n--- a/src/math.js\n+++ b/src/math.js\n@@ -1,3 +1,3 @@\n export function add(a, b) {\n-  return a - b;\n+  return a + b;\n }\n```\n",
+      "stderr_tail": ""
+    },
+    {
+      "label": "socra approve",
+      "argv": [
+        "/usr/bin/python3",
+        "-m",
+        "socra_harness.cli",
+        "approve",
+        "--project",
+        "/tmp/socra-five-step-8e40ww50/product-five-step-2102789f",
+        "--job-id",
+        "five-step-check-001",
+        "--reviewer-name",
+        "Socra Smoke",
+        "--notes",
+        "five-step check approval"
+      ],
+      "cwd": "/home/claude/socra2",
+      "returncode": 0,
+      "elapsed_ms": 130,
+      "stdout_tail": "Promotion human authorization recorded: task-002\nAuthorized for source promotion: True\n",
+      "stderr_tail": ""
+    },
+    {
+      "label": "socra promote",
+      "argv": [
+        "/usr/bin/python3",
+        "-m",
+        "socra_harness.cli",
+        "promote",
+        "--project",
+        "/tmp/socra-five-step-8e40ww50/product-five-step-2102789f",
+        "--job-id",
+        "five-step-check-001"
+      ],
+      "cwd": "/home/claude/socra2",
+      "returncode": 0,
+      "elapsed_ms": 129,
+      "stdout_tail": "Promotion applied: task-002\nApplied files: 1\nReceipt: artifacts/tasks/task-002/promotion-apply/promotion-apply-receipt.json\n",
+      "stderr_tail": ""
+    },
+    {
+      "label": "npm test real tree",
+      "argv": [
+        "npm",
+        "test"
+      ],
+      "cwd": "/tmp/socra-five-step-8e40ww50/product-five-step-2102789f",
+      "returncode": 0,
+      "elapsed_ms": 292,
+      "stdout_tail": "\n> socra-failing-node-fixture@0.0.0 test\n> node --test\n\nTAP version 13\n# Subtest: add returns the arithmetic sum\nok 1 - add returns the arithmetic sum\n  ---\n  duration_ms: 0.843978\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 95.211293\n",
+      "stderr_tail": ""
+    }
+  ],
+  "artifact_hashes": {
+    "events_jsonl": "6b1ec70d374246414f5573f54fc728fa65ce94f6ea15d19e18ab452adb3eb6a5",
+    "dry_run_diff": "6c66aed9bc5154caa9d5242df0f073956f226826bf5e76397070ba6f8f9be1c8",
+    "promotion_patch_bundle": "6ad7c431eca747eaf0ee56f0453321796bd941f630372b104bd5b965e5878587",
+    "promotion_apply_receipt": "ecc940f2cf011b8e48c784ba20af1edf27068064502f9232a17fa88f6aabc6fc",
+    "promoted_source": "5b63136552577a64d788dc3cd4552739d0d60f9e1adb63ec4dfb6932d56fc75d"
+  },
+  "events_of_interest": [
+    {
+      "seq": 12,
+      "type": "creator_output_received",
+      "payload": {
+        "task_id": "task-002",
+        "request_model": "stub-fixture-oracle-v1",
+        "response_model": "stub-fixture-oracle-v1",
+        "finish_reason": "stop",
+        "content_chars": 100,
+        "reasoning_chars": 0,
+        "creator_call_ms": 1,
+        "usage": {
+          "prompt_tokens": 1,
+          "completion_tokens": 1,
+          "total_tokens": 2
+        },
+        "parser_repair_applied": false,
+        "parser_repair": null
+      }
+    },
+    {
+      "seq": 19,
+      "type": "milestone_runner_passed",
+      "payload": {
+        "milestone_id": "product-fix-tests",
+        "command": "npm run test",
+        "returncode": 0,
+        "stdout": "sandbox/milestones/product-fix-tests/logs/stdout.log",
+        "stderr": "sandbox/milestones/product-fix-tests/logs/stderr.log",
+        "overlay_dir": "sandbox/milestones/product-fix-tests/project",
+        "overlays_count": 1,
+        "review_level": "static_gate_only",
+        "promotion_grade": false,
+        "dependency_prep": "none",
+        "manifest_after_command": {
+          "package.json": {
+            "sha256": "fba8e73e9f4b63ac1a6c971849433683e62010f535f656a4be9b573ce7c888d1",
+            "bytes": 150
+          }
+        }
+      }
+    },
+    {
+      "seq": 20,
+      "type": "promotion_artifacts_generated",
+      "payload": {
+        "task_id": "task-002",
+        "generated": true,
+        "changed_file_count": 1,
+        "dry_run_diff": "artifacts/tasks/task-002/dry-run-diff.md",
+        "patch_bundle": "artifacts/tasks/task-002/promotion-patch-bundle.json",
+        "rollback_manifest": "artifacts/tasks/task-002/rollback-manifest.json"
+      }
+    },
+    {
+      "seq": 21,
+      "type": "promotion_diff_presented",
+      "payload": {
+        "task_id": "task-002",
+        "reviewer_role": "human",
+        "reviewer_name": "Socra Smoke",
+        "dry_run_diff": "artifacts/tasks/task-002/dry-run-diff.md",
+        "dry_run_diff_sha256": "6c66aed9bc5154caa9d5242df0f073956f226826bf5e76397070ba6f8f9be1c8",
+        "bundle": "artifacts/tasks/task-002/promotion-patch-bundle.json",
+        "bundle_sha256": "6ad7c431eca747eaf0ee56f0453321796bd941f630372b104bd5b965e5878587",
+        "rollback_manifest": "artifacts/tasks/task-002/rollback-manifest.json",
+        "rollback_manifest_sha256": "a047734cb2ac04dae8034265079de3b9a7126ef40673218a5fc32155f106ad30",
+        "presentation_method": "stdout",
+        "rendered_line_count": 13,
+        "process_exit_status": 0,
+        "elapsed_ms": 0,
+        "displayed_hash_matched_approval_target": true,
+        "notes": ""
+      }
+    },
+    {
+      "seq": 22,
+      "type": "promotion_human_authorized",
+      "payload": {
+        "task_id": "task-002",
+        "authorizer_role": "human",
+        "authorizer_name": "Socra Smoke",
+        "human_source_promotion_authorized": true,
+        "bundle": "artifacts/tasks/task-002/promotion-patch-bundle.json",
+        "bundle_sha256": "6ad7c431eca747eaf0ee56f0453321796bd941f630372b104bd5b965e5878587",
+        "dry_run_diff": "artifacts/tasks/task-002/dry-run-diff.md",
+        "dry_run_diff_sha256": "6c66aed9bc5154caa9d5242df0f073956f226826bf5e76397070ba6f8f9be1c8",
+        "rollback_manifest": "artifacts/tasks/task-002/rollback-manifest.json",
+        "rollback_manifest_sha256": "a047734cb2ac04dae8034265079de3b9a7126ef40673218a5fc32155f106ad30",
+        "presentation_event_seq": 21,
+        "notes": "five-step check approval",
+        "policy": "human_authorization_required_after_ai_prescreen_before_real_project_write",
+        "authorization": "artifacts/tasks/task-002/human-promotion-authorization.json",
+        "authorization_sha256": "1477fe133f20e84eb8b8964c1407501afeb77410f743f11d0c7d0e655048ba0f"
+      }
+    },
+    {
+      "seq": 25,
+      "type": "promotion_applied",
+      "payload": {
+        "task_id": "task-002",
+        "bundle_sha256": "6ad7c431eca747eaf0ee56f0453321796bd941f630372b104bd5b965e5878587",
+        "applied_count": 1,
+        "receipt_path": "artifacts/tasks/task-002/promotion-apply/promotion-apply-receipt.json",
+        "receipt_sha256": "ecc940f2cf011b8e48c784ba20af1edf27068064502f9232a17fa88f6aabc6fc",
+        "rollback_content_snapshot_path": "artifacts/tasks/task-002/promotion-apply/rollback-content-snapshot.json",
+        "rollback_content_snapshot_sha256": "4220eaeba81fc4adf663041e28648ce35011b97344b46945837f2f88854b9338",
+        "human_review": {
+          "event_seq": 22,
+          "reviewer_name": "Socra Smoke",
+          "review": "artifacts/tasks/task-002/human-promotion-authorization.json",
+          "sha256": "1477fe133f20e84eb8b8964c1407501afeb77410f743f11d0c7d0e655048ba0f",
+          "event_type": "promotion_human_authorized",
+          "bundle_sha256": "6ad7c431eca747eaf0ee56f0453321796bd941f630372b104bd5b965e5878587",
+          "dry_run_diff_sha256": "6c66aed9bc5154caa9d5242df0f073956f226826bf5e76397070ba6f8f9be1c8",
+          "rollback_manifest_sha256": "a047734cb2ac04dae8034265079de3b9a7126ef40673218a5fc32155f106ad30",
+          "presentation_event_seq": 21
+        },
+        "real_project_modified": true
+      }
+    }
+  ],
+  "final_source": "export function add(a, b) {\n  return a + b;\n}\n",
+  "workdir_retained": true
+}

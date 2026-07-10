@@ -1,0 +1,9 @@
+{
+  "receipt_type": "public_redaction_provenance",
+  "derivative_of": "docs/preregistrations/cold_real_issue_vm_run_v1.md",
+  "original_sha256": "b0b4066ff02dc260bd9841c6aabd893261f59f09a8b915c36b1680141e947e71",
+  "policy": "REDACTIONS.md",
+  "substitutions": [
+    "operator_identifier"
+  ]
+}

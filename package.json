@@ -1,0 +1,51 @@
+{
+  "name": "wydcode",
+  "version": "0.3.3",
+  "description": "Local-first code fixes staged behind hash-bound human review.",
+  "license": "BUSL-1.1",
+  "author": "Mumpix",
+  "homepage": "https://mumpixdb.com/wydcode",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mumpix/wydcode.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mumpix/wydcode/issues"
+  },
+  "type": "commonjs",
+  "bin": {
+    "wydcode": "bin/socra-harness.js",
+    "socra-harness": "bin/socra-harness.js"
+  },
+  "files": [
+    "bin",
+    "docs",
+    "!docs/launch_post_draft_v1.md",
+    "!docs/generated/npm_package_smoke_20260709.json",
+    "examples/*.md",
+    "examples/*.py",
+    "fixtures",
+    "scripts/*.py",
+    "scripts/*.sh",
+    "!scripts/build_public_snapshot.py",
+    "socra_harness/**/*.py",
+    "README.md",
+    "LICENSE",
+    "SECURITY.md",
+    "pyproject.toml"
+  ],
+  "keywords": [
+    "coding-agent",
+    "local-first",
+    "code-review",
+    "ai",
+    "automation"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "smoke": "SOCRA_CLI_NAME=wydcode node bin/socra-harness.js --help",
+    "pack:check": "npm pack --dry-run"
+  }
+}

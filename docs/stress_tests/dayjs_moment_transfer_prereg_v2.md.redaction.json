@@ -1,0 +1,9 @@
+{
+  "receipt_type": "public_redaction_provenance",
+  "derivative_of": "docs/stress_tests/dayjs_moment_transfer_prereg_v2.md",
+  "original_sha256": "fcfd5dae5b04a4784ad6ac22d2aa991c50aaef757ee9406b1984f169378b168a",
+  "policy": "REDACTIONS.md",
+  "substitutions": [
+    "operator_identifier"
+  ]
+}

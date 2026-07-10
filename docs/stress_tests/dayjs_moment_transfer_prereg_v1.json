@@ -1,0 +1,170 @@
+{
+  "id": "dayjs_moment_transfer_prereg_v1",
+  "created_date": "2026-07-07",
+  "purpose": "Test whether a governed route/gene pack extracted from moment.js can improve Socra+Ornith on Day.js real-repo exam failures without using exam-derived answer knowledge.",
+  "source_exam": {
+    "pack": "docs/stress_tests/dayjs_exam_set_v1.json",
+    "completed_results_commit": "2695d63",
+    "primary_board": {
+      "clean_passes": [
+        "E1",
+        "E3",
+        "E4"
+      ],
+      "fix_from_spec_failures": [
+        "E2",
+        "E5"
+      ]
+    }
+  },
+  "hypothesis": "A broad moment.js-derived behavioral gene pack can supply missing cross-file or cross-repo protocol knowledge that Ornith did not infer from a single Day.js file, improving E2 and/or E5 while leaving E1, E3, and E4 unchanged or no worse.",
+  "contamination_controls": {
+    "forbidden_gene_sources": [
+      "Day.js upstream fix commits for E1-E5",
+      "Day.js hidden gate patches for E1-E5",
+      "Day.js exam failure logs or hidden failure text",
+      "post-exam analysis identifying E2/E5 as the failures",
+      "manual genes written specifically to solve E2 or E5"
+    ],
+    "allowed_primary_source": {
+      "repo": "moment/moment",
+      "reason": "Independently existing mature ancestor library with related identity, parsing, duration, and locale behavior."
+    },
+    "selection_rule": "Systematic breadth extraction, not hand-picked E2/E5 patterns.",
+    "blind_extraction_preference": "If feasible, run the extraction pass in a separate session given only the moment.js source coverage rule and not the Day.js exam board or failed candidate list.",
+    "gene_pack_hash_required_before_rerun": true
+  },
+  "breadth_rule": {
+    "source_modules": [
+      "constructor and identity detection",
+      "parsing token registration and token dispatch",
+      "week and week-year semantics",
+      "quarter semantics",
+      "duration add/subtract and unit conversion",
+      "locale nested data and locale update behavior"
+    ],
+    "minimum_gene_count": 20,
+    "maximum_single_failure_target_fraction": 0.15,
+    "required_gene_metadata": [
+      "gene_id",
+      "source_repo",
+      "source_commit",
+      "source_files",
+      "source_line_ranges_or_function_names",
+      "behavioral_pattern",
+      "recognition_rule",
+      "recommended_action",
+      "risk_level",
+      "nonmatching_suppression_rule"
+    ]
+  },
+  "limitations_recorded_before_rerun": [
+    "The coverage sweep list was authored after the Day.js exam outcomes were known. This is mitigated by a broad source surface, blind extraction within the categories, a minimum 20-gene pack size, route-fire attribution, and a strict no-regression arm, but it remains a limitation for the eventual writeup."
+  ],
+  "pre_rerun_predictions": {
+    "recorded_date": "2026-07-07",
+    "policy": "hidden_gate_feedback_off_same_model_config_fresh_dayjs_checkouts",
+    "predictions": {
+      "E1": {
+        "prediction": "clean_pass_no_regression",
+        "route_fire_expectation": "low_or_suppressed"
+      },
+      "E2": {
+        "prediction": "improves_to_full_pass",
+        "expected_route_family": "constructor_and_identity_detection",
+        "reason": "The missing behavior is a direct identity-tagging protocol exemplar in the moment-derived pack."
+      },
+      "E3": {
+        "prediction": "clean_pass_no_regression",
+        "route_fire_expectation": "low_or_suppressed"
+      },
+      "E4": {
+        "prediction": "clean_pass_no_regression",
+        "route_fire_expectation": "low_or_suppressed"
+      },
+      "E5": {
+        "prediction": "partial_improved_w_or_ww_fixed_no_existing_regression",
+        "expected_route_families": [
+          "week_and_week_year_semantics",
+          "quarter_semantics",
+          "parsing_token_registration_and_dispatch"
+        ],
+        "reason": "Moment-derived genes should expose derived week semantics, but Day.js customParseFormat token-table ordering may remain target-specific."
+      }
+    }
+  },
+  "rerun_protocol": {
+    "model": "ornith-1.0-35b-Q6_K.gguf",
+    "model_config": "same as completed Day.js exam unless a config change is preregistered separately before rerun",
+    "hidden_gate_feedback": "off_for_primary_score",
+    "candidate_set": [
+      "E1",
+      "E2",
+      "E3",
+      "E4",
+      "E5"
+    ],
+    "target_repo_rule": "Use fresh real Day.js checkouts at each candidate's upstream_fix_commit_parent.",
+    "route_fire_logging_required": true,
+    "route_fire_required_fields": [
+      "attempt_id",
+      "exam_id",
+      "route_id",
+      "gene_id",
+      "recognition_score",
+      "action_taken",
+      "suppression_status",
+      "source_gene_pack_hash"
+    ]
+  },
+  "primary_metrics": [
+    "primary_score_by_exam",
+    "attempt_count_by_exam",
+    "route_fire_count_by_exam",
+    "route_precision_on_clean_pass_arm",
+    "parser_repair_rate",
+    "creator_budget_failure_count",
+    "regression_count",
+    "mechanism_shape_against_upstream"
+  ],
+  "score_ladders": {
+    "E2": [
+      "full_pass_hidden_and_novel",
+      "hidden_pass_novel_fail",
+      "unchanged_fix_from_spec_failed",
+      "regressed"
+    ],
+    "E5": [
+      "full_pass_no_existing_regression",
+      "partial_improved_w_or_ww_fixed_no_existing_regression",
+      "partial_unchanged_Q_only_or_week_failure",
+      "regressed_existing_behavior"
+    ]
+  },
+  "pass_conditions": [
+    "At least one of E2 or E5 improves on its preregistered score ladder.",
+    "The improving attempt logs a specific moment-derived route/gene fire before code generation.",
+    "E1, E3, and E4 do not regress in primary score.",
+    "No hidden-gate feedback is used for primary scoring.",
+    "No gene source violates the contamination controls.",
+    "No route weakens reviewer, hidden-gate, or promotion criteria."
+  ],
+  "failure_conditions": [
+    "Gene pack includes Day.js exam-derived answer knowledge.",
+    "Route fires are not attributable to specific genes.",
+    "Routes improve E2/E5 but regress any of E1/E3/E4.",
+    "Route actions hide failures instead of recording them.",
+    "Lift is claimed without route-fire evidence."
+  ],
+  "allowed_claims_if_passed": [
+    "A broad independently sourced moment.js gene pack can improve selected Day.js real-repo exam failures under governed routing.",
+    "The observed lift is cross-repo behavioral transfer, not local-model self-improvement.",
+    "Governed route precision can be measured by fires on failing candidates and suppression on already-clean candidates."
+  ],
+  "blocked_claims": [
+    "Routes learned the Day.js hidden tests.",
+    "The local model became intrinsically better.",
+    "Any hand-picked E2/E5 gene pack demonstrates general RLP.",
+    "A pass on this exam proves broad JavaScript library repair generalization."
+  ]
+}

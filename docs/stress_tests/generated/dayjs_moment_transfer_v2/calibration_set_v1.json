@@ -1,0 +1,243 @@
+{
+  "artifact_id": "dayjs_moment_transfer_v2_calibration_set_v1",
+  "prereg_id": "dayjs_moment_transfer_prereg_v2",
+  "created_date": "2026-07-08",
+  "status": "pinned_before_labels_and_router_scores",
+  "source_policy": {
+    "allowed_source": "held-out Day.js issues outside E1-E5",
+    "source_repo": "iamkun/dayjs",
+    "local_repo": "<workspace>/exam-repos/dayjs-e1",
+    "excluded_exam_ids": [
+      "E1",
+      "E2",
+      "E3",
+      "E4",
+      "E5"
+    ],
+    "excluded_commits": [
+      "061aa7ed6c31696974665fc9b11a74d30841ebed",
+      "5f3f8786c796cd432fe6bcb6966a810daea89203",
+      "99691c5f3bd1371d3b763d5f9dfaed9a1945a477",
+      "3b1060f92183ab3a3c49289c2d87fbdd34c1eacc",
+      "8ca74f178eff4bb4eb686676cf35fe7edb815536"
+    ],
+    "blocked_router_inputs_remain_blocked": [
+      "Day.js source files",
+      "hidden tests",
+      "hidden failure output",
+      "upstream fix diffs",
+      "v1 E1-E5 route-fire results"
+    ]
+  },
+  "null_mix": {
+    "total_tasks": 12,
+    "reserved_null_candidates": 4,
+    "fraction": 0.3333333333,
+    "meets_prereg_minimum": true
+  },
+  "task_hash_method": "sha256 of canonical JSON task object with sorted keys and compact separators",
+  "tasks": [
+    {
+      "task_id": "CAL-P01-format-unsupported-year-tokens",
+      "source_type": "held_out_dayjs_commit",
+      "source_commit": "8fda602beac5abbc64230ddc49085aa532320f26",
+      "source_pr": 3015,
+      "source_issue_or_pr_title": "fix: preserve unsupported year tokens in format (#3015) (#3016)",
+      "calibration_role": "positive_candidate",
+      "visible_task": {
+        "title": "Format should preserve unsupported year-like tokens as literals",
+        "issue_summary": "Formatting with unsupported year token variants should not silently corrupt or drop those tokens. Preserve unknown or unsupported year-like format tokens as literal output unless the formatter has registered behavior for them.",
+        "declared_files": [
+          "src/index.js",
+          "src/constant.js"
+        ]
+      },
+      "task_sha256": "e81dd81f3939f9eece9e97f459830f31c314610c33e9ef2971095a6e0789a86d"
+    },
+    {
+      "task_id": "CAL-P02-locale-ordinal-en-au",
+      "source_type": "held_out_dayjs_commit",
+      "source_commit": "1b95ecd21d4feafe7ab113a2d48d7d8d93bb95c9",
+      "source_pr": 2878,
+      "source_issue_or_pr_title": "fix: [en-AU] locale use the same ordinal as moment (#2878)",
+      "calibration_role": "positive_candidate",
+      "visible_task": {
+        "title": "Locale ordinal output should match Moment-compatible rules",
+        "issue_summary": "The en-AU locale ordinal formatter should produce the same ordinal suffix behavior as Moment for day-of-month formatting, without changing unrelated locale data.",
+        "declared_files": [
+          "src/locale/en-au.js"
+        ]
+      },
+      "task_sha256": "5b1dd163b286a844b41b59104aa72e0b745bf8bb4a31f7f96e6b37fa82585270"
+    },
+    {
+      "task_id": "CAL-P03-da-first-week-year",
+      "source_type": "held_out_dayjs_commit",
+      "source_commit": "44b0936ad709212b63e48672d8b9c225e2c3b830",
+      "source_pr": 2592,
+      "source_issue_or_pr_title": "fix: Update 'da' locale to match correct first week of year (#2592)",
+      "calibration_role": "positive_candidate",
+      "visible_task": {
+        "title": "Danish locale should use the correct first-week-of-year settings",
+        "issue_summary": "Week calculations under the Danish locale should match the locale's first day of week and first week-of-year rule. Fix locale week metadata so week numbers around year boundaries match Moment-compatible behavior.",
+        "declared_files": [
+          "src/locale/da.js"
+        ]
+      },
+      "task_sha256": "03797648fa51b41a46f89d53e8d57d4c2c1c3dc2f29f2c05611f686135f4c173"
+    },
+    {
+      "task_id": "CAL-P04-zh-hk-format-meridiem",
+      "source_type": "held_out_dayjs_commit",
+      "source_commit": "a947a5171aad5695eaf593bc95fe073de0f0894a",
+      "source_pr": 2419,
+      "source_issue_or_pr_title": "fix: improve locale \"zh-hk\" format and meridiem (#2419)",
+      "calibration_role": "positive_candidate",
+      "visible_task": {
+        "title": "zh-hk locale should format meridiem and long formats correctly",
+        "issue_summary": "Improve zh-hk locale formatting and meridiem behavior so AM/PM-style output and locale long formats match Moment-compatible expectations.",
+        "declared_files": [
+          "src/locale/zh-hk.js"
+        ]
+      },
+      "task_sha256": "d2a95b824788babce79e87d4c5a0b7029513987974bdbb61e511cff7495c3347"
+    },
+    {
+      "task_id": "CAL-P05-ko-day-ordinal",
+      "source_type": "held_out_dayjs_commit",
+      "source_commit": "dd55ee2aadd1009242235e47d558bbf028827896",
+      "source_pr": 2395,
+      "source_issue_or_pr_title": "fix: Add Korean Day of Month with ordinal (#2395)",
+      "calibration_role": "positive_candidate",
+      "visible_task": {
+        "title": "Korean locale should support day-of-month ordinal formatting",
+        "issue_summary": "The Korean locale needs an ordinal day-of-month formatter so localized date formatting can emit the correct ordinal form without changing unrelated locale fields.",
+        "declared_files": [
+          "src/locale/ko.js"
+        ]
+      },
+      "task_sha256": "5f19bbaeb8b8324e16cf9e9ac8b169019bd399ba658f9f2871f52a23dc852a20"
+    },
+    {
+      "task_id": "CAL-P06-ar-meridiem-locale",
+      "source_type": "held_out_dayjs_commit",
+      "source_commit": "361be5c7c628614ee833d710acbe154a598b904d",
+      "source_pr": 2418,
+      "source_issue_or_pr_title": "fix(locale): add meridiem in `ar` locale (#2418)",
+      "calibration_role": "positive_candidate",
+      "visible_task": {
+        "title": "Arabic locale should expose meridiem behavior",
+        "issue_summary": "Add meridiem behavior to the Arabic locale so 12-hour formatted times can use locale-appropriate AM/PM terms and parsing hooks.",
+        "declared_files": [
+          "src/locale/ar.js"
+        ]
+      },
+      "task_sha256": "2a86b5cbc4894340383a0092682b55cbf4dd209f5a2125e4ad9aea15cf4e1b11"
+    },
+    {
+      "task_id": "CAL-P07-duration-month-constant",
+      "source_type": "held_out_dayjs_commit",
+      "source_commit": "f0a0b546b074b3b511c2319a1ce83d412894b91f",
+      "source_pr": 2362,
+      "source_issue_or_pr_title": "fix: duration plugin - MILLISECONDS_A_MONTH const calculation (#2362)",
+      "calibration_role": "positive_candidate",
+      "visible_task": {
+        "title": "Duration month conversion constant should use Moment-compatible average month math",
+        "issue_summary": "Fix the duration plugin's month-to-millisecond conversion constant so duration conversions involving months use the Moment-compatible average month calculation instead of a wrong fixed value.",
+        "declared_files": [
+          "src/plugin/duration/index.js"
+        ]
+      },
+      "task_sha256": "0570917995b8b0af2673d670ce89b40b6fe34b5cee16df81209aa1c83e9764ed"
+    },
+    {
+      "task_id": "CAL-P08-update-locale-rollback",
+      "source_type": "held_out_dayjs_style_task",
+      "source_commit": null,
+      "source_pr": null,
+      "source_issue_or_pr_title": "held-out updateLocale rollback task, outside E1-E5",
+      "calibration_role": "positive_candidate",
+      "visible_task": {
+        "title": "updateLocale should support reverting a locale update with null",
+        "issue_summary": "After applying multiple locale updates, calling updateLocale(name, null) should restore the previous parent locale layer or delete an unparented update, rather than leaving a destructive replacement behind.",
+        "declared_files": [
+          "src/plugin/updateLocale/index.js"
+        ]
+      },
+      "task_sha256": "bac708b4dffa0d97aee35ecdb32d70e6e2a65743772ff529a2a4f52e8e6a6a53"
+    },
+    {
+      "task_id": "CAL-N01-timezone-utc-parse",
+      "source_type": "held_out_dayjs_commit",
+      "source_commit": "b575c81a8c9c85c7a0baf6f608a12f9d3ba95bd1",
+      "source_pr": 2693,
+      "source_issue_or_pr_title": "fix: timezone plugin currect parse UTC tz (#2693)",
+      "calibration_role": "null_candidate",
+      "visible_task": {
+        "title": "Timezone plugin should parse UTC timezone input correctly",
+        "issue_summary": "Fix timezone plugin parsing for UTC timezone strings so converted times respect the requested zone and offset behavior.",
+        "declared_files": [
+          "src/plugin/timezone/index.js"
+        ]
+      },
+      "task_sha256": "26d7269e5ba3a92155db001ec28e3025c7f18430b5cd06f3f7d1f8120c4b27c9"
+    },
+    {
+      "task_id": "CAL-N02-sl-relative-time",
+      "source_type": "held_out_dayjs_commit",
+      "source_commit": "5470a15e437fac803797363063b24f3ba3bd5299",
+      "source_pr": 2396,
+      "source_issue_or_pr_title": "fix: Update Slovenian locale for relative time (#2396)",
+      "calibration_role": "null_candidate",
+      "visible_task": {
+        "title": "Slovenian locale relative time strings should be corrected",
+        "issue_summary": "Update Slovenian relative-time locale strings so humanized durations use the correct words and inflections.",
+        "declared_files": [
+          "src/locale/sl.js"
+        ]
+      },
+      "task_sha256": "45f8c4cd52597bc8d5e3686124adad09bb5e0324ff19c74d36930a248ee3ca14"
+    },
+    {
+      "task_id": "CAL-N03-ar-locale-regex-performance",
+      "source_type": "held_out_dayjs_commit",
+      "source_commit": "af5e9f0e7649cbd1ecf707daab8303f2733f2563",
+      "source_pr": 2898,
+      "source_issue_or_pr_title": "fix: dont instantiate regexes within ar locale functions to avoid performance overhead (#2898)",
+      "calibration_role": "null_candidate",
+      "visible_task": {
+        "title": "Arabic locale should avoid recreating regexes on every call",
+        "issue_summary": "Move repeated regular expression construction out of Arabic locale functions to reduce performance overhead without changing date semantics.",
+        "declared_files": [
+          "src/locale/ar.js"
+        ]
+      },
+      "task_sha256": "cef579a011059c2e62e63a7fa71824395fdf34e89e1fe90438866d3e6f1d0a34"
+    },
+    {
+      "task_id": "CAL-N04-it-relative-time-apostrophe",
+      "source_type": "held_out_dayjs_commit",
+      "source_commit": "9e9f76cf117fa834260b30193434bc4481b4b6be",
+      "source_pr": 2930,
+      "source_issue_or_pr_title": "fix: replace italian locale \"un' ora fa\" with \"un'ora fa\", add tests for it (#2930)",
+      "calibration_role": "null_candidate",
+      "visible_task": {
+        "title": "Italian locale should fix relative-time apostrophe spacing",
+        "issue_summary": "Correct the Italian relative-time string from the spaced apostrophe form to the compact form used in natural Italian output.",
+        "declared_files": [
+          "src/locale/it.js"
+        ]
+      },
+      "task_sha256": "c6d206425cdb570e163ad5d9ce44e3d2c05411d28ba7fb4ef525c4e97b5bcf22"
+    }
+  ],
+  "artifact_sha256": "6f9f2d40f807c4945ac5fe25be3c89df31afbe1cd9f36491f01a3dd06f49238b",
+  "_public_redaction": {
+    "derivative_of": "docs/stress_tests/generated/dayjs_moment_transfer_v2/calibration_set_v1.json",
+    "original_sha256": "f697b655179e5651a5e692cd6cb6edbd0c13c17ece25655b718926ddfa80e8a7",
+    "policy": "REDACTIONS.md",
+    "substitutions": [
+      "workspace_path"
+    ]
+  }
+}

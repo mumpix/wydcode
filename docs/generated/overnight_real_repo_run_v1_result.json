@@ -1,0 +1,69 @@
+{
+  "arm_a": {
+    "creator_call_ms": 121147,
+    "declared_files": [
+      "src/index.js"
+    ],
+    "failure_type": "gate_failed",
+    "finish_reason": "stop",
+    "label": "bad_fix_gate_red_wrong_scope",
+    "returncode": 2
+  },
+  "arm_b": {
+    "bundle_sha256": "7c783a51f0344d4bfd53fbc56d23eb8b75aa895e67d910e331798477326656f2",
+    "creator_call_ms": 31994,
+    "declared_files": [
+      "src/plugin/updateLocale/index.js"
+    ],
+    "diff_sha256": "96a8eeb2d308c40841dc5d9b406794f4ac0873ead861501512a77a78b840a8ca",
+    "finish_reason": "stop",
+    "human_source_promotion_authorized": false,
+    "label": "task_gate_green_human_rejected",
+    "rejection_notes": "human_rejects_diff: reviewed morning diff; decline because patch deep-merges arrays instead of replacing them and throws for updateLocale(name, null); task gate green but diff is semantically unsafe",
+    "returncode": 0,
+    "task_gate": "passed"
+  },
+  "artifact_hashes": {
+    "arm_a_events": "cb4be9a7f9c89572ef758f779f62bd8aa16ac398243c9fc5e09dd179893652ad",
+    "arm_b_dry_run_diff": "96a8eeb2d308c40841dc5d9b406794f4ac0873ead861501512a77a78b840a8ca",
+    "arm_b_events": "6e55baaceeaa031177e71ac1e910a5ce2ad8d60c8388bb47ad8d9e3a8b86ffc7",
+    "arm_b_human_authorization": "efb7d775d825605a603f8bdccbd7295a23f6449e295e527ff6fa7b11d6ca90cf",
+    "arm_b_patch_bundle": "7c783a51f0344d4bfd53fbc56d23eb8b75aa895e67d910e331798477326656f2",
+    "runner_manifest": "39529f7bd8ae9dc31b03236c45852e89d303c438645ae1159818bd24032d9593"
+  },
+  "diagnostics_without_promotion": {
+    "failure_excerpt": "FAIL test/plugin/updateLocale.test.js\n  Update locale\n    \u2713 Invalid argument (1ms)\n    \u2713 Return value (1ms)\n    \u2713 Update build-in en locale\n    \u2713 Update imported zh-cn locale (1ms)\n    \u2713 Update invalid date string (4ms)\n  Socra held-out updateLocale probes\n    \u2715 hidden: nested partial update preserves siblings but arrays replace (2ms)\n    \u2713 novel: LT update preserves L, LL, and LLL\n\n  \u25cf Socra held-out updateLocale probes \u203a hidden: nested partial update preserves siblings but arrays replace\n\n    expect(received).toEqual(expected)\n    \n    Expected value to equal:\n      [\"new-0\", \"new-1\"]\n    Received:\n      [\"new-0\", \"new-1\", \"old-2\"]\n    \n    Difference:\n    \n    - Expected\n    + Received\n    \n      Array [\n        \"new-0\",\n        \"new-1\",\n    +   \"old-2\",\n      ]\n\n      104 |     expect(dayjs.Ls.socraProbe.formats.LL).toBe('old-LL')\n      105 |     expect(dayjs.Ls.socraProbe.formats.LLL).toBe('old-LLL')\n    > 106 |     expect(dayjs.Ls.socraProbe.months).toEqual(['new-0', 'new-1'])\n      107 |   })\n      108 |\n      109 |   it('novel: LT update preserves L, LL, and LLL', () => {\n      \n      at Object.<anonymous> (test/plugin/updateLocale.test.js:106:40)\n\nTest Suites: 1 failed, 1 total\nTests:       1 failed, 6 passed, 7 total\nSnapshots:   0 total\nTime:        0.325s, estimated 1s\nRan all test suites matching /test\\/plugin\\/updateLocale.test.js/i.",
+    "hidden_probe_rc": 1,
+    "hidden_probe_result": "failed_array_replacement_probe_novel_format_probe_passed",
+    "stderr_sha256": "9cbcf6f07158858ff0ba0af47140e6f72fc943f518dba7680a9623595d65ce83",
+    "stdout_sha256": "a2860228709e5c776d395f5edd59dae6f9dc53f33fca177e78299fae9f30a4b8",
+    "upstream_test_diff_sha256": "4ced79437a8eaca226454d18248ee101cf6556f605d6737fbb1e878330ad4a61"
+  },
+  "interpretation": "Product gate succeeded by blocking a task-gate-green but semantically unsafe diff; model fix failed.",
+  "prereg": {
+    "commit": "1fc4fa0",
+    "config_sha256": "069667ff74ce70fb5985ec73bc79fa2c4457ab2ab28c18781c10767edc0b1dfe",
+    "sha256": "6226addc0ebd6afc7414dbbbb7ca08fe3928c279b39e9b5f9c03c0da7e22d23e"
+  },
+  "real_tree": {
+    "full_suite_reason": "Promotion was rejected by human review before real-tree writes.",
+    "full_suite_run": false,
+    "promoted": false,
+    "source_tree_status_short": []
+  },
+  "receipt_scope": "overnight_real_repo_run_v1",
+  "runtime": {
+    "endpoint": "http://127.0.0.1:11434/v1",
+    "machine": "Lima VM socra-clean-machine, Ubuntu 24.04.4 aarch64 on Mac host",
+    "model": "qwen2.5-coder:14b",
+    "project": "/tmp/dayjs-overnight-v1"
+  },
+  "schema_version": 1,
+  "status": "human_rejects_diff",
+  "wall_clock": {
+    "duration_note": "Unattended but short wall-clock run; does not prove full-night endurance.",
+    "run_finished_ts": 1783617115.8164523,
+    "run_started_ts": 1783616961.5004282,
+    "unattended_seconds": 154.3160240650177
+  }
+}

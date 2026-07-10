@@ -1,0 +1,10 @@
+{
+  "receipt_type": "public_redaction_provenance",
+  "derivative_of": "examples/humaneval-ornith.md",
+  "original_sha256": "1082d2c92372124d948a04b5892714b6183b8dc06b72c97264b8e0ea4bb250cb",
+  "policy": "REDACTIONS.md",
+  "substitutions": [
+    "workspace_path",
+    "model_directory"
+  ]
+}

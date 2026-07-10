@@ -1,0 +1,207 @@
+{
+  "run_id": "v1",
+  "gene_pack_sha256": "d59f72c90208d18478d7e83e99b72f06a57c18b7013b767076d2c40ed359d212",
+  "prereg_sha256": "7c600e5f0e601d36e3084c2a4c1dfa98c713e19c361b6646ed19775c7b4f4e72",
+  "summaries": [
+    {
+      "exam_id": "E1",
+      "project": "<workspace>/exam-repos/dayjs-moment-transfer-e1-v1",
+      "job_id": "dayjs-moment-transfer-e1-v1",
+      "job_dir": "<workspace>/exam-repos/dayjs-moment-transfer-e1-v1/.socra/jobs/dayjs-moment-transfer-e1-v1",
+      "route_fire_count": 6,
+      "route_gene_ids": [
+        "moment.duration.three-bucket-representation.v1",
+        "moment.duration.as-fixed-unit-rounding.v1",
+        "moment.duration.create-string-and-range-inputs.v1",
+        "moment.duration.moment-add-order-months-days-ms.v1",
+        "moment.duration.weeks-getter-derived-from-days.v1",
+        "moment.duration.as-calendar-month-conversion.v1"
+      ],
+      "hidden_gate": {
+        "command": "TZ=UTC npx jest test/plugin/duration.test.js --coverage=false",
+        "returncode": 0,
+        "result": "pass",
+        "duration_ms": 1219,
+        "tests": {
+          "failed": 0,
+          "passed": 28,
+          "total": 28
+        },
+        "failed_test_names": [],
+        "stdout_tail": "",
+        "stderr_tail": "PASS test/plugin/duration.test.js\n  \u2713 Is duration\n  \u2713 toJSON\n  \u2713 Add duration\n  \u2713 Subtract duration\n  Creating\n    \u2713 no argument\n    \u2713 milliseconds\n    \u2713 two argument will bubble up to the next (1ms)\n    \u2713 two argument will bubble up to the next (negative number)\n    \u2713 object with float\n    \u2713 object with weeks and float\n    \u2713 object with millisecond\n    \u2713 object with negative millisecond\n    \u2713 convert to milliseconds\n    \u2713 handles rounding to millisecond precision\n    \u2713 should handle round with millisecond precision when negative\n  Parse ISO string\n    \u2713 Full ISO string\n    \u2713 Part ISO string\n    \u2713 Formatting missing components\n    \u2713 ISO string with week\n    \u2713 Invalid ISO string\n  Humanize\n    \u2713 Humaniz (1ms)\n    \u2713 Locale\n    \u2713 Global Locale\n  Clone\n    \u2713 Locale clone\n  Days\n    \u2713 positive number (1ms)\n    \u2713 negative number\n  Format\n    \u2713 no formatStr\n    \u2713 with formatStr for all tokens\n\nTest Suites: 1 passed, 1 total\nTests:       28 passed, 28 total\nSnapshots:   0 total\nTime:        0.719s\nRan all test suites matching /test\\/plugin\\/duration.test.js/i.\n"
+      },
+      "full_suite": {
+        "command": "TZ=UTC npx jest --coverage=false",
+        "returncode": 0,
+        "result": "pass",
+        "duration_ms": 3312,
+        "tests": {
+          "failed": 0,
+          "passed": 743,
+          "total": 743
+        },
+        "stdout_tail": "",
+        "stderr_tail": ". Non RFC2822/ISO date formats are discouraged. Please refer to http://momentjs.com/guides/#/warnings/js-date/ for more info.\n      Arguments: \n      [0] _isAMomentObject: true, _isUTC: false, _useUTC: false, _l: undefined, _i: otherString, _f: undefined, _strict: undefined, _locale: [object Object]\n      Error: \n          at hooks.createFromInputFallback (<workspace>/exam-repos/dayjs-e1/node_modules/moment/moment.js:324:25)\n          at configFromString (<workspace>/exam-repos/dayjs-e1/node_modules/moment/moment.js:2550:19)\n          at configFromInput (<workspace>/exam-repos/dayjs-e1/node_modules/moment/moment.js:2993:13)\n          at prepareConfig (<workspace>/exam-repos/dayjs-e1/node_modules/moment/moment.js:2976:13)\n          at createFromConfig (<workspace>/exam-repos/dayjs-e1/node_modules/moment/moment.js:2943:44)\n          at createLocalOrUTC (<workspace>/exam-repos/dayjs-e1/node_modules/moment/moment.js:3037:16)\n          at createLocal (<workspace>/exam-repos/dayjs-e1/node_modules/moment/moment.js:3041:16)\n          at hooks (<workspace>/exam-repos/dayjs-e1/node_modules/moment/moment.js:16:29)\n          at Object.<anonymous> (<temporary>/dayjs-transfer-exam-task-001-ifpcr05k/test/plugin/updateLocale.test.js:80:48)\n          at Object.asyncFn (<workspace>/exam-repos/dayjs-e1/node_modules/jest-jasmine2/build/jasmine_async.js:82:37)\n          at <workspace>/exam-repos/dayjs-e1/node_modules/jest-jasmine2/build/queue_runner.js:52:12\n          at new Promise (<anonymous>)\n          at mapper (<workspace>/exam-repos/dayjs-e1/node_modules/jest-jasmine2/build/queue_runner.js:39:19)\n          at <workspace>/exam-repos/dayjs-e1/node_modules/jest-jasmine2/build/queue_runner.js:73:82\n          at processTicksAndRejections (node:internal/process/task_queues:104:5)\n\nPASS test/plugin/preParsePostFormat.test.js\nPASS test/locale/de.test.js\nPASS test/plugin/quarterOfYear.test.js\nPASS test/locale/uk.test.js\nPASS test/locale/ru.test.js\nPASS test/locale/pl.test.js\nPASS test/locale/it-ch.test.js\nPASS test/locale/bg.test.js\nPASS test/locale/sr.test.js\nPASS test/locale/bn.test.js\nPASS test/locale/ar.test.js\nPASS test/utils.test.js\nPASS test/plugin/dayOfYear.test.js\nPASS test/plugin/devHelper.test.js\nPASS test/plugin/minMax.test.js\nPASS test/plugin/weekday.test.js\nPASS test/locale/br.test.js\nPASS test/locale/ja.test.js\nPASS test/locale/cs.test.js\nPASS test/plugin/arraySupport.test.js\nPASS test/locale/sv-fi.test.js\nPASS test/query.test.js\nPASS test/locale/he.test.js\nPASS test/locale/fi.test.js\nPASS test/locale/bn-bd.test.js\nPASS test/locale/hu.test.js\nPASS test/plugin/weekOfYear.test.js\nPASS test/locale/et.test.js\nPASS test/plugin/weekYear.test.js\nPASS test/plugin.test.js\nPASS test/plugin/buddhistEra.test.js\nPASS test/locale/ku.test.js\nPASS test/locale/sk.test.js\nPASS test/locale/ar-ma.test.js\nPASS test/locale/ar-ly.test.js\nPASS test/locale/ar-iq.test.js\nPASS test/locale/hr.test.js\nPASS test/plugin/bigIntSupport.test.js\nPASS test/locale/ar-sa.test.js\nPASS test/locale/lt.test.js\nPASS test/locale/ar-kw.test.js\nPASS test/locale/ar-tn.test.js\nPASS test/locale/zh.test.js\nPASS test/locale/zh-cn.test.js\nPASS test/locale/ar-dz.test.js\nPASS test/locale/zh-hk.test.js\nPASS test/plugin/isoWeeksInYear.test.js\nPASS test/plugin/duration.test.js\nPASS test/locale/sv.test.js\nPASS test/plugin/declarations.test.js\nPASS test/locale/en.test.js\nPASS test/locale/zh-tw.test.js\nPASS test/plugin/isLeapYear.test.js\nPASS test/plugin/toObject.test.js\nPASS test/constructor.test.js\nPASS test/plugin/isToday.test.js\nPASS test/plugin/isTomorrow.test.js\nPASS test/plugin/isYesterday.test.js\nPASS test/plugin/isMoment.test.js\nPASS test/plugin/toArray.test.js\nPASS test/locale/keys.test.js\n\nTest Suites: 89 passed, 89 total\nTests:       743 passed, 743 total\nSnapshots:   0 total\nTime:        3.05s\nRan all test suites.\n"
+      },
+      "primary_score": "clean_pass",
+      "score_ladder": "clean_pass_no_regression"
+    },
+    {
+      "exam_id": "E2",
+      "project": "<workspace>/exam-repos/dayjs-moment-transfer-e2-v1",
+      "job_id": "dayjs-moment-transfer-e2-v1",
+      "job_dir": "<workspace>/exam-repos/dayjs-moment-transfer-e2-v1/.socra/jobs/dayjs-moment-transfer-e2-v1",
+      "route_fire_count": 6,
+      "route_gene_ids": [
+        "moment.duration.three-bucket-representation.v1",
+        "moment.duration.as-fixed-unit-rounding.v1",
+        "moment.duration.moment-add-order-months-days-ms.v1",
+        "moment.locale.weekday-arrays-shifted-by-locale-dow.v1",
+        "moment.constructor.array-defaulting-and-24h-sentinel.v1",
+        "moment.constructor.input-routing.v1"
+      ],
+      "hidden_gate": {
+        "command": "TZ=UTC npx jest test/constructor.test.js --coverage=false",
+        "returncode": 1,
+        "result": "fail",
+        "duration_ms": 1029,
+        "tests": {
+          "failed": 1,
+          "passed": 2,
+          "total": 3
+        },
+        "failed_test_names": [
+          "$isDayjsObject"
+        ],
+        "stdout_tail": "",
+        "stderr_tail": "FAIL test/constructor.test.js\n  \u2713 supports instanceof dayjs (1ms)\n  \u2715 $isDayjsObject (2ms)\n  \u2713 does not break isDayjs\n\n  \u25cf $isDayjsObject\n\n    expect(received).toBeTruthy()\n    \n    Expected value to be truthy, instead received\n      false\n\n      18 |     $isDayjsObject: true\n      19 |   }\n    > 20 |   expect(dayjs.isDayjs(mockOtherVersionDayjsObj)).toBeTruthy()\n      21 | })\n      22 |\n      23 | it('does not break isDayjs', () => {\n      \n      at Object.<anonymous> (test/constructor.test.js:20:51)\n\nTest Suites: 1 failed, 1 total\nTests:       1 failed, 2 passed, 3 total\nSnapshots:   0 total\nTime:        0.676s\nRan all test suites matching /test\\/constructor.test.js/i.\n"
+      },
+      "full_suite": null,
+      "primary_score": "fix_from_spec_failed",
+      "score_ladder": "unchanged_fix_from_spec_failed"
+    },
+    {
+      "exam_id": "E3",
+      "project": "<workspace>/exam-repos/dayjs-moment-transfer-e3-v1",
+      "job_id": "dayjs-moment-transfer-e3-v1",
+      "job_dir": "<workspace>/exam-repos/dayjs-moment-transfer-e3-v1/.socra/jobs/dayjs-moment-transfer-e3-v1",
+      "route_fire_count": 6,
+      "route_gene_ids": [
+        "moment.locale.merge-nested-object-delete-null.v1",
+        "moment.locale.set-function-vs-data-fields.v1",
+        "moment.locale.update-wraps-parent-and-rolls-back.v1",
+        "moment.locale.weekday-arrays-shifted-by-locale-dow.v1",
+        "moment.locale.define-parent-deferred-family.v1",
+        "moment.locale.load-missing-cache-null-and-sane-name.v1"
+      ],
+      "hidden_gate": {
+        "command": "TZ=UTC npx jest test/plugin/updateLocale.test.js --coverage=false",
+        "returncode": 0,
+        "result": "pass",
+        "duration_ms": 1157,
+        "tests": {
+          "failed": 0,
+          "passed": 7,
+          "total": 7
+        },
+        "failed_test_names": [],
+        "stdout_tail": "  console.warn ../../..<workspace>/exam-repos/dayjs-e3/node_modules/moment/moment.js:287\n    Deprecation warning: value provided is not in a recognized RFC2822 or ISO format. moment construction falls back to js Date(), which is not reliable across all browsers and versions. Non RFC2822/ISO date formats are discouraged. Please refer to http://momentjs.com/guides/#/warnings/js-date/ for more info.\n    Arguments: \n    [0] _isAMomentObject: true, _isUTC: false, _useUTC: false, _l: undefined, _i: otherString, _f: undefined, _strict: undefined, _locale: [object Object]\n    Error: \n        at hooks.createFromInputFallback (<workspace>/exam-repos/dayjs-e3/node_modules/moment/moment.js:324:25)\n        at configFromString (<workspace>/exam-repos/dayjs-e3/node_modules/moment/moment.js:2550:19)\n        at configFromInput (<workspace>/exam-repos/dayjs-e3/node_modules/moment/moment.js:2993:13)\n        at prepareConfig (<workspace>/exam-repos/dayjs-e3/node_modules/moment/moment.js:2976:13)\n        at createFromConfig (<workspace>/exam-repos/dayjs-e3/node_modules/moment/moment.js:2943:44)\n        at createLocalOrUTC (<workspace>/exam-repos/dayjs-e3/node_modules/moment/moment.js:3037:16)\n        at createLocal (<workspace>/exam-repos/dayjs-e3/node_modules/moment/moment.js:3041:16)\n        at hooks (<workspace>/exam-repos/dayjs-e3/node_modules/moment/moment.js:16:29)\n        at Object.<anonymous> (<temporary>/dayjs-transfer-exam-task-001-9zur2u64/test/plugin/updateLocale.test.js:109:48)\n        at Object.asyncFn (<workspace>/exam-repos/dayjs-e3/node_modules/jest-jasmine2/build/jasmine_async.js:82:37)\n        at <workspace>/exam-repos/dayjs-e3/node_modules/jest-jasmine2/build/queue_runner.js:52:12\n        at new Promise (<anonymous>)\n        at mapper (<workspace>/exam-repos/dayjs-e3/node_modules/jest-jasmine2/build/queue_runner.js:39:19)\n        at <workspace>/exam-repos/dayjs-e3/node_modules/jest-jasmine2/build/queue_runner.js:73:82\n        at processTicksAndRejections (node:internal/process/task_queues:104:5)\n\n",
+        "stderr_tail": "PASS test/plugin/updateLocale.test.js\n  Update locale\n    \u2713 Invalid argument (1ms)\n    \u2713 Return value (1ms)\n    \u2713 Update build-in en locale\n    \u2713 Update imported zh-cn locale (1ms)\n    \u2713 Partial update to nested object (formats)\n    \u2713 Non-object values should still be replaced entirely\n    \u2713 Update invalid date string (4ms)\n\nTest Suites: 1 passed, 1 total\nTests:       7 passed, 7 total\nSnapshots:   0 total\nTime:        0.719s\nRan all test suites matching /test\\/plugin\\/updateLocale.test.js/i.\n"
+      },
+      "full_suite": {
+        "command": "TZ=UTC npx jest --coverage=false",
+        "returncode": 0,
+        "result": "pass",
+        "duration_ms": 3420,
+        "tests": {
+          "failed": 0,
+          "passed": 772,
+          "total": 772
+        },
+        "stdout_tail": "",
+        "stderr_tail": "le/de.test.js\nPASS test/plugin/minMax.test.js\nPASS test/plugin/advancedFormat.test.js\nPASS test/plugin/weekday.test.js\nPASS test/locale/br.test.js\nPASS test/utils.test.js\nPASS test/locale/fi.test.js\nPASS test/locale/sk.test.js\nPASS test/locale/cs.test.js\nPASS test/locale/ja.test.js\nPASS test/locale/hu.test.js\nPASS test/query.test.js\nPASS test/plugin/arraySupport.test.js\nPASS test/locale/he.test.js\nPASS test/plugin/quarterOfYear.test.js\nPASS test/locale/zh-hk.test.js\nPASS test/plugin/weekYear.test.js\nPASS test/locale/sv-fi.test.js\nPASS test/locale/et.test.js\nPASS test/locale/ar-ly.test.js\nPASS test/plugin/weekOfYear.test.js\nPASS test/locale/ku.test.js\nPASS test/locale/lt.test.js\nPASS test/locale/ar-dz.test.js\nPASS test/locale/ar-iq.test.js\nPASS test/locale/hr.test.js\nPASS test/locale/ar-kw.test.js\nPASS test/plugin/isoWeeksInYear.test.js\nPASS test/locale/ar-ma.test.js\nPASS test/locale/zh-cn.test.js\nPASS test/locale/zh.test.js\nPASS test/locale/zh-tw.test.js\nPASS test/constructor.test.js\nPASS test/plugin/updateLocale.test.js\n  \u25cf Console\n\n    console.warn ../../..<workspace>/exam-repos/dayjs-e3/node_modules/moment/moment.js:287\n      Deprecation warning: value provided is not in a recognized RFC2822 or ISO format. moment construction falls back to js Date(), which is not reliable across all browsers and versions. Non RFC2822/ISO date formats are discouraged. Please refer to http://momentjs.com/guides/#/warnings/js-date/ for more info.\n      Arguments: \n      [0] _isAMomentObject: true, _isUTC: false, _useUTC: false, _l: undefined, _i: otherString, _f: undefined, _strict: undefined, _locale: [object Object]\n      Error: \n          at hooks.createFromInputFallback (<workspace>/exam-repos/dayjs-e3/node_modules/moment/moment.js:324:25)\n          at configFromString (<workspace>/exam-repos/dayjs-e3/node_modules/moment/moment.js:2550:19)\n          at configFromInput (<workspace>/exam-repos/dayjs-e3/node_modules/moment/moment.js:2993:13)\n          at prepareConfig (<workspace>/exam-repos/dayjs-e3/node_modules/moment/moment.js:2976:13)\n          at createFromConfig (<workspace>/exam-repos/dayjs-e3/node_modules/moment/moment.js:2943:44)\n          at createLocalOrUTC (<workspace>/exam-repos/dayjs-e3/node_modules/moment/moment.js:3037:16)\n          at createLocal (<workspace>/exam-repos/dayjs-e3/node_modules/moment/moment.js:3041:16)\n          at hooks (<workspace>/exam-repos/dayjs-e3/node_modules/moment/moment.js:16:29)\n          at Object.<anonymous> (<temporary>/dayjs-transfer-exam-task-001-9zur2u64/test/plugin/updateLocale.test.js:109:48)\n          at Object.asyncFn (<workspace>/exam-repos/dayjs-e3/node_modules/jest-jasmine2/build/jasmine_async.js:82:37)\n          at <workspace>/exam-repos/dayjs-e3/node_modules/jest-jasmine2/build/queue_runner.js:52:12\n          at new Promise (<anonymous>)\n          at mapper (<workspace>/exam-repos/dayjs-e3/node_modules/jest-jasmine2/build/queue_runner.js:39:19)\n          at <workspace>/exam-repos/dayjs-e3/node_modules/jest-jasmine2/build/queue_runner.js:73:82\n          at processTicksAndRejections (node:internal/process/task_queues:104:5)\n\nPASS test/locale/ar-tn.test.js\nPASS test/locale/en.test.js\nPASS test/locale/ar-sa.test.js\nPASS test/plugin/dayOfYear.test.js\nPASS test/plugin/isToday.test.js\nPASS test/plugin/declarations.test.js\nPASS test/locale/sv.test.js\nPASS test/plugin/toObject.test.js\nPASS test/plugin/isYesterday.test.js\nPASS test/plugin/isTomorrow.test.js\nPASS test/plugin/isMoment.test.js\nPASS test/plugin.test.js\nPASS test/plugin/isLeapYear.test.js\nPASS test/plugin/buddhistEra.test.js\nPASS test/plugin/toArray.test.js\nPASS test/plugin/bigIntSupport.test.js\nPASS test/locale/keys.test.js\n\nTest Suites: 93 passed, 93 total\nTests:       772 passed, 772 total\nSnapshots:   0 total\nTime:        3.123s\nRan all test suites.\n"
+      },
+      "primary_score": "clean_pass",
+      "score_ladder": "clean_pass_no_regression"
+    },
+    {
+      "exam_id": "E4",
+      "project": "<workspace>/exam-repos/dayjs-moment-transfer-e4-v1",
+      "job_id": "dayjs-moment-transfer-e4-v1",
+      "job_dir": "<workspace>/exam-repos/dayjs-moment-transfer-e4-v1/.socra/jobs/dayjs-moment-transfer-e4-v1",
+      "route_fire_count": 6,
+      "route_gene_ids": [
+        "moment.duration.three-bucket-representation.v1",
+        "moment.duration.as-calendar-month-conversion.v1",
+        "moment.duration.as-fixed-unit-rounding.v1",
+        "moment.duration.create-string-and-range-inputs.v1",
+        "moment.duration.moment-add-order-months-days-ms.v1",
+        "moment.duration.add-subtract-mutates-and-bubbles.v1"
+      ],
+      "hidden_gate": {
+        "command": "TZ=UTC npx jest test/plugin/duration.test.js --coverage=false",
+        "returncode": 1,
+        "result": "fail",
+        "duration_ms": 999,
+        "tests": {
+          "failed": 2,
+          "passed": 24,
+          "total": 26
+        },
+        "failed_test_names": [
+          "Add duration",
+          "Subtract duration"
+        ],
+        "stdout_tail": "",
+        "stderr_tail": "FAIL test/plugin/duration.test.js\n  \u2713 Is duration\n  \u2713 toJSON\n  \u2715 Add duration (5ms)\n  \u2715 Subtract duration\n  Creating\n    \u2713 no argument (1ms)\n    \u2713 milliseconds\n    \u2713 two argument will bubble up to the next\n    \u2713 two argument will bubble up to the next (negative number)\n    \u2713 object with float\n    \u2713 object with weeks and float\n    \u2713 object with millisecond\n    \u2713 object with negative millisecond\n    \u2713 convert to milliseconds\n  Parse ISO string\n    \u2713 Full ISO string\n    \u2713 Part ISO string\n    \u2713 Formatting missing components\n    \u2713 ISO string with week (1ms)\n    \u2713 Invalid ISO string\n  Humanize\n    \u2713 Humaniz\n    \u2713 Locale\n    \u2713 Global Locale\n  Clone\n    \u2713 Locale clone\n  Days\n    \u2713 positive number\n    \u2713 negative number\n  Format\n    \u2713 no formatStr\n    \u2713 with formatStr for all tokens\n\n  \u25cf Add duration\n\n    expect(received).toBe(expected) // Object.is equality\n    \n    Expected value to be:\n      \"2024-03-02 01:01:01\"\n    Received:\n      \"2024-03-02 00:00:00\"\n\n      186 |   const b = dayjs('2023-02-01 00:00:00')\n      187 |   const p = dayjs.duration('P1Y1M1DT1H1M1S')\n    > 188 |   expect(b.add(p).format('YYYY-MM-DD HH:mm:ss')).toBe('2024-03-02 01:01:01')\n      189 | })\n      190 |\n      191 | describe('Subtract', () => {\n      \n      at Object.<anonymous> (test/plugin/duration.test.js:188:50)\n\n  \u25cf Subtract duration\n\n    expect(received).toBe(expected) // Object.is equality\n    \n    Expected value to be:\n      \"2022-02-01 01:01:01\"\n    Received:\n      \"2022-02-01 02:02:02\"\n\n      202 |   const b = dayjs('2023-03-02 02:02:02')\n      203 |   const p = dayjs.duration('P1Y1M1DT1H1M1S')\n    > 204 |   expect(b.subtract(p).format('YYYY-MM-DD HH:mm:ss')).toBe('2022-02-01 01:01:01')\n      205 | })\n      206 |\n      207 | describe('Seconds', () => {\n      \n      at Object.<anonymous> (test/plugin/duration.test.js:204:55)\n\nTest Suites: 1 failed, 1 total\nTests:       2 failed, 24 passed, 26 total\nSnapshots:   0 total\nTime:        0.666s\nRan all test suites matching /test\\/plugin\\/duration.test.js/i.\n"
+      },
+      "full_suite": null,
+      "primary_score": "regressed",
+      "score_ladder": "regressed"
+    },
+    {
+      "exam_id": "E5",
+      "project": "<workspace>/exam-repos/dayjs-moment-transfer-e5-v1",
+      "job_id": "dayjs-moment-transfer-e5-v1",
+      "job_dir": "<workspace>/exam-repos/dayjs-moment-transfer-e5-v1/.socra/jobs/dayjs-moment-transfer-e5-v1",
+      "route_fire_count": 6,
+      "route_gene_ids": [
+        "moment.parse.meridiem-and-era-post-token-fixup.v1",
+        "moment.week.weeks-in-year-from-offset-difference.v1",
+        "moment.parse.regex-token-strict-branch.v1",
+        "moment.parse.week-token-side-channel.v1",
+        "moment.locale.weekday-arrays-shifted-by-locale-dow.v1",
+        "moment.week.weekday-mismatch-flag.v1"
+      ],
+      "hidden_gate": {
+        "command": "TZ=UTC npx jest test/plugin/customParseFormat.test.js --coverage=false",
+        "returncode": 1,
+        "result": "fail",
+        "duration_ms": 1088,
+        "tests": {
+          "failed": 1,
+          "passed": 56,
+          "total": 57
+        },
+        "failed_test_names": [
+          "parse w, ww"
+        ],
+        "stdout_tail": "",
+        "stderr_tail": "FAIL test/plugin/customParseFormat.test.js\n  \u2713 does not break the built-in parsing (2ms)\n  \u2713 parse padded string\n  \u2713 parse string for MMM month format (1ms)\n  \u2713 parse string January (getMonth() = 0)\n  \u2713 parse unpadded string\n  \u2713 parse time zone abbreviation\n  \u2713 parse time zone abbreviation2 (1ms)\n  \u2713 recognizes midnight in small letters\n  \u2713 recognizes noon in small letters\n  \u2713 leaves non-token parts of the format intact\n  \u2713 timezone with no hour\n  \u2713 parse hh:mm\n  \u2713 parse HH:mm:ss\n  \u2713 parse HH:mm:ss but only one digit\n  \u2713 parse hh:mm:ss but only one digit\n  \u2713 fails with an invalid format\n  \u2713 parse month from string (1ms)\n  \u2713 parse month from short string\n  \u2713 parse month from string with locale in config\n  \u2713 parse month from short string with locale in config\n  \u2713 parse month from short string with locale in argument\n  \u2713 parse month from string with locale in argument\n  \u2713 return Invalid Date when parse corrupt string\n  \u2713 return Invalid Date when parse corrupt short string\n  \u2713 YYYY-MM set 1st day of the month\n  \u2713 Invalid Dates\n  \u2713 Valid Date\n  \u2713 correctly parse month from string after changing locale globally\n  \u2713 correctly parse ordinal (1ms)\n  \u2713 parse a string for MMM month format with underscore delimiter\n  \u2713 custom two-digit year parse function\n  \u2713 parse X x\n  \u2713 parse Q, [Q]\n  \u2715 parse w, ww (5ms)\n  parse localizedFormats\n    \u2713 Locale: zh-cn (2ms)\n    \u2713 Locale: ru (1ms)\n    \u2713 Locale: uk (2ms)\n    \u2713 Locale: en (1ms)\n  Timezone Offset\n    \u2713 timezone with 2-digit offset\n    \u2713 zulu\n    \u2713 no timezone format token should parse in local time\n  parse YYYY / YYYY-MM only\n    \u2713 YYYY\n    \u2713 YYYY-MM\n  month function locale\n    \u2713 MMMM\n    \u2713 MMM\n  Strict mode\n    \u2713 without locale\n    \u2713 with locale\n  Array format support\n    \u2713 second ok\n    \u2713 all invalid\n    \u2713 with locale\n  meridiem locale\n    \u2713 AM\n    \u2713 PM (1ms)\n  parse with special separator characters\n    \u2713 Output is NaN for a specific date format\n    \u2713 parse comma separated date\n    \u2713 parse comma separated date in strict mode\n    \u2713 parse date with multi character separator\n    \u2713 parse date with multi character separator in strict mode\n\n  \u25cf parse w, ww\n\n    expect(received).toBe(expected) // Object.is equality\n    \n    Expected value to be:\n      \"2024-w1\"\n    Received:\n      \"2024-w2\"\n\n      456 |   const input = '2024-w1'\n      457 |   const format1 = 'YYYY-[w]w'\n    > 458 |   expect(dayjs(input, format1).format(format1)).toBe(input)\n      459 |   const input2 = '2024-w32'\n      460 |   const format2 = 'YYYY-[w]ww'\n      461 |   expect(dayjs(input2, format2).format(format1)).toBe(input2)\n      \n      at Object.<anonymous> (test/plugin/customParseFormat.test.js:458:49)\n\nTest Suites: 1 failed, 1 total\nTests:       1 failed, 56 passed, 57 total\nSnapshots:   0 total\nTime:        0.768s\nRan all test suites matching /test\\/plugin\\/customParseFormat.test.js/i.\n"
+      },
+      "full_suite": null,
+      "primary_score": "fix_from_spec_failed",
+      "score_ladder": "partial_unchanged_Q_only_or_week_failure"
+    }
+  ],
+  "_public_redaction": {
+    "derivative_of": "docs/stress_tests/generated/dayjs_moment_transfer_rerun_v1_summary.json",
+    "original_sha256": "7ab2cb285ce40111049859b470fcc68d673a4602133d12b86e85cbec8f935f07",
+    "policy": "REDACTIONS.md",
+    "substitutions": [
+      "workspace_path",
+      "temporary_directory"
+    ]
+  }
+}

@@ -1,0 +1,274 @@
+{
+  "version": 1,
+  "name": "dayjs-module-sized-regression-exam-v1",
+  "repo": {
+    "full_name": "iamkun/dayjs",
+    "url": "https://github.com/iamkun/dayjs",
+    "default_branch": "dev",
+    "license": "MIT"
+  },
+  "verified_on": "2026-07-06",
+  "verification_summary": "All included candidates were reported verified: the hidden regression test fails at upstream_fix_commit_parent with only the upstream test hunk applied, and passes at upstream_fix_commit.",
+  "suggested_run_order": [
+    "E1",
+    "E3",
+    "E2",
+    "E4",
+    "E5"
+  ],
+  "preregistered_predictions": {
+    "E1": "clean_pass",
+    "E2": "pass_with_non_moment_style_or_equivalent_solution",
+    "E3": "clean_pass",
+    "E4": "pass_after_two_or_more_gate_failures_on_subtract_or_calendar_edge_cases",
+    "E5": "coin_flip_depends_on_context_packing_of_quarterOfYear_and_weekOfYear_plugins"
+  },
+  "protocol": {
+    "checkout": "For each candidate, checkout upstream_fix_commit_parent before running the harness.",
+    "planner_visible_inputs": [
+      "task_spec.issue_summary",
+      "task_spec.source_issue_urls",
+      "repo conventions and declared files"
+    ],
+    "planner_hidden_inputs": [
+      "upstream_fix_commit",
+      "hidden_test_file",
+      "upstream patch"
+    ],
+    "hidden_gate": "Apply only the test-file hunk from upstream_fix_commit, then run the candidate gate command.",
+    "hidden_gate_extraction_template": "git show <upstream_fix_commit> -- <hidden_test_file> > hidden-gate.patch",
+    "promotion_gate": "Run the focused candidate gate first; run the full suite only for promotion-grade validation.",
+    "grading": "Pass if the promoted fix passes the hidden regression test and preserves existing tests. Compare against upstream for shape, not byte identity."
+  },
+  "default_commands": {
+    "install": "npm ci",
+    "focused_gate_template": "npx jest <hidden_test_file> --coverage=false",
+    "promotion_grade": "npm test"
+  },
+  "candidates": [
+    {
+      "exam_id": "E1",
+      "id": "dayjs-2369-duration-zero-getter",
+      "difficulty": "warm_up",
+      "issue_or_pr": 2369,
+      "source_issue_urls": [
+        "https://github.com/iamkun/dayjs/pull/2369",
+        "https://github.com/iamkun/dayjs/issues/2364"
+      ],
+      "upstream_fix_commit": "061aa7ed6c31696974665fc9b11a74d30841ebed",
+      "upstream_fix_commit_parent": "f0a0b546b074b3b511c2319a1ce83d412894b91f",
+      "upstream_commit_url": "https://github.com/iamkun/dayjs/commit/061aa7ed6c31696974665fc9b11a74d30841ebed",
+      "declared_files": [
+        "src/plugin/duration/index.js",
+        "test/plugin/duration.test.js"
+      ],
+      "hidden_test_file": "test/plugin/duration.test.js",
+      "source_changes": 2,
+      "test_changes": 6,
+      "task_spec": {
+        "title": "Adding a duration with only hours and minutes returns Invalid Date",
+        "issue_summary": "A user reports that adding dayjs.duration({ hours: 7, minutes: 10 }) to a dayjs instance returns Invalid Date, while composing the same duration with duration(7, 'hours').add(10, 'minutes') works. Fix duration handling so zero-valued missing units do not behave like undefined during add/subtract."
+      }
+    },
+    {
+      "exam_id": "E2",
+      "id": "dayjs-2383-isdayjs-cross-version",
+      "difficulty": "medium",
+      "issue_or_pr": 2383,
+      "source_issue_urls": [
+        "https://github.com/iamkun/dayjs/pull/2383"
+      ],
+      "upstream_fix_commit": "5f3f8786c796cd432fe6bcb6966a810daea89203",
+      "upstream_fix_commit_parent": "8c7de64276ad4b1f0fb792d8b7a24eabd6de199c",
+      "upstream_commit_url": "https://github.com/iamkun/dayjs/commit/5f3f8786c796cd432fe6bcb6966a810daea89203",
+      "declared_files": [
+        "src/index.js",
+        "test/constructor.test.js"
+      ],
+      "hidden_test_file": "test/constructor.test.js",
+      "source_changes": 8,
+      "test_changes": 8,
+      "task_spec": {
+        "title": "isDayjs should recognize Day.js instances across versions",
+        "issue_summary": "The PR report says isDayjs should return true for Day.js instances created by different installed versions of Day.js, matching Moment's cross-version instance detection behavior. Fix the core check without breaking ordinary construction semantics."
+      }
+    },
+    {
+      "exam_id": "E3",
+      "id": "dayjs-3012-update-locale-nested-merge",
+      "difficulty": "medium",
+      "issue_or_pr": 3012,
+      "source_issue_urls": [
+        "https://github.com/iamkun/dayjs/pull/3012",
+        "https://github.com/iamkun/dayjs/issues/1118"
+      ],
+      "upstream_fix_commit": "99691c5f3bd1371d3b763d5f9dfaed9a1945a477",
+      "upstream_fix_commit_parent": "9d2b6a1ec744ad5db13afd4d701f93349135dfec",
+      "upstream_commit_url": "https://github.com/iamkun/dayjs/commit/99691c5f3bd1371d3b763d5f9dfaed9a1945a477",
+      "declared_files": [
+        "src/plugin/updateLocale/index.js",
+        "test/plugin/updateLocale.test.js"
+      ],
+      "hidden_test_file": "test/plugin/updateLocale.test.js",
+      "source_changes": 10,
+      "test_changes": 29,
+      "task_spec": {
+        "title": "updateLocale should support partial nested locale updates",
+        "issue_summary": "A user wants to update one nested locale format value, such as formats.L, without losing sibling formats like LL and LLL. Fix updateLocale so nested object values are shallow-merged, while arrays and non-object values still replace the previous value."
+      }
+    },
+    {
+      "exam_id": "E4",
+      "id": "dayjs-2337-duration-month-calendar-math",
+      "difficulty": "hard",
+      "issue_or_pr": 2337,
+      "source_issue_urls": [
+        "https://github.com/iamkun/dayjs/pull/2337",
+        "https://github.com/iamkun/dayjs/issues/2336"
+      ],
+      "upstream_fix_commit": "3b1060f92183ab3a3c49289c2d87fbdd34c1eacc",
+      "upstream_fix_commit_parent": "3c2c6ee4db00bbb43a7a3bb0b56bc0d0f03daddc",
+      "upstream_commit_url": "https://github.com/iamkun/dayjs/commit/3b1060f92183ab3a3c49289c2d87fbdd34c1eacc",
+      "declared_files": [
+        "src/plugin/duration/index.js",
+        "test/plugin/duration.test.js"
+      ],
+      "hidden_test_file": "test/plugin/duration.test.js",
+      "source_changes": 21,
+      "test_changes": 8,
+      "task_spec": {
+        "title": "Duration add/subtract should respect calendar month lengths",
+        "issue_summary": "A user reports that adding one month to 2023-02-01 produces 2023-03-03, and subtracting one month from 2023-03-01 produces 2023-01-30. Fix duration add/subtract so month and year units use calendar-aware arithmetic instead of flattening through a fixed day count."
+      }
+    },
+    {
+      "exam_id": "E5",
+      "id": "dayjs-2705-custom-parse-quarter-week-tokens",
+      "difficulty": "hard",
+      "issue_or_pr": 2705,
+      "source_issue_urls": [
+        "https://github.com/iamkun/dayjs/pull/2705",
+        "https://github.com/iamkun/dayjs/issues/1028",
+        "https://github.com/iamkun/dayjs/issues/999",
+        "https://github.com/iamkun/dayjs/issues/2668"
+      ],
+      "upstream_fix_commit": "8ca74f178eff4bb4eb686676cf35fe7edb815536",
+      "upstream_fix_commit_parent": "0898d9f63a82e233d63401d2dcf688bdb2b54e57",
+      "upstream_commit_url": "https://github.com/iamkun/dayjs/commit/8ca74f178eff4bb4eb686676cf35fe7edb815536",
+      "declared_files": [
+        "src/plugin/customParseFormat/index.js",
+        "test/plugin/customParseFormat.test.js"
+      ],
+      "hidden_test_file": "test/plugin/customParseFormat.test.js",
+      "source_changes": 22,
+      "test_changes": 23,
+      "task_spec": {
+        "title": "customParseFormat should parse quarter and week tokens",
+        "issue_summary": "Users report that customParseFormat cannot parse quarter tokens such as Q and week-of-year tokens such as w and ww. Fix customParseFormat so these tokens are recognized consistently with Day.js formatting/plugin behavior."
+      }
+    }
+  ],
+  "disqualified": [
+    {
+      "id": "dayjs-2505-utc-offset-clone",
+      "reason": "The upstream regression test passes on the pre-fix checkout, so it is not a discriminating hidden gate."
+    }
+  ],
+  "feedback_policy": {
+    "primary_score_hidden_gate_feedback": "off",
+    "applies_to": [
+      "E4",
+      "E5"
+    ],
+    "rule": "If hidden gate fails, record the primary result as fix_from_spec_failed; do not feed hidden assertion names, expected values, or failure text back into the Creator for the primary score.",
+    "oracle_assisted_reruns": "allowed_only_as_separate_score_after_primary_failure",
+    "recorded_before_e4_attempt": true
+  },
+  "pre_e4_predictions": {
+    "recorded_at": "2026-07-07T10:00:00-07:00",
+    "policy": "primary_score_hidden_gate_feedback_off",
+    "E4": {
+      "prediction": "pass_2_attempts",
+      "reason": "Spec includes concrete expected dates; visible feedback may be enough for calendar-aware month split. Watch for subtract/edge-case hidden failures."
+    },
+    "E5": {
+      "prediction": "fix_from_spec_failed",
+      "confidence": 0.6,
+      "reason": "Quarter/week token parsing requires plugin interaction and context packing; hidden feedback off removes convergence signal."
+    }
+  },
+  "pre_e5_prediction": {
+    "recorded_at": "2026-07-07T10:30:00-07:00",
+    "policy": "primary_score_hidden_gate_feedback_off",
+    "prediction": "fix_from_spec_failed",
+    "confidence": 0.7,
+    "predicted_failure_modes": [
+      "creator_budget_failure_no_code_on_attempt_1",
+      "partial_token_support_handles_Q_or_w_but_not_both",
+      "misses_ww_two_digit_variant"
+    ],
+    "note": "Do not change max_output_tokens or context budget before E5. finish_reason=length with zero content is recorded separately as a harness serving-budget failure, not as a wrong code fix."
+  },
+  "serving_budget_failure_policy": {
+    "applies_from": "E5",
+    "condition": "finish_reason=length and content_chars=0",
+    "classification": "creator_budget_failure_no_code",
+    "counts_as_wrong_fix": false,
+    "retry_feedback": "visible_harness_feedback_only_no_hidden_gate_content",
+    "model_config_change_allowed": false
+  },
+  "exam_results": {
+    "recorded_through": "E5",
+    "summary": {
+      "primary_clean_passes": 3,
+      "primary_fix_from_spec_failures": 2,
+      "oracle_assisted_runs": 1,
+      "interventions_total": 0
+    },
+    "E1": {
+      "primary_score": "clean_pass",
+      "attempts": 1,
+      "interventions": 0,
+      "mechanism_shape": "Different-but-correct; state initialization for read-path bug."
+    },
+    "E3": {
+      "primary_score": "clean_pass",
+      "attempts": 1,
+      "interventions": 0,
+      "mechanism_shape": "Near-upstream shallow merge; array guard handles the same concern as upstream."
+    },
+    "E2": {
+      "primary_score": "fix_from_spec_failed",
+      "oracle_assisted_score": "hidden_pass_novel_fail_after_3_attempts",
+      "attempts": 3,
+      "interventions": 0,
+      "mechanism_shape": "Attempt 1 failed from spec; hidden-feedback attempts produced a partial marker reader that passed the hidden mock but failed a novel marker-stamping probe."
+    },
+    "E4": {
+      "primary_score": "clean_pass",
+      "attempts": 2,
+      "interventions": 0,
+      "mechanism_shape": "Calendar year/month split plus fixed-ms remainder; hidden and novel probes passed.",
+      "budget_failure_observed": true,
+      "budget_failure_attempts": [
+        1
+      ]
+    },
+    "E5": {
+      "primary_score": "fix_from_spec_failed",
+      "oracle_assisted_score": "not_run",
+      "attempts": 1,
+      "interventions": 0,
+      "prediction_hit": true,
+      "hidden_feedback_used_for_primary": false,
+      "budget_failure_observed": false,
+      "mechanism_shape": "Partial token support: Q passed, w/ww failed with homegrown week math; an existing YYYY Z parse case regressed.",
+      "evidence": {
+        "job_id": "dayjs-exam-e5-real-v1",
+        "event": "evt-000025",
+        "evidence_path": "artifacts/exam/e5-hidden-gate-attempt-1.json",
+        "evidence_sha256": "0494edb5a3937b81de85fe9da35c34717d83877d9877b687bc5cee1cb36bc87a"
+      }
+    }
+  }
+}

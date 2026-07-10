@@ -1,0 +1,400 @@
+{
+  "schema_version": 1,
+  "receipt_scope": "local_workstation_smoke",
+  "run_id": "product-five-step-68650a6c",
+  "status": "passed",
+  "elapsed_ms": 4224,
+  "elapsed_seconds": 4.224,
+  "timing_contract": {
+    "budget_definition": "The five-minute setup budget governs Socra setup only: Socra install time when measured separately plus socra init. Prerequisite setup and model-dependent fix-loop time are reported but not counted against that budget.",
+    "prerequisite_setup_ms": null,
+    "prerequisite_setup_seconds": null,
+    "fixture_prep_ms": 59,
+    "fixture_prep_seconds": 0.059,
+    "socra_install_ms": 0,
+    "socra_init_ms": 93,
+    "socra_setup_ms": 93,
+    "socra_setup_seconds": 0.093,
+    "socra_setup_under_five_minutes": true,
+    "fix_loop_ms": 4073,
+    "fix_loop_seconds": 4.073,
+    "total_script_ms": 4224,
+    "total_script_seconds": 4.224
+  },
+  "under_five_minutes": true,
+  "endpoint": "http://127.0.0.1:11439/v1",
+  "model": "ornith-1.0-35b-Q6_K.gguf",
+  "machine_prerequisites": {
+    "preinstalled_versions": {
+      "python": {
+        "argv": [
+          "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+          "--version"
+        ],
+        "available": true,
+        "path": "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+        "returncode": 0,
+        "stdout": "Python 3.9.6",
+        "stderr": ""
+      },
+      "git": {
+        "argv": [
+          "git",
+          "--version"
+        ],
+        "available": true,
+        "path": "/usr/bin/git",
+        "returncode": 0,
+        "stdout": "git version 2.50.1 (Apple Git-155)",
+        "stderr": ""
+      },
+      "node": {
+        "argv": [
+          "node",
+          "--version"
+        ],
+        "available": true,
+        "path": "<home>/.local/bin/node",
+        "returncode": 0,
+        "stdout": "v25.9.0",
+        "stderr": ""
+      },
+      "npm": {
+        "argv": [
+          "npm",
+          "--version"
+        ],
+        "available": true,
+        "path": "<home>/.local/bin/npm",
+        "returncode": 0,
+        "stdout": "11.12.1",
+        "stderr": ""
+      },
+      "ollama": {
+        "argv": [
+          "ollama",
+          "--version"
+        ],
+        "available": true,
+        "path": "/usr/local/bin/ollama",
+        "returncode": 0,
+        "stdout": "Warning: could not connect to a running Ollama instance\nWarning: client version is 0.31.1",
+        "stderr": ""
+      }
+    },
+    "notes": [
+      "local workstation smoke; model already resident and warm"
+    ]
+  },
+  "fixture_root": "/var/folders/p5/t_ym7sk56jv4m9rp_x36r2g40000gn/T/socra-five-step-0qpny434/product-five-step-68650a6c",
+  "job_id": "five-step-check-001",
+  "task_id": "task-002",
+  "steps": [
+    {
+      "label": "git init",
+      "argv": [
+        "git",
+        "init"
+      ],
+      "cwd": "/var/folders/p5/t_ym7sk56jv4m9rp_x36r2g40000gn/T/socra-five-step-0qpny434/product-five-step-68650a6c",
+      "returncode": 0,
+      "elapsed_ms": 24,
+      "stdout_tail": "Initialized empty Git repository in /private/var/folders/p5/t_ym7sk56jv4m9rp_x36r2g40000gn/T/socra-five-step-0qpny434/product-five-step-68650a6c/.git/\n",
+      "stderr_tail": ""
+    },
+    {
+      "label": "git add",
+      "argv": [
+        "git",
+        "add",
+        "."
+      ],
+      "cwd": "/var/folders/p5/t_ym7sk56jv4m9rp_x36r2g40000gn/T/socra-five-step-0qpny434/product-five-step-68650a6c",
+      "returncode": 0,
+      "elapsed_ms": 15,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    },
+    {
+      "label": "git commit fixture",
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Socra Smoke",
+        "-c",
+        "user.email=smoke@example.invalid",
+        "commit",
+        "-m",
+        "fixture"
+      ],
+      "cwd": "/var/folders/p5/t_ym7sk56jv4m9rp_x36r2g40000gn/T/socra-five-step-0qpny434/product-five-step-68650a6c",
+      "returncode": 0,
+      "elapsed_ms": 20,
+      "stdout_tail": "[main (root-commit) 69dfcd3] fixture\n 3 files changed, 20 insertions(+)\n create mode 100644 package.json\n create mode 100644 src/math.js\n create mode 100644 test/math.test.js\n",
+      "stderr_tail": ""
+    },
+    {
+      "label": "socra init",
+      "argv": [
+        "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+        "-m",
+        "socra_harness.cli",
+        "init",
+        "--project",
+        "/var/folders/p5/t_ym7sk56jv4m9rp_x36r2g40000gn/T/socra-five-step-0qpny434/product-five-step-68650a6c",
+        "--endpoint",
+        "http://127.0.0.1:11439/v1",
+        "--model",
+        "ornith-1.0-35b-Q6_K.gguf",
+        "--force"
+      ],
+      "cwd": "<workspace>/wydcode",
+      "returncode": 0,
+      "elapsed_ms": 93,
+      "stdout_tail": "Initialized Socra config: /private/var/folders/p5/t_ym7sk56jv4m9rp_x36r2g40000gn/T/socra-five-step-0qpny434/product-five-step-68650a6c/.socra/config.json\nProject: /private/var/folders/p5/t_ym7sk56jv4m9rp_x36r2g40000gn/T/socra-five-step-0qpny434/product-five-step-68650a6c\nPackage manager: npm\nTest command: npm run test\nEndpoint: http://127.0.0.1:11439/v1 (reachable)\n",
+      "stderr_tail": ""
+    },
+    {
+      "label": "socra fix",
+      "argv": [
+        "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+        "-m",
+        "socra_harness.cli",
+        "fix",
+        "Fix add so it returns the sum",
+        "--project",
+        "/var/folders/p5/t_ym7sk56jv4m9rp_x36r2g40000gn/T/socra-five-step-0qpny434/product-five-step-68650a6c",
+        "--job-id",
+        "five-step-check-001",
+        "--declared-file",
+        "src/math.js"
+      ],
+      "cwd": "<workspace>/wydcode",
+      "returncode": 0,
+      "elapsed_ms": 3707,
+      "stdout_tail": "Created fix job: five-step-check-001\nProject: /private/var/folders/p5/t_ym7sk56jv4m9rp_x36r2g40000gn/T/socra-five-step-0qpny434/product-five-step-68650a6c\nJob dir: /private/var/folders/p5/t_ym7sk56jv4m9rp_x36r2g40000gn/T/socra-five-step-0qpny434/product-five-step-68650a6c/.socra/jobs/five-step-check-001\nPhase: paused\nRan task: task-002\nExecution mode: model_creator_json_contract_sandbox_only\nEndpoint health: ok\nSandbox artifacts: /private/var/folders/p5/t_ym7sk56jv4m9rp_x36r2g40000gn/T/socra-five-step-0qpny434/product-five-step-68650a6c/.socra/jobs/five-step-check-001/sandbox/tasks/task-002\nFiles written: 1\nReady tasks now: none\nMilestone runner passed: product-fix-tests\n",
+      "stderr_tail": ""
+    },
+    {
+      "label": "socra review",
+      "argv": [
+        "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+        "-m",
+        "socra_harness.cli",
+        "review",
+        "--project",
+        "/var/folders/p5/t_ym7sk56jv4m9rp_x36r2g40000gn/T/socra-five-step-0qpny434/product-five-step-68650a6c",
+        "--job-id",
+        "five-step-check-001",
+        "--reviewer-name",
+        "Socra Smoke"
+      ],
+      "cwd": "<workspace>/wydcode",
+      "returncode": 0,
+      "elapsed_ms": 73,
+      "stdout_tail": "# Promotion Diff: task-002\n\n## src/math.js\n\n```diff\n--- a/src/math.js\n+++ b/src/math.js\n@@ -1,3 +1,3 @@\n export function add(a, b) {\n-  return a - b;\n+  return a + b;\n }\n```\n",
+      "stderr_tail": ""
+    },
+    {
+      "label": "socra approve",
+      "argv": [
+        "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+        "-m",
+        "socra_harness.cli",
+        "approve",
+        "--project",
+        "/var/folders/p5/t_ym7sk56jv4m9rp_x36r2g40000gn/T/socra-five-step-0qpny434/product-five-step-68650a6c",
+        "--job-id",
+        "five-step-check-001",
+        "--reviewer-name",
+        "Socra Smoke",
+        "--notes",
+        "five-step check approval"
+      ],
+      "cwd": "<workspace>/wydcode",
+      "returncode": 0,
+      "elapsed_ms": 72,
+      "stdout_tail": "Promotion human authorization recorded: task-002\nAuthorized for source promotion: True\n",
+      "stderr_tail": ""
+    },
+    {
+      "label": "socra promote",
+      "argv": [
+        "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+        "-m",
+        "socra_harness.cli",
+        "promote",
+        "--project",
+        "/var/folders/p5/t_ym7sk56jv4m9rp_x36r2g40000gn/T/socra-five-step-0qpny434/product-five-step-68650a6c",
+        "--job-id",
+        "five-step-check-001"
+      ],
+      "cwd": "<workspace>/wydcode",
+      "returncode": 0,
+      "elapsed_ms": 73,
+      "stdout_tail": "Promotion applied: task-002\nApplied files: 1\nReceipt: artifacts/tasks/task-002/promotion-apply/promotion-apply-receipt.json\n",
+      "stderr_tail": ""
+    },
+    {
+      "label": "npm test real tree",
+      "argv": [
+        "npm",
+        "test"
+      ],
+      "cwd": "/var/folders/p5/t_ym7sk56jv4m9rp_x36r2g40000gn/T/socra-five-step-0qpny434/product-five-step-68650a6c",
+      "returncode": 0,
+      "elapsed_ms": 148,
+      "stdout_tail": "\n> socra-failing-node-fixture@0.0.0 test\n> node --test\n\n\u2714 add returns the arithmetic sum (0.235083ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 39.829625\n",
+      "stderr_tail": ""
+    }
+  ],
+  "artifact_hashes": {
+    "events_jsonl": "0ca402269721a425568af0ffc9d245ee9955b83aa1c741c8790db56d096fac93",
+    "dry_run_diff": "6c66aed9bc5154caa9d5242df0f073956f226826bf5e76397070ba6f8f9be1c8",
+    "promotion_patch_bundle": "19ca4617880619f83ee83b3642ae06151cded008768143069f78d00210ebad2d",
+    "promotion_apply_receipt": "6398dc8a10293d537e34419f630ba04fd6f26dc565309a25204ab3ff48a2e50d",
+    "promoted_source": "762c16d89d6c4d34a056925c95168a210e18cf5028d66c2455d4817884059874"
+  },
+  "events_of_interest": [
+    {
+      "seq": 13,
+      "type": "creator_output_received",
+      "payload": {
+        "task_id": "task-002",
+        "request_model": "ornith-1.0-35b-Q6_K.gguf",
+        "response_model": "ornith-1.0-35b-Q6_K.gguf",
+        "finish_reason": "stop",
+        "content_chars": 45,
+        "reasoning_chars": 364,
+        "creator_call_ms": 3405,
+        "usage": {
+          "completion_tokens": 133,
+          "prompt_tokens": 743,
+          "total_tokens": 876,
+          "prompt_tokens_details": {
+            "cached_tokens": 223
+          }
+        },
+        "parser_repair_applied": true,
+        "parser_repair": {
+          "applied": true,
+          "types": [
+            "single_declared_file_raw_code_output_wrapped_as_json"
+          ]
+        }
+      }
+    },
+    {
+      "seq": 20,
+      "type": "milestone_runner_passed",
+      "payload": {
+        "milestone_id": "product-fix-tests",
+        "command": "npm run test",
+        "returncode": 0,
+        "stdout": "sandbox/milestones/product-fix-tests/logs/stdout.log",
+        "stderr": "sandbox/milestones/product-fix-tests/logs/stderr.log",
+        "overlay_dir": "sandbox/milestones/product-fix-tests/project",
+        "overlays_count": 1,
+        "review_level": "static_gate_only",
+        "promotion_grade": false,
+        "dependency_prep": "none",
+        "manifest_after_command": {
+          "package.json": {
+            "sha256": "fba8e73e9f4b63ac1a6c971849433683e62010f535f656a4be9b573ce7c888d1",
+            "bytes": 150
+          }
+        }
+      }
+    },
+    {
+      "seq": 21,
+      "type": "promotion_artifacts_generated",
+      "payload": {
+        "task_id": "task-002",
+        "generated": true,
+        "changed_file_count": 1,
+        "dry_run_diff": "artifacts/tasks/task-002/dry-run-diff.md",
+        "patch_bundle": "artifacts/tasks/task-002/promotion-patch-bundle.json",
+        "rollback_manifest": "artifacts/tasks/task-002/rollback-manifest.json"
+      }
+    },
+    {
+      "seq": 22,
+      "type": "promotion_diff_presented",
+      "payload": {
+        "task_id": "task-002",
+        "reviewer_role": "human",
+        "reviewer_name": "Socra Smoke",
+        "dry_run_diff": "artifacts/tasks/task-002/dry-run-diff.md",
+        "dry_run_diff_sha256": "6c66aed9bc5154caa9d5242df0f073956f226826bf5e76397070ba6f8f9be1c8",
+        "bundle": "artifacts/tasks/task-002/promotion-patch-bundle.json",
+        "bundle_sha256": "19ca4617880619f83ee83b3642ae06151cded008768143069f78d00210ebad2d",
+        "rollback_manifest": "artifacts/tasks/task-002/rollback-manifest.json",
+        "rollback_manifest_sha256": "a047734cb2ac04dae8034265079de3b9a7126ef40673218a5fc32155f106ad30",
+        "presentation_method": "stdout",
+        "rendered_line_count": 13,
+        "process_exit_status": 0,
+        "elapsed_ms": 0,
+        "displayed_hash_matched_approval_target": true,
+        "notes": ""
+      }
+    },
+    {
+      "seq": 23,
+      "type": "promotion_human_authorized",
+      "payload": {
+        "task_id": "task-002",
+        "authorizer_role": "human",
+        "authorizer_name": "Socra Smoke",
+        "human_source_promotion_authorized": true,
+        "bundle": "artifacts/tasks/task-002/promotion-patch-bundle.json",
+        "bundle_sha256": "19ca4617880619f83ee83b3642ae06151cded008768143069f78d00210ebad2d",
+        "dry_run_diff": "artifacts/tasks/task-002/dry-run-diff.md",
+        "dry_run_diff_sha256": "6c66aed9bc5154caa9d5242df0f073956f226826bf5e76397070ba6f8f9be1c8",
+        "rollback_manifest": "artifacts/tasks/task-002/rollback-manifest.json",
+        "rollback_manifest_sha256": "a047734cb2ac04dae8034265079de3b9a7126ef40673218a5fc32155f106ad30",
+        "presentation_event_seq": 22,
+        "notes": "five-step check approval",
+        "policy": "human_authorization_required_after_ai_prescreen_before_real_project_write",
+        "authorization": "artifacts/tasks/task-002/human-promotion-authorization.json",
+        "authorization_sha256": "db9dcbf57f5e929f0d7fc736b06ce766aee2af540a9fbec3878b95e4c4d31e7a"
+      }
+    },
+    {
+      "seq": 26,
+      "type": "promotion_applied",
+      "payload": {
+        "task_id": "task-002",
+        "bundle_sha256": "19ca4617880619f83ee83b3642ae06151cded008768143069f78d00210ebad2d",
+        "applied_count": 1,
+        "receipt_path": "artifacts/tasks/task-002/promotion-apply/promotion-apply-receipt.json",
+        "receipt_sha256": "6398dc8a10293d537e34419f630ba04fd6f26dc565309a25204ab3ff48a2e50d",
+        "rollback_content_snapshot_path": "artifacts/tasks/task-002/promotion-apply/rollback-content-snapshot.json",
+        "rollback_content_snapshot_sha256": "f3a5ddb619315e83568e86062d62a1263d7e4f236452fafbd61308daf10d7d18",
+        "human_review": {
+          "event_seq": 23,
+          "reviewer_name": "Socra Smoke",
+          "review": "artifacts/tasks/task-002/human-promotion-authorization.json",
+          "sha256": "db9dcbf57f5e929f0d7fc736b06ce766aee2af540a9fbec3878b95e4c4d31e7a",
+          "event_type": "promotion_human_authorized",
+          "bundle_sha256": "19ca4617880619f83ee83b3642ae06151cded008768143069f78d00210ebad2d",
+          "dry_run_diff_sha256": "6c66aed9bc5154caa9d5242df0f073956f226826bf5e76397070ba6f8f9be1c8",
+          "rollback_manifest_sha256": "a047734cb2ac04dae8034265079de3b9a7126ef40673218a5fc32155f106ad30",
+          "presentation_event_seq": 22
+        },
+        "real_project_modified": true
+      }
+    }
+  ],
+  "final_source": "export function add(a, b) {\n  return a + b;\n}",
+  "workdir_retained": true,
+  "_public_redaction": {
+    "derivative_of": "docs/generated/product_five_step_check_local.json",
+    "original_sha256": "f9f0ecb8cd1ae35bb06b23c61913799a4ed6373be4d8a076d07fcf5363cf4da2",
+    "policy": "REDACTIONS.md",
+    "substitutions": [
+      "canonical_builder_path",
+      "home_directory"
+    ]
+  }
+}
