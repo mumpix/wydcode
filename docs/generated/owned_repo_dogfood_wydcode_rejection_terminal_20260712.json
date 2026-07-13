@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "receipt_scope": "ornith35b_acquisition_attempt_6_owned_repo_small_file",
+  "date_local": "2026-07-12",
+  "status": "completed_human_rejected_no_promotion",
+  "protocol": {
+    "stopping_rule_commit": "7c7a607dfc499d115a6a1093fb5c842e97423678",
+    "seal_receipt_commit": "ded39b0b573ef2086b3ca6ce5f8ffdcb2e9a3435",
+    "stopping_rule_sha256": "7fd1fa8cbb9f358f14087b8b2814e79918f1b193994db97af19f382b88eb2f4b",
+    "seal_receipt_sha256": "5e3d4878260ad1210065ea2f0b1f0dd4cbf7782712602d53546e936c1ece951c",
+    "attempt_number": 6,
+    "terminal_attempt_count": 10
+  },
+  "target": {
+    "repository": "wydcode canonical private repository",
+    "checkout": "ded39b0b573ef2086b3ca6ce5f8ffdcb2e9a3435",
+    "bug_source": "ordinary dogfood inspection after the explicit human-rejection transition shipped",
+    "task": "Make a promotion_human_rejected event terminal in replay so status and latest-incomplete discovery do not reopen a human-rejected job.",
+    "declared_file": "socra_harness/job/state.py",
+    "target_file_bytes_before": 3269,
+    "selection_reason": "Distinct real product bug in a small file, discovered after attempt 5 and below the sealed 12 KiB semantic-acquisition guard."
+  },
+  "baseline": {
+    "visible_regression_tests": "7 passed",
+    "held_out_probe_sha256": "6e85477e4a94ca9b771dda4231b33c07e9a3dae4fb918b9acc0366488de1bc97",
+    "held_out_probe_exit_code": 1,
+    "held_out_failure": "Replayed phase was paused, last_error was unset, and latest-incomplete discovery selected the rejected job.",
+    "tracked_tree_clean": true
+  },
+  "runtime": {
+    "wydcode_source_version": "0.3.8",
+    "model": "ornith-1.0-35b-Q6_K.gguf",
+    "model_sha256": "9f902f99f54de331bfcfb874c168dbe39e9fbdb81eb8f77828ba8a64d95bd097",
+    "llama_cpp_build": "b9010-d05fe1d7d",
+    "endpoint": "AXIOM lease-bound local inference pool",
+    "physical_slot_id": 0,
+    "slot_context_tokens": 32768,
+    "request_max_tokens": 8192,
+    "temperature": 0.2,
+    "hosted_fallback": false,
+    "finish_reason": "stop",
+    "prompt_tokens": 1643,
+    "completion_tokens": 1135,
+    "creator_call_ms": 25512,
+    "creator_response_sha256": "b6d2426bdc2ba521507bb3d35bc310d33ce15c10e28e614c4c33e251f59d676d",
+    "staged_file_sha256": "4f56b3d947fa26a708abaf28f81319163d85d1560f0544279470ee1d7b5f2602",
+    "config_sha256": "ba11740d1a8c4c2547e1dd95d3d2a2a73fda70f0a8d400698440232a3b1264e3",
+    "pool_wal_sha256": "312349052a3728bef3f61f29d1c480a0c304e0547113253640ef8ec416a7ef71"
+  },
+  "scoring": {
+    "visible_full_suite": "10 passed",
+    "python_compile": "passed",
+    "git_diff_check": "passed",
+    "held_out_probe": "passed",
+    "semantic_bug_fix": "passed",
+    "human_review": "rejected",
+    "classification": "human_rejects_diff",
+    "fix_quality_subtype": "semantically_correct_format_regression",
+    "review_finding": "The patch correctly made rejection terminal, preserved the rejection error, cleared the active task, and prevented latest-incomplete rediscovery, but removed the existing final newline from the Python source file.",
+    "dry_run_diff_sha256": "b369feeec3ea66da79c9d659637d56014bac7131b3d8ccbf39069b4e9e8d34ca",
+    "promotion_bundle_sha256": "0d6dba97c0d47b63a26c57e2cb27ab10c49c5ad39c8e85d620462bceaf5f077f",
+    "rollback_manifest_sha256": "0e7466e99904e0a9524bee60f03bcb08fb4ea5deebd604cee369e8774ad95772",
+    "rejection_sha256": "ae04d158da7272b157b0df4235b12aaa2533d1edaf191f3f9c80cd1a4f15b672",
+    "approved": false,
+    "promoted": false,
+    "manual_repair": false,
+    "real_tree_modified": false
+  },
+  "acquisition_count_after": {
+    "operational": {
+      "validated_promotions": 0,
+      "attempts": 6
+    },
+    "semantic_fair_shot": {
+      "validated_promotions": 0,
+      "attempts": 5,
+      "semantic_gate_passes_before_human_review": 1
+    },
+    "stopping_rule_terminal": false,
+    "next_attempt": 7,
+    "interpretation": "This attempt proves the model can produce a semantically correct small-file patch under the frozen runtime, but it did not mint a validated promotion because the immutable artifact failed human source-quality review."
+  },
+  "trace": {
+    "job_events_sha256": "0af77f483b665b4aeb717a008f6fd90080759960abd9b005c34bf14cd49fbb6e",
+    "central_event_id": "trace-00000006",
+    "central_event_sha256": "6e387832aa02fd4348b5aafd8db5ca0087fd23bcb292c6630de3f32c71ef6dbc",
+    "global_event_count_after": 6,
+    "global_rejected_attempts_after": 6,
+    "global_validated_promotions_after": 0,
+    "indexed_event_count_after_sync": 6,
+    "pending_index_count_after_sync": 0,
+    "index_complete": true,
+    "initial_index_result": "pending_module_not_found_mumpix",
+    "recovery": "A retry with NODE_PATH bound to the locally cached mumpix@1.1.3 dependency indexed the already-durable event without duplicating it.",
+    "product_finding": {
+      "id": "source_checkout_mumpix_dependency_resolution",
+      "severity": "P1_evidence_pipeline_cold_contact",
+      "finding": "Running Wydcode from a source checkout through an older global wrapper selected the checkout's Python module but not its Node dependency tree. The durable ledger correctly reported pending instead of claiming success; source-mode dependency resolution still needs to be made self-contained."
+    }
+  },
+  "cleanup": {
+    "lease_released": true,
+    "physical_slot_cache_cleared": true,
+    "pool_stopped": true,
+    "model_stopped": true,
+    "ports_closed": [12739, 12742, 12744],
+    "target_tracked_tree_clean": true
+  }
+}

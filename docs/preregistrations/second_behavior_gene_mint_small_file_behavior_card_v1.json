@@ -1,0 +1,17 @@
+{
+  "approach": "Honor caller-supplied chat-history bounds at the read boundary while preserving chronological order for positive limits.",
+  "invariants_to_preserve": [
+    "Missing chat logs continue to produce an empty result.",
+    "Malformed rows and unsupported roles remain ignored rather than aborting the read.",
+    "Positive limits retain the newest accepted messages in their original chronological order."
+  ],
+  "checks_to_run": [
+    "Exercise negative, zero, one, and multi-message bounds.",
+    "Exercise malformed rows and unsupported roles mixed with valid messages.",
+    "Run the complete repository test suite."
+  ],
+  "known_nonmatches": [
+    "This behavior does not change JSONL append semantics.",
+    "This behavior does not select, inject, or promote recurrence genes."
+  ]
+}

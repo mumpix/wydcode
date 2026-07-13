@@ -1,0 +1,82 @@
+{
+  "artifact_id": "dayjs_moment_transfer_v3_calibration_result_v1",
+  "date": "2026-07-10",
+  "status": "calibration_failed_no_threshold_satisfies_rule_A",
+  "preregistration": {
+    "seal_commit": "ddccf13",
+    "markdown_sha256": "37d1f159cd1f2e7bdaf07a000ff9ef1ac43a7df1532f01fb19b4ae27477c68a0",
+    "json_sha256": "438477cfc83ffe3336b2a37a254ff376a79ab286a376390acae09890a39c0624"
+  },
+  "model": {
+    "id": "ornith-1.0-35b-Q6_K.gguf",
+    "sha256": "b3da60c3643af02e7979eb47267c3046dc3f6e3a5c88b6790db12208c051116c"
+  },
+  "execution": {
+    "expected_calls": 480,
+    "request_intents": 480,
+    "outcomes": 480,
+    "unique_outcome_calls": 480,
+    "ok_outcomes": 471,
+    "abstained_outcomes": 9,
+    "finish_reason_length": 5,
+    "invalid_reason": 3,
+    "interrupted_after_request_before_outcome": 1,
+    "interruption_call_index": 82,
+    "resume_policy_applied": "interrupted_call_scored_as_zero_abstention_completed_calls_not_repeated"
+  },
+  "frozen_rule_A": {
+    "minimum_precision": 0.8,
+    "minimum_recall": 0.6,
+    "maximum_null_spurious_fire_rate": 0.1,
+    "satisfying_threshold": null,
+    "max_fired_N": null
+  },
+  "informative_threshold": {
+    "T": 0.8,
+    "tp": 6,
+    "fp": 3,
+    "fn": 6,
+    "precision": 0.6666666666666666,
+    "recall": 0.5,
+    "null_tasks": 4,
+    "null_tasks_with_fire": 0,
+    "null_spurious_fire_rate": 0.0
+  },
+  "relevant_gene_decomposition": {
+    "labeled_relevant_genes": 12,
+    "relevant_genes_scored_by_model": 10,
+    "relevant_finish_reason_length_abstentions": 2,
+    "true_positives_at_T_0_8": 6,
+    "judgment_only_recall_at_T_0_8": 0.6,
+    "precision_at_T_0_8": 0.6666666666666666
+  },
+  "optimistic_length_death_sensitivity": {
+    "description": "Post-hoc sensitivity only, not the frozen verdict: treat both relevant-gene length deaths as threshold-clearing true positives while adding no false positives.",
+    "T": 0.8,
+    "tp": 8,
+    "fp": 3,
+    "fn": 4,
+    "precision": 0.7272727272727273,
+    "recall": 0.6666666666666666,
+    "null_spurious_fire_rate": 0.0,
+    "satisfies_rule_A": false,
+    "interpretation": "Output failures remained but cannot rescue Rule A; selectivity is independently below the frozen floor."
+  },
+  "comparison_to_v2": {
+    "v2_threshold_artifact_sha256": "17b5fa249b6c2dfa4abeb2b178d75c67551bfaafb4a8e1b01ccf8a3401e153e0",
+    "v2_informative_T": 0.6,
+    "v2_precision": 0.875,
+    "v2_recall": 0.5833333333333334,
+    "v2_null_spurious_fire_rate": 0.0,
+    "v2_result": "failed_rule_A",
+    "v3_result": "failed_rule_A"
+  },
+  "artifacts": {
+    "ledger_sha256": "6a00c61802afb5e19ffd2569d550b1737551ff7b32078edd4448b1b770f289e7",
+    "distribution_file_sha256": "6ff17be3a50629f5d07648d92d7f3a7b8076f4684ece1a6cdf406a367aece09f",
+    "threshold_file_sha256": "6c9d83aaec33b5a6cb5833ed49441568a7891645cbe0ed894bec2cbaeba40141",
+    "threshold_internal_artifact_sha256": "9ca984f67bde1940ad0bf166bf977891b7e5d1b2bddc1ce5aa8151f3a8a34d92"
+  },
+  "required_action": "do_not_run_E1_E5_and_do_not_seal_or_run_model_scored_writeback_v1",
+  "claim_boundary": "Cold self-governed relevance scoring with Ornith-35B on this frozen task and gene population failed its preregistered trust gate twice. This does not establish failure for every model or trace-keyed recurrence retrieval."
+}

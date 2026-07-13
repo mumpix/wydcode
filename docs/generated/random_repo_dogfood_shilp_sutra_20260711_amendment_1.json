@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "receipt_scope": "append_only_dogfood_finding_correction_and_fix_verification",
+  "date_local": "2026-07-11",
+  "amends": {
+    "path": "docs/generated/random_repo_dogfood_shilp_sutra_20260711.json",
+    "sha256": "1b80f1a2e7df2d767156edfd6aed8ddb3146b09d789c572b3882e4be466334cc",
+    "mutation_policy": "The original receipt remains byte-identical. Corrections and resolution evidence are appended here."
+  },
+  "fix_commit": "d905047",
+  "corrections": [
+    {
+      "finding_id": "npx_versioned_command_resolution",
+      "original_classification": "P1_distribution_blocker",
+      "corrected_classification": "not_a_product_bug_same_name_source_cwd_shadowing",
+      "evidence": "npx --yes wydcode@0.3.5 --help succeeded from the external target repository; the failure reproduced only while invoking the published package from Wydcode's own same-named source checkout.",
+      "code_change_required": false
+    }
+  ],
+  "resolved_findings": [
+    {
+      "finding_id": "pnpm_tsx_static_gate_false_reject",
+      "resolution": "Static syntax checks resolve project dependencies through Node resolution, support the target project's TypeScript parser, and classify an unavailable checker separately from a patch failure.",
+      "runtime_evidence": {
+        "repository": "devalok-design/shilp-sutra",
+        "file": "packages/core/src/composed/page-header.tsx",
+        "dependency_layout": "pnpm",
+        "result": ["passed", "ok"],
+        "malformed_tsx_result": "failed",
+        "missing_checker_result": "unavailable"
+      }
+    },
+    {
+      "finding_id": "trace_sync_index_failure_accounting",
+      "resolution": "Ledger durability and Mumpix index completion are reported independently. Product fix and promotion paths warn immediately, sync exits nonzero on index failure, and status reports indexed and pending counts and exits nonzero while pending events remain.",
+      "runtime_evidence": {
+        "isolated_ledger_events": 1,
+        "indexed_event_count": 0,
+        "pending_index_count": 1,
+        "index_complete": false,
+        "status_exit_code": 2,
+        "sync_failure_exit_code": 2
+      }
+    },
+    {
+      "finding_id": "scope_failure_orphan_directory",
+      "resolution": "Scope inference and task-graph validation now complete before JobLock creates the job directory.",
+      "runtime_evidence": {
+        "test": "test_ambiguous_scope_does_not_create_a_job_directory",
+        "scope_result": "failed_closed",
+        "job_directory_created": false
+      }
+    }
+  ],
+  "verification": {
+    "command": "python3.12 -m unittest discover -v",
+    "tests_run": 6,
+    "tests_passed": 6,
+    "py_compile": "passed",
+    "git_diff_check": "passed"
+  },
+  "source_hashes": {
+    "socra_harness/central_traces.py": "a3d16b9e66bf25ad3303ec74bf0e83da8c81d51b3304c7195dff73c45cbe4059",
+    "socra_harness/job/manager.py": "395af9ea0ffcc23d4c76638da1796f0ee7b99977202ce4efb760648a9a8abb29",
+    "socra_harness/product.py": "e192c2a79e916fdb9035de22bb5b09fa389b90d7813949d7ee891b53a4841937",
+    "test_central_traces.py": "22648f8dc7cc434e7aee49a8feafee6217b0558a4e9b63d0ae01af9128a593a4",
+    "test_product_regressions.py": "b6889643a11a503911fe38f0bbf761eb6614b3c0c05bd973f06e09a87ba0733a"
+  }
+}

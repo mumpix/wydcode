@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "artifact_id": "wydcode_local_model_candidate_tier_sweep_v1_seal_amendment_1",
+  "status": "sealed",
+  "sealed_date": "2026-07-11",
+  "supersedes_for_execution": "seal_receipt_v1.json",
+  "cell_count": 18,
+  "prereg_sha256": "6344ece06907d89e84dac0301e6968c135abb6cd8b1c5ec88e23476c03e78dcb",
+  "manifest_sha256": "31f60ffc61aee01df1583ddf46064cbbde28b8e58a8039d3138e79bed6bc40c2",
+  "execution_bindings_sha256": "cfe9523d0043aa31ece40ee006a9e5f370cfd3b34e1699e011fd33e5880af32f",
+  "runner_sha256": "a613661cffd061f8f4e6307a3130ff9e7b361154d8dfc882c0974a5f58738fd4",
+  "public_ballot_builder_sha256": "03048b6393ea5031b8f016dc72779d66f61f1a0bd0b7f2c78137108fe46a93d6",
+  "prediction_exposure_resolved": true,
+  "prediction_exposure_path": "no_carrera_prerun_prediction_postrun_blind_patch_ballot",
+  "amendment": {
+    "classification": "pre_request_environment_setup_repair",
+    "first_cell_model_request_sent": false,
+    "lease_created": false,
+    "change": "create a fresh per-cell llama.cpp slot-state directory and pass it with --slot-save-path",
+    "unchanged": ["tasks", "models", "order", "prompt", "seed", "budgets", "gates", "ranking"]
+  },
+  "postrun_ballot": {
+    "bugs": 6,
+    "anonymous_solutions_per_bug": 3,
+    "allowed_votes": ["A", "B", "C", "NONE"],
+    "model_identity_public": false,
+    "ranking_input": false,
+    "partial_matrix_policy": "refuse"
+  },
+  "claim_boundary": "Seal amendment 1 repairs AXIOM slot-erasure startup before any model request. Post-run votes remain descriptive and cannot alter mechanical ranking."
+}

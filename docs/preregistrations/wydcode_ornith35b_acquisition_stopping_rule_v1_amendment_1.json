@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "receipt_scope": "append_only_acquisition_rejection_layer_binding",
+  "date_local": "2026-07-12",
+  "status": "bound_before_attempt_7",
+  "amends": {
+    "path": "docs/preregistrations/wydcode_ornith35b_acquisition_stopping_rule_v1.md",
+    "sha256": "7fd1fa8cbb9f358f14087b8b2814e79918f1b193994db97af19f382b88eb2f4b",
+    "seal_commit": "7c7a607dfc499d115a6a1093fb5c842e97423678",
+    "mutation_policy": "The sealed rule remains byte-identical. This amendment adds interpretation fields only."
+  },
+  "layers": [
+    "capability",
+    "hygiene",
+    "infrastructure"
+  ],
+  "attempt_6": {
+    "primary_layer": "hygiene",
+    "subtype": "final_newline_regression",
+    "semantic_gate_pass": true,
+    "validated_promotion": false
+  },
+  "counts_after_attempt_6": {
+    "capability": 5,
+    "hygiene": 1,
+    "infrastructure": 0,
+    "validated_promotions": 0
+  },
+  "instrument_policy": {
+    "final_newline_preservation_candidate": "deferred_until_after_attempt_10",
+    "mid_series_normalization": false,
+    "wydcode_behavior": "0.3.8_frozen"
+  }
+}

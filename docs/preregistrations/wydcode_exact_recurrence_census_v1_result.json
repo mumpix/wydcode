@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "result_id": "wydcode_exact_recurrence_census_v1_result",
+  "status": "complete",
+  "terminal_outcome": "historical_evidence_insufficient",
+  "seal_commit": "98b0e06",
+  "runner_commit": "673f97f",
+  "run_date": "2026-07-10",
+  "repositories_scanned": 12,
+  "repositories_planned": 12,
+  "issues_admitted": 3006,
+  "assignable_cards": 0,
+  "compiled_exact_keys": 0,
+  "eligible_four_instance_families": 0,
+  "eligible_repositories": 0,
+  "selected_repository": null,
+  "writeback_v1_may_seal": false,
+  "interpretation": "The sealed public-issue evidence path could not instantiate exact recurrence keys; exact recurrence base rate was not measured.",
+  "first_failure_counts": {
+    "production_stack_frame_count_0": 2755,
+    "production_stack_frame_count_multiple": 193,
+    "error_class_failure": 26,
+    "expected_relation_failure": 32
+  },
+  "repository_results": [
+    {"position":1,"repository":"freeCodeCamp/freeCodeCamp","issues":0,"assignable":0,"eligible":false,"summary_sha256":"d528cd23cb7ca982fd184e9608f9ed81cb43cb491bf3cf2d717dd41ec4189417"},
+    {"position":2,"repository":"nilbuild/developer-roadmap","issues":390,"assignable":0,"eligible":false,"summary_sha256":"0246ef5a179a0f1e8d650faa7687702fb3cea04dcc6282ac5f50f29ae926af7b"},
+    {"position":3,"repository":"n8n-io/n8n","issues":0,"assignable":0,"eligible":false,"summary_sha256":"bb8d19bcdf7749ab1a3c9c577aaa8a9efe139b365c2863a4576e2e499787b9ec"},
+    {"position":4,"repository":"microsoft/vscode","issues":500,"assignable":0,"eligible":false,"summary_sha256":"b086c2b71e25a9542cb985c679625aa32a26f22ea72d13ed46357d2ab276e279"},
+    {"position":5,"repository":"iptv-org/iptv","issues":105,"assignable":0,"eligible":false,"summary_sha256":"42925295a4d74c4f603ffd4357ced0c6979a856c1962a0266469b121c79a202e"},
+    {"position":6,"repository":"excalidraw/excalidraw","issues":286,"assignable":0,"eligible":false,"summary_sha256":"a35ffe77ed5e2d9886f6f43739f49f9934075f287a1d95e6201516e472a03ac9"},
+    {"position":7,"repository":"microsoft/TypeScript","issues":500,"assignable":0,"eligible":false,"summary_sha256":"cb41d62d0e6f5ceed5c55016292fdce9a8f6c6435a1454a5dc6858bcfe41726f"},
+    {"position":8,"repository":"supabase/supabase","issues":500,"assignable":0,"eligible":false,"summary_sha256":"e490ca4b05d74223606f88993ceab34291e352f9ef2ee21f3ae6a9f99d96ea09"},
+    {"position":9,"repository":"angular/angular","issues":194,"assignable":0,"eligible":false,"summary_sha256":"0e13df2e6495529b8fe03a47d0150597767135b72069f5ad984b430edbc0b3a3"},
+    {"position":10,"repository":"ant-design/ant-design","issues":0,"assignable":0,"eligible":false,"summary_sha256":"8bb9d5eb8682ec281a706919551e05b003b327a638459fa775225213e3188e89"},
+    {"position":11,"repository":"tailwindlabs/tailwindcss","issues":31,"assignable":0,"eligible":false,"summary_sha256":"11d064ceeb0271d4f80cb398fbd4bd9a3bae5650f5c7b2d8cac1505a349e4cb5"},
+    {"position":12,"repository":"puppeteer/puppeteer","issues":500,"assignable":0,"eligible":false,"summary_sha256":"4a70b58f14f49cacae1bd4ad48bf1cbc7ccc753f2efa811c31663c40906f701c"}
+  ],
+  "raw_payload_policy": {
+    "committed": false,
+    "reason": "third-party profile data and ambiguous secret-pattern matches",
+    "sha256_preserved_per_repository": true
+  }
+}

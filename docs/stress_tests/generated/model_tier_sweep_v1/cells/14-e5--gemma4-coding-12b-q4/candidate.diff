@@ -1,0 +1,115 @@
+--- a/src/plugin/customParseFormat/index.js
++++ b/src/plugin/customParseFormat/index.js
+@@ -1,15 +1,14 @@
+ import { u } from '../localizedFormat/utils'
+ 
+-const formattingTokens = /(\[[^[]*\])|([-_:/.,()\s]+)|(A|a|YYYY|YY?|MM?M?M?|Do|DD?|hh?|HH?|mm?|ss?|S{1,3}|z|ZZ?)/g
+-
+-const match1 = /\d/ // 0 - 9
+-const match2 = /\d\d/ // 00 - 99
+-const match3 = /\d{3}/ // 000 - 999
+-const match4 = /\d{4}/ // 0000 - 9999
+-const match1to2 = /\d\d?/ // 0 - 99
+-const matchSigned = /[+-]?\d+/ // -inf - inf
+-const matchOffset = /[+-]\d\d:?(\d\d)?|Z/ // +00:00 -00:00 +0000 or -0000 +00 or Z
+-const matchWord = /\d*[^-_:/,()\s\d]+/ // Word
++const formattingTokens = /(\\[[^[]*\\])|([-_:/.,()\\s]+)|(A|a|YYYY|YY?|MM?M?M?|Do|DD?|hh?|HH?|mm?|ss?|S{1,3}|z|ZZ?)/g
++const match1 = /\\d/ // 0 - 9
++const match2 = /\\d\\d/ // 00 - 99
++const match3 = /\\d{3}/ // 000 - 999
++const match4 = /\\d{4}/ // 0000 - 9999
++const match1to2 = /\\d\\d?/ // 0 - 99
++const matchSigned = /[+-]?\\d+/ // -inf - inf
++const matchOffset = /[+-]\\d\\d:?(\\d\\d)?|Z/ // +00:00 -00:00 +0000 or -0000 +00 or Z
++const matchWord = /\\d*[^-_:/,()\\s\\d]+/ // Word
+ 
+ let locale = {}
+ 
+@@ -21,7 +20,7 @@
+ function offsetFromString(string) {
+   if (!string) return 0
+   if (string === 'Z') return 0
+-  const parts = string.match(/([+-]|\d\d)/g)
++  const parts = string.match(/([+-]|\\d\\d)/g)
+   const minutes = +(parts[1] * 60) + (+parts[2] || 0)
+   return minutes === 0 ? 0 : parts[0] === '+' ? -minutes : minutes // eslint-disable-line no-nested-ternary
+ }
+@@ -39,9 +38,7 @@
+ 
+ const getLocalePart = (name) => {
+   const part = locale[name]
+-  return part && (
+-    part.indexOf ? part : part.s.concat(part.f)
+-  )
++  return part && (part.indexOf ? part : part.s.concat(part.f))
+ }
+ const meridiemMatch = (input, isLowerCase) => {
+   let isAfternoon
+@@ -87,10 +84,10 @@
+   DD: [match2, addInput('day')],
+   Do: [matchWord, function (input) {
+     const { ordinal } = locale;
+-    [this.day] = input.match(/\d+/)
++    [this.day] = input.match(/\\d+/)
+     if (!ordinal) return
+     for (let i = 1; i <= 31; i += 1) {
+-      if (ordinal(i).replace(/\[|\]/g, '') === input) {
++      if (ordinal(i).replace(/\\[|\\]/g, '') === input) {
+         this.day = i
+       }
+     }
+@@ -120,7 +117,16 @@
+   }],
+   YYYY: [match4, addInput('year')],
+   Z: zoneExpressions,
+-  ZZ: zoneExpressions
++  ZZ: zoneExpressions,
++  Q: [match1to2, function (input) {
++    this.quarter = +input
++  }],
++  w: [match1to2, function (input) {
++    this.week = +input
++  }],
++  ww: [match1to2, function (input) {
++    this.week = +input
++  }]
+ }
+ 
+ function correctHours(time) {
+@@ -150,7 +156,7 @@
+     if (parser) {
+       array[i] = { regex, parser }
+     } else {
+-      array[i] = token.replace(/^\[|\]$/g, '')
++      array[i] = token.replace(/^\\[|\\]$/g, '')
+     }
+   }
+   return function (input) {
+@@ -202,7 +208,6 @@
+     return new Date('') // Invalid Date
+   }
+ }
+-
+ 
+ export default (o, C, d) => {
+   d.p.customParseFormat = true
+@@ -232,13 +237,9 @@
+       this.$d = parseFormattedInput(date, format, utc)
+       this.init()
+       if (pl && pl !== true) this.$L = this.locale(pl).$L
+-      // use != to treat
+-      // input number 1410715640579 and format string '1410715640579' equal
+-      // eslint-disable-next-line eqeqeq
+       if (isStrict && date != this.format(format)) {
+         this.$d = new Date('')
+       }
+-      // reset global locale to make parallel unit test
+       locale = {}
+     } else if (format instanceof Array) {
+       const len = format.length
+@@ -257,4 +258,4 @@
+       oldParse.call(this, cfg)
+     }
+   }
+-}
++}

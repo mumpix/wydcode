@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "type": "wydcode_eval_api_preregistration_gate",
+  "recorded_at": "2026-07-11T21:43:59Z",
+  "supersedes_in_part": "wydcode_eval_api_deployment_v1.json",
+  "campaign_id": "cmp_5b7e932b1e2541ccab9dcad19e3994ba",
+  "campaign_state": {
+    "status": "registration",
+    "registered_models": 0,
+    "completed_cells": 0,
+    "sealed": false,
+    "seal_sha256": null
+  },
+  "structural_rule": {
+    "after_final_registration": "awaiting_seal",
+    "task_access_before_seal": "rejected: campaign_not_sealed",
+    "seal_requires": [
+      "committed preregistration SHA-256",
+      "official resolved-count ranking with ties preserved",
+      "5/6 product-use floor",
+      "blind ballot descriptive only",
+      "cloud benchmark privacy disclosure and unchanged local-only product default",
+      "fresh <operator>, Codex, and Claude aggregate predictions covering every exact registered model_id",
+      "pristine unsubmitted cells"
+    ]
+  },
+  "draft_preregistration": {
+    "path": "docs/preregistrations/wydcode_swebench_blind_model_campaign_v1.md",
+    "sha256": "51ce99a48702c212f7b1b322cdd869ac310c6b3af8b8bd374ade981a0936c146",
+    "status": "draft_waiting_for_model_slate_and_fresh_predictions"
+  },
+  "source": {
+    "commit": "3985c5f854a371f04d21213d0e41625d6fd6f3ca",
+    "server_sha256": "45622d42775de4f0f7032e9315a427855eda29584edd93702c79067dfd7281ce",
+    "deployed_server_sha256": "45622d42775de4f0f7032e9315a427855eda29584edd93702c79067dfd7281ce",
+    "deployed_hash_matches_source": true
+  },
+  "verification": {
+    "unit_tests_passed": 7,
+    "unit_tests_skipped_local_socket_sandbox": 1,
+    "unit_tests_failed": 0,
+    "full_registration_awaits_seal_test": "pass",
+    "missing_prediction_row_rejected_test": "pass",
+    "task_before_seal_rejected_test": "pass"
+  },
+  "private_model_invitation": {
+    "filename": "wydcode-model-invitation-campaign-v1.json",
+    "schema_version": 2,
+    "sha256": "73b65ec1aa7dde9a5e4a4653dc40c448c0c8419857fd203ba5f57a73089af788",
+    "updated_to_state_no_task_before_preregistration_seal": true,
+    "secret_in_this_receipt": false
+  },
+  "interpretation": "Infrastructure remains live, but this is not yet a sealed experiment. No task or patch cell is authorized until the exact model slate, common adapter conditions, and three fresh prediction rows are committed and accepted by the API seal endpoint.",
+  "_public_redaction": {
+    "derivative_of": "docs/generated/wydcode_eval_api_prereg_gate_v1.json",
+    "original_sha256": "07c55e933e9b2676ad3854add37a9907678114132509a01b9ad944bfabcf2e56",
+    "policy": "REDACTIONS.md",
+    "substitutions": [
+      "operator_identifier"
+    ]
+  }
+}

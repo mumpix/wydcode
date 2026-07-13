@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "artifact_id": "wydcode_local_model_candidate_tier_sweep_v1_manifest_determinism",
+  "verified_date": "2026-07-11",
+  "compiler": "scripts/compile_local_model_tier_sweep.py",
+  "compiler_sha256": "247a50c331be516e6eee54d898acaa49ef5be2b34a4c0e0b1174ec5a8675cf8a",
+  "fixed_seed": 20260711,
+  "runs": [
+    {"run": 1, "sha256": "31f60ffc61aee01df1583ddf46064cbbde28b8e58a8039d3138e79bed6bc40c2"},
+    {"run": 2, "sha256": "31f60ffc61aee01df1583ddf46064cbbde28b8e58a8039d3138e79bed6bc40c2"},
+    {"run": 3, "sha256": "31f60ffc61aee01df1583ddf46064cbbde28b8e58a8039d3138e79bed6bc40c2"}
+  ],
+  "byte_identical": true,
+  "compiled_manifest": "compiled_manifest_v1.json",
+  "compiled_manifest_sha256": "31f60ffc61aee01df1583ddf46064cbbde28b8e58a8039d3138e79bed6bc40c2",
+  "manifest_content_sha256": "a3fdf00acc31e6693d3095d466f0e4bdd8a0c6d815c9f1404035266d18ce2594",
+  "cell_count": 18,
+  "request_contract_hashes_stable": true,
+  "claim_boundary": "This receipt proves deterministic compilation of cell order, bound inputs, and request contracts. It does not claim deterministic model token generation."
+}

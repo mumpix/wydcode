@@ -1,0 +1,2 @@
+{"cell_id": "e1--gemma4-coding-12b-q4", "event": "cell_started", "request_contract_sha256": "44af9e7bee2d8fdee7d787b3850370032851cdab56d0461fbd2fc40d3cc8a4c6", "sequence": 2, "timestamp": "2026-07-11T18:47:29Z"}
+{"classification": "bad_fix_gate_red", "event": "cell_completed", "result_sha256": "b736a71a9a29cc93e3b4de74b869b42345492b2edc81c21082d12c90f194f849", "timestamp": "2026-07-11T18:49:20Z"}

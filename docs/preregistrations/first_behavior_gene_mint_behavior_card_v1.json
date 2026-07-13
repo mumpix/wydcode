@@ -1,0 +1,17 @@
+{
+  "approach": "Classify each behavior-card entry by communicative form and refuse compact source fragments before admitting the card.",
+  "invariants_to_preserve": [
+    "Ordinary single-line behavioral guidance remains admissible.",
+    "Multiline content and explicit patch markers remain rejected.",
+    "Admission remains deterministic and independent of model judgment."
+  ],
+  "checks_to_run": [
+    "Exercise compact source statements in every behavior-card text position.",
+    "Exercise representative behavioral prose that contains technical vocabulary.",
+    "Run the complete repository test suite after the focused checks."
+  ],
+  "known_nonmatches": [
+    "This behavior does not classify recurrence keys or choose a matching gene.",
+    "This behavior does not permit source diffs to be stored in the central trace ledger."
+  ]
+}

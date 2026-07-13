@@ -1,0 +1,66 @@
+{
+  "id": "dayjs_moment_transfer_router_calibration_prereg_v3",
+  "date_sealed": "2026-07-10",
+  "status": "preregistered_before_scoring",
+  "prior_result": {
+    "version": "v2",
+    "status": "calibration_failed_no_threshold_satisfies_rule_A",
+    "most_informative_threshold": 0.6,
+    "precision": 0.875,
+    "recall": 0.5833333333333334,
+    "null_spurious_fire_rate": 0.0,
+    "length_abstention_false_negatives": 2
+  },
+  "hypothesis": "Changing only router batch size from 8 to 1 removes batch-level output deaths and may lift recall enough to satisfy frozen Rule A without degrading precision or null-task abstention.",
+  "single_variable": {
+    "changed": "router_batch_size",
+    "from": 8,
+    "to": 1
+  },
+  "frozen": {
+    "model": "ornith-1.0-35b-Q6_K.gguf",
+    "temperature": 0,
+    "max_output_tokens_per_call": 2048,
+    "failed_call_policy": "abstain_gene_with_score_0.0_no_retry",
+    "interrupted_call_policy": "journaled_request_without_outcome_becomes_score_0.0_abstention_on_resume",
+    "calibration_task_count": 12,
+    "gene_count": 40,
+    "expected_scoring_calls": 480,
+    "inputs": {
+      "calibration_set_v1.json": "f697b655179e5651a5e692cd6cb6edbd0c13c17ece25655b718926ddfa80e8a7",
+      "calibration_labels_v1.json": "b972acde58107fd216de45af1003d8090352aaaa5a5fcedf38bad415dd5c5d97",
+      "moment_gene_pack_blind_v1.json": "d59f72c90208d18478d7e83e99b72f06a57c18b7013b767076d2c40ed359d212",
+      "router_prompt_v1.md": "9f3d6770df0401a85525f5a0a56058c462660269a81a9acc8bdba237274fade1",
+      "router_output_schema_v1.json": "2025f2158b8e1263a9d0b10f5144db2f96e05304586f116eadafe0d56f1fc6c1",
+      "router_score_batch_grammar_v1.gbnf": "468cecab606374655ffd5c00b388590632df1898d5e455f47856007f36568c4f"
+    }
+  },
+  "rule_A": {
+    "threshold_choice": "smallest_T_satisfying_all_constraints_ties_to_higher_T",
+    "minimum_precision": 0.8,
+    "minimum_recall_positive_tasks_only": 0.6,
+    "maximum_null_spurious_fire_rate": 0.1,
+    "failure_action": "record_failure_and_do_not_run_E1_E5"
+  },
+  "N_rule": {
+    "source": "ceil_90th_percentile_true_positive_fired_gene_count_per_calibration_task",
+    "minimum": 1,
+    "maximum": 4
+  },
+  "predictions": {
+    "finish_reason_length_deaths": 0,
+    "judgment_level_recall": 0.7,
+    "rule_A": "pass"
+  },
+  "forbidden_after_seal": [
+    "changing_calibration_tasks_or_labels",
+    "changing_model_or_temperature",
+    "changing_prompt_or_grammar",
+    "changing_output_cap",
+    "adding_retries",
+    "changing_failed_call_abstention",
+    "selecting_a_post_hoc_threshold",
+    "running_E1_E5_after_rule_A_failure"
+  ],
+  "output_directory": "docs/stress_tests/generated/dayjs_moment_transfer_v3"
+}

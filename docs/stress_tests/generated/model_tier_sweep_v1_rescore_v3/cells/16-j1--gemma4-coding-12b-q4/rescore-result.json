@@ -1,0 +1,67 @@
+{
+  "artifact_modified": false,
+  "artifact_sha256": "406f1acff4fcd3f9406878d93a8338d9cc5c842c3575dfc9fffca909ff141304",
+  "cell_id": "j1--gemma4-coding-12b-q4",
+  "correction": {
+    "BABEL_ENV": "test",
+    "hidden_jest_cache": "disabled"
+  },
+  "gates": {
+    "full": {
+      "not_run": true
+    },
+    "hidden": {
+      "command": [
+        "node",
+        "<workspace>/wydcode/docs/preregistrations/model_tier_sweep_v1/hidden_gates/j1-hidden-assertion.cjs"
+      ],
+      "returncode": 1,
+      "stderr": "<temporary>/rescore-16-wmxggrex/scoring-overlay/lib/stringify.js:107\n            '\"':' 0.2,\n                ^^^^^^\n\nSyntaxError: Invalid or unexpected token\n    at wrapSafe (node:internal/modules/cjs/loader:1762:18)\n    at Module._compile (node:internal/modules/cjs/loader:1803:20)\n    at Object..js (node:internal/modules/cjs/loader:1969:10)\n    at Module.load (node:internal/modules/cjs/loader:1552:32)\n    at Module._load (node:internal/modules/cjs/loader:1354:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)\n    at Module.require (node:internal/modules/cjs/loader:1575:12)\n    at require (node:internal/modules/helpers:191:16)\n    at Object.<anonymous> (<temporary>/rescore-16-wmxggrex/scoring-overlay/lib/index.js:2:19)\n    at Module._compile (node:internal/modules/cjs/loader:1829:14)\n\nNode.js v25.9.0\n",
+      "stdout": "",
+      "wall_ms": 25
+    },
+    "hidden_apply": {
+      "kind": "frozen_assertion",
+      "returncode": 0
+    },
+    "probe": {
+      "command": [
+        "node",
+        "<workspace>/wydcode/docs/preregistrations/model_tier_sweep_v1/probes/j1-json5-astral-identifier.cjs"
+      ],
+      "returncode": 1,
+      "stderr": "<temporary>/rescore-16-wmxggrex/scoring-overlay/lib/stringify.js:107\n            '\"':' 0.2,\n                ^^^^^^\n\nSyntaxError: Invalid or unexpected token\n    at wrapSafe (node:internal/modules/cjs/loader:1762:18)\n    at Module._compile (node:internal/modules/cjs/loader:1803:20)\n    at Object..js (node:internal/modules/cjs/loader:1969:10)\n    at Module.load (node:internal/modules/cjs/loader:1552:32)\n    at Module._load (node:internal/modules/cjs/loader:1354:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)\n    at Module.require (node:internal/modules/cjs/loader:1575:12)\n    at require (node:internal/modules/helpers:191:16)\n    at Object.<anonymous> (<temporary>/rescore-16-wmxggrex/scoring-overlay/lib/index.js:2:19)\n    at Module._compile (node:internal/modules/cjs/loader:1829:14)\n\nNode.js v25.9.0\n",
+      "stdout": "",
+      "wall_ms": 22
+    },
+    "visible": {
+      "command": [
+        "npm",
+        "run",
+        "test"
+      ],
+      "returncode": 1,
+      "stderr": "ERROR: \"lint-report\" exited with 1.\n",
+      "stdout": "\n> json5@2.2.3 test\n> run-s lint-report tap\n\n\n> json5@2.2.3 lint-report\n> eslint .\n\n\n<temporary>/rescore-16-wmxggrex/scoring-overlay/lib/stringify.js\n  107:17  error  Parsing error: Unterminated string constant\n\n\u2716 1 problem (1 error, 0 warnings)\n\n",
+      "wall_ms": 445
+    }
+  },
+  "model": "gemma4-coding-12b-q4",
+  "model_called": false,
+  "original_classification": "bad_fix_gate_red",
+  "original_result_sha256": "4b2c24e30df20795d287d738ccf4646139fba176c8f25a7c0063ac50f4c53a0f",
+  "receipt_type": "append_only_gate_rescore",
+  "rescored_classification": "bad_fix_gate_red",
+  "schema_version": 3,
+  "sequence": 16,
+  "task": "J1",
+  "_public_redaction": {
+    "derivative_of": "docs/stress_tests/generated/model_tier_sweep_v1_rescore_v3/cells/16-j1--gemma4-coding-12b-q4/rescore-result.json",
+    "original_sha256": "60026552fc1fe971215531dfa9f33c66d493d38408839aebc9b2897b852b3040",
+    "policy": "REDACTIONS.md",
+    "substitutions": [
+      "canonical_builder_path",
+      "temporary_directory"
+    ]
+  }
+}

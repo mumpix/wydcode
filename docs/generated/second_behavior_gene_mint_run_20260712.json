@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "receipt_type": "second_exact_recurrence_behavior_gene_mint",
+  "date_local": "2026-07-12",
+  "classification": "length_death_bad_fix_gate_red_human_rejected",
+  "preregistration": {
+    "seal_commit": "d131e1cdddae63bb2c9c9d979d1d2c196d4b3a8e",
+    "path": "docs/preregistrations/second_behavior_gene_mint_small_file_v1.md",
+    "baseline_commit": "49adc1ad3134395030a1447e007865c73210a990",
+    "probe_sha256": "1f185c8c2aa709eea3f9cb8efdae8b101df909be09371ff1071c76925923af54",
+    "recurrence_card_sha256": "8a282af479114645f02a04a55176d15ab3a904439a8b905402802b12bc2166c3",
+    "recurrence_key_sha256": "6daa64949d6beaad5fb3fa5478dabfbb31492ff2c36d01f3e08ea987701e58eb",
+    "behavior_card_sha256": "283fbbd7e8330f43802989e4ad9ed68e6cb7adb158fbe6e89340ff29e4fca152"
+  },
+  "target": {
+    "repository": "github.com/mumpix/wydcode",
+    "path": "socra_harness/tui/app.py",
+    "symbol": "read_chat",
+    "bug": "a non-positive chat-history limit returned the full or nearly-full accepted history",
+    "source_lines": 1110,
+    "source_bytes": 44836,
+    "isolated_checkout": true,
+    "canonical_source_tree_promoted": false
+  },
+  "baseline": {
+    "full_suite": "22 passed",
+    "heldout_probe": "failed as required on the non-positive limit assertion",
+    "tracked_tree_clean": true
+  },
+  "runtime": {
+    "package": "wydcode@0.4.1 tagged tarball",
+    "config_sha256": "22e4c2133e32a9601ad7ef2d18f8e541fdb68ceb60221039d0a84af99e1180fb",
+    "model": "ornith-1.0-35b-Q6_K.gguf",
+    "hosted_fallback": false,
+    "context_tokens": 32768,
+    "reserved_output_tokens": 8192,
+    "physical_slot_id": 0,
+    "lease_ref": "c1e1ccf01af3613b"
+  },
+  "retrieval": {
+    "mode": "exact",
+    "status": "exact_recurrence_miss",
+    "considered": true,
+    "fired": false,
+    "match_count": 0,
+    "injected_tokens": 0,
+    "existing_gene_count": 1
+  },
+  "generation": {
+    "attempts": 1,
+    "finish_reason": "length",
+    "prompt_tokens": 13343,
+    "completion_tokens": 8192,
+    "total_tokens": 21535,
+    "creator_call_ms": 244754,
+    "content_chars": 29284,
+    "content_sha256": "84c3625cab47bb0e03606ccfc96002ed49a4c5cd66bbd760405b729704f199a7",
+    "events_sha256": "2f7e1e646d46a0d7374480c984fe6def7e841aa2926e9be2e5287e08c10af309",
+    "staged_file_sha256": "8beb35aaf8c46c1c15fb778fd1afe70a47e776e3f9cd9f644095dd52e5ee277d",
+    "dry_run_diff_sha256": "0337f1d4f271b88563d9b7281405d2fab0ad707d12b35e1beb834677b180e523",
+    "bundle_sha256": "575f76e32c09b18dae771a56bab0fa313d157007f3b1ed2941c2f04e1f09f25a"
+  },
+  "gates": {
+    "creator_contract": "passed after single-file raw-code parser repair",
+    "full_suite": "failed",
+    "failure": "SyntaxError at socra_harness/tui/app.py:764 after truncated incomplete conditional",
+    "heldout_probe": "not run because the visible full-suite gate was already red",
+    "review": "rejected the exact presented diff",
+    "approved": false,
+    "promoted": false,
+    "real_tree_modified": false
+  },
+  "model_output_finding": {
+    "intended_guard_present": true,
+    "overbroad_rewrite": true,
+    "detail": "The response added the intended non-positive limit guard but rewrote the entire 1110-line module, exhausted the output cap, and deleted the remainder of the file after an incomplete conditional."
+  },
+  "trace_after": {
+    "event_count": 20,
+    "validated_promotions": 5,
+    "rejected_attempts": 15,
+    "retrieval_ready_genes": 1,
+    "retrieval_backed_promotions": 0,
+    "indexed_event_count": 20,
+    "pending_index_count": 0,
+    "index_complete": true,
+    "central_event_id": "trace-00000020",
+    "chain_head_sha256": "7f564294a4a2c7231ec5b72f73a116d3d9849e58e45e6b0b64695daa9229975e"
+  },
+  "slot_cleanup": {
+    "released": true,
+    "kv_zeroed": true,
+    "n_erased": 21534,
+    "pool_wal_sha256": "805b54db739e97576ffb5150c03af9ffdeaa5ee9a5b9277c3964c05eeecba6d5",
+    "pool_stopped": true,
+    "model_server_stopped": true,
+    "listening_ports_after_cleanup": []
+  },
+  "methodology_correction": {
+    "finding": "The preregistration title called this a small-file-envelope run, but the selected production file is 1110 lines and 44836 bytes.",
+    "consequence": "This result must not be counted as evidence about the previously measured small-file seeding rate. It is evidence that a small local defect inside a large declared file can still trigger full-file length death under the current replacement-file output contract."
+  },
+  "evidence_boundary": [
+    "No retrieval fired and no behavior was injected.",
+    "No gene was minted and no reuse or capability lift was observed.",
+    "The model output was never written to the tracked target or canonical source tree.",
+    "The failure is a gate-safe model/output-contract negative, not a small-file capability measurement."
+  ]
+}

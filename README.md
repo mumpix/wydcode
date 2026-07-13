@@ -222,6 +222,18 @@ Examples: [recurrence card](examples/exact-recurrence-card.json),
 [held-out evidence](examples/heldout-gene-evidence.json). Existing traces that
 predate this mechanism are not retroactively enriched or treated as genes.
 
+### Large-file output contract
+
+For a single existing file whose estimated full replacement would consume at
+least 75% of the reserved output budget, wydcode automatically requests exact
+anchored edits instead of a full-file rewrite. Every anchor must match the
+original file exactly once, edit ranges may not overlap, and paths must remain
+inside the declared file set. Missing, repeated, overlapping, mixed-contract,
+or otherwise malformed anchors fail closed before an artifact reaches the test
+overlay. The harness then materializes accepted edits into the same atomic
+sandbox and runs the ordinary syntax, test, review, approval, and promotion
+gates; anchored mode does not bypass or weaken any gate.
+
 Gate outcomes distinguish a patch failure from a gate that could not execute.
 A syntax or test failure is evidence against the patch. A missing parser,
 compiler, test runner, or dependency is reported as infrastructure unavailable

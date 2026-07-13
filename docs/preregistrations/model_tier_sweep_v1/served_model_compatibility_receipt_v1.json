@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "artifact_id": "wydcode_local_model_candidate_tier_sweep_v1_served_model_compatibility",
+  "verified_date": "2026-07-11",
+  "llama_cpp": {
+    "version": "9010",
+    "commit": "d05fe1d7d",
+    "binary_sha256": "f28cc370f52e19701bae36135bb466998363f8464621552e5850ad1b467d353b"
+  },
+  "serve_config": {
+    "context_total": 32768,
+    "parallel_slots": 4,
+    "context_per_slot": 8192,
+    "reasoning": "off",
+    "hosted_fallback": false
+  },
+  "models": [
+    {
+      "candidate_id": "ornith-35b-q6",
+      "file_sha256": "b3da60c3643af02e7979eb47267c3046dc3f6e3a5c88b6790db12208c051116c",
+      "load_status": "ready",
+      "general_name": "Ornith 1.0 35B",
+      "architecture": "qwen35moe",
+      "parameters": 34660610688,
+      "training_context": 262144,
+      "served_model_id": "ornith-1.0-35b-Q6_K.gguf",
+      "served_health": "ok",
+      "slots": 4,
+      "slot_context": 8192,
+      "shutdown_slot_erase": [0, 0, 0, 0]
+    },
+    {
+      "candidate_id": "devstral-small2-24b-q4",
+      "file_sha256": "3a23a8cdce2b76b5f1338e5090be2068b3a9a1b62b8ad5277975f3e345220901",
+      "load_status": "ready",
+      "general_name": "Devstral-Small-2-24B-Instruct-2512",
+      "architecture": "mistral3",
+      "parameters": 23572403200,
+      "training_context": 393216,
+      "served_model_id": "Devstral-Small-2-24B-Instruct-2512-Q4_K_S.gguf",
+      "served_health": "ok",
+      "slots": 4,
+      "slot_context": 8192,
+      "shutdown_slot_erase": [0, 0, 0, 0]
+    },
+    {
+      "candidate_id": "qwen3.6-27b-q4",
+      "file_sha256": "a5ef62184c1729c38c9565b502303ac88e2fad3b1c3c6aa430d9e273bdd7f917",
+      "load_status": "incompatible_artifact",
+      "general_name": "Qwen3.6-27B",
+      "architecture": "qwen35",
+      "parameters": 27320000000,
+      "training_context": 262144,
+      "served_model_id": null,
+      "served_health": null,
+      "error": "missing tensor 'blk.64.ssm_conv1d.weight'",
+      "classification": "candidate_artifact_load_failure_not_model_score"
+    },
+    {
+      "candidate_id": "gemma4-coding-12b-q4",
+      "file_sha256": "1fe90b72e105d7bc71650aa59883edece3e84751af489075217a7ae717b1fe8d",
+      "load_status": "ready",
+      "general_name": "Gemma4 Coding Merged Fp16",
+      "architecture": "gemma4",
+      "parameters": 11907350576,
+      "training_context": 262144,
+      "served_model_id": "gemma4-coding-Q4_K_M.gguf",
+      "served_health": "ok",
+      "slots": 4,
+      "slot_context": 8192,
+      "shutdown_slot_erase": [0, 0, 0, 0],
+      "selection_note": "Explicit pre-seal replacement for the incompatible Qwen artifact."
+    }
+  ],
+  "summary": {
+    "candidate_artifacts_checked": 4,
+    "selected_candidate_count": 3,
+    "ready_selected": 3,
+    "blocked": 1,
+    "sweep_may_seal_on_model_compatibility": true
+  },
+  "candidate_set_resolution": "Qwen was explicitly replaced by the loadable Gemma4 coding artifact before seal. Qwen is excluded from scoring and its load failure remains visible."
+}

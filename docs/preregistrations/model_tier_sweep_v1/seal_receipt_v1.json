@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "artifact_id": "wydcode_local_model_candidate_tier_sweep_v1_seal",
+  "status": "sealed",
+  "sealed_date": "2026-07-11",
+  "cell_count": 18,
+  "prereg_sha256": "5f78ffa013ff1a419a5541925e4a16d03de42128c6480fb03f1a585ded616d45",
+  "manifest_sha256": "2a3806ef5ca5cdb74c26f71e3bafa9ebbc7df88e85ab83026251c4591c29fb47",
+  "execution_bindings_sha256": "a5831f4bc49b04f1a62a1e456c5e923a5899e9500b7655c1b9003f4f469ca451",
+  "runner_sha256": "7ff133308939dbc9fc42333dd26d0a697eebf806ba80390d3eeb67d5e3c3b77f",
+  "public_ballot_builder_sha256": "03048b6393ea5031b8f016dc72779d66f61f1a0bd0b7f2c78137108fe46a93d6",
+  "prediction_exposure_resolved": true,
+  "prediction_exposure_path": "no_carrera_prerun_prediction_postrun_blind_patch_ballot",
+  "postrun_ballot": {
+    "bugs": 6,
+    "anonymous_solutions_per_bug": 3,
+    "allowed_votes": [
+      "A",
+      "B",
+      "C",
+      "NONE"
+    ],
+    "model_identity_public": false,
+    "ranking_input": false,
+    "partial_matrix_policy": "refuse"
+  },
+  "claim_boundary": "This seal authorizes the frozen 18-cell local sweep. <operator> supplies no pre-run prediction. Post-run votes are descriptive and cannot alter mechanical ranking.",
+  "_public_redaction": {
+    "derivative_of": "docs/preregistrations/model_tier_sweep_v1/seal_receipt_v1.json",
+    "original_sha256": "37f7720ee01bd4812261c14d7765c88bf7487174dd07454bab6b3d110b009bbd",
+    "policy": "REDACTIONS.md",
+    "substitutions": [
+      "operator_identifier"
+    ]
+  }
+}

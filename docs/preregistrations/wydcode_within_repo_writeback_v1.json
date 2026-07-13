@@ -1,0 +1,192 @@
+{
+  "id": "wydcode_within_repo_writeback_v1",
+  "status": "draft_not_sealed_must_not_run",
+  "drafted_date": "2026-07-10",
+  "entry_gate": {
+    "experiment": "dayjs_moment_transfer_router_calibration_v3",
+    "required_status": "calibrated_rule_A_pass",
+    "bindings_required_at_seal": [
+      "result_commit",
+      "threshold_artifact_sha256",
+      "router_ledger_sha256",
+      "model_sha256"
+    ],
+    "on_failure": "block_experiment"
+  },
+  "writeback_router_calibration": {
+    "v3_threshold_portable": false,
+    "batch_size": 1,
+    "prompt_schema_grammar_bound_at_seal": true,
+    "independent_from_source_and_evaluation_instances": true,
+    "may_share_frozen_recurrence_families": true,
+    "minimum_positive_calibration_instances_per_brp": 1,
+    "temporal_order": "source_fix_then_calibration_instance_then_heldout_evaluation",
+    "minimum_null_fraction": 0.3333333333,
+    "labels_committed_before_scoring": true,
+    "rule_A": {
+      "minimum_precision": 0.8,
+      "minimum_positive_label_recall": 0.6,
+      "maximum_null_spurious_fire_rate": 0.1,
+      "threshold_choice": "smallest_satisfying_T_ties_to_higher_T",
+      "failure": "block_heldout_evaluation"
+    },
+    "N_rule": "ceil_90th_percentile_true_positive_fire_count_bounded_1_to_4",
+    "output_death_policy": "single_gene_task_abstention_no_retry_into_usefulness"
+  },
+  "hypothesis": "A validated real-repository fix promoted as a project-scoped PREFER BRP can improve validated performance on disjoint later bugs from the same recurrence family and codebase without model-weight changes or route regressions.",
+  "learned_unit": {
+    "brp_type": "PREFER",
+    "scope": "project_only",
+    "cross_project_allowed": false,
+    "stores_exact_patch": false,
+    "creator_generation_still_required": true,
+    "requires_suppression_markers": true,
+    "requires_complete_provenance": true
+  },
+  "promotion_guards": [
+    "creator_completed_without_length_death",
+    "declared_file_scope_held",
+    "focused_gate_green",
+    "exact_diff_presented",
+    "human_approval_bound_to_diff_hash",
+    "promotion_applied",
+    "full_suite_green",
+    "heldout_or_novel_probe_green",
+    "hidden_feedback_not_used_for_primary_fix",
+    "trace_and_gate_hashes_complete"
+  ],
+  "corpus": {
+    "repository_count": 1,
+    "minimum_recurrence_families": 4,
+    "source_fixes_per_family": 1,
+    "minimum_distinct_heldout_bugs_per_family": 3,
+    "minimum_null_tasks": 10,
+    "gene_freeze_before_heldout_scoring": true,
+    "exact_instance_replay_forbidden": true,
+    "source_fix_must_be_temporally_prior_to_heldout_bug": true,
+    "evaluation_labels_frozen_before_arm_execution": true
+  },
+  "recurrence_family_assignment": {
+    "assignment_party": "third_party_role_blinded",
+    "assigned_before_role_reveal": true,
+    "assigner_forbidden_inputs": [
+      "commit_chronology",
+      "source_fix_designation",
+      "solution_diffs",
+      "expected_fix_hashes",
+      "hidden_tests",
+      "promoted_brp_text",
+      "arm_outputs",
+      "route_scores",
+      "model_outputs"
+    ],
+    "allowed_bug_card_fields": [
+      "normalized_issue_text",
+      "focused_failing_test_command",
+      "normalized_failure_output",
+      "repository_relative_owning_production_path",
+      "owning_production_symbol_or_exported_api",
+      "normalized_violated_invariant_signature"
+    ],
+    "family_key": [
+      "canonical_repository_identity",
+      "repository_relative_owning_production_path",
+      "owning_production_symbol_or_exported_api",
+      "normalized_violated_invariant_signature"
+    ],
+    "match_rule": "all_family_key_fields_exactly_equal",
+    "role_blinding_redactions": [
+      "issue_and_pr_numbers",
+      "commit_hashes",
+      "dates",
+      "release_labels_that_reveal_chronology_or_role"
+    ],
+    "semantic_similarity_forbidden": true,
+    "solution_inspection_forbidden": true,
+    "ambiguous_card_policy": "family_unassignable_and_ineligible",
+    "role_reveal_after_assignment": true,
+    "eligible_key_requires": {
+      "temporally_prior_source_fixes": 1,
+      "minimum_disjoint_calibration_instances": 1,
+      "minimum_later_heldout_instances": 3
+    },
+    "null_key_must_differ_from_all_promoted_keys": true,
+    "minimum_hard_negative_null_fraction": 0.5,
+    "hard_negative_rule": "same_owning_path_or_symbol_but_different_invariant_signature",
+    "artifacts_committed_before_scoring": true
+  },
+  "arms": {
+    "raw": "writeback_store_disabled",
+    "writeback": "project_scoped_router_then_PREFER_context_before_creator_generation",
+    "paired_frozen_conditions": [
+      "pre_fix_commit",
+      "model_hash",
+      "endpoint_class",
+      "prompt_envelope",
+      "temperature",
+      "token_budget",
+      "attempt_budget",
+      "feedback_policy",
+      "declared_files",
+      "validation_gates"
+    ],
+    "maximum_attempts_per_arm": 5,
+    "identical_output_cap_per_attempt": true,
+    "output_headroom_reserved_before_input": true,
+    "injection_charged_to_input_budget_only": true,
+    "writeback_overflow_policy": "deterministically_truncate_PREFER_content_only",
+    "runtime_without_output_reservation": "block_before_arm_execution",
+    "per_attempt_accounting": [
+      "input_tokens",
+      "injected_prefer_tokens",
+      "reserved_output_tokens",
+      "emitted_output_tokens",
+      "finish_reason",
+      "context_truncation",
+      "gate_result",
+      "wall_time"
+    ],
+    "length_death_counts_against_attempt_budget": true,
+    "finish_reason_distribution_compared_across_arms": true,
+    "injection_pressure_failure_label": "injection_budget_regression",
+    "order": "randomized_from_seed_bound_at_seal",
+    "cross_arm_information": "forbidden"
+  },
+  "definitions": {
+    "validated_reuse": "eligible BRP fired before generation; fresh diff passes focused, full-suite, and heldout gates; zero regression or policy bypass; complete route and artifact hashes",
+    "capability_lift": "paired writeback arm records validated reuse and passes while raw arm fails under the same frozen budget",
+    "route_regression": "raw arm passes and writeback arm fails, or fired BRP causes a new gate failure"
+  },
+  "primary_rule": {
+    "minimum_brps_crossing_n_star": 2,
+    "n_star_distinct_validated_reuses_per_brp": 3,
+    "minimum_capability_lift_tasks": 1,
+    "maximum_route_regressions": 0,
+    "maximum_exact_instance_replay_violations": 0,
+    "maximum_disjointness_violations": 0,
+    "maximum_null_spurious_fire_rate": 0.1,
+    "same_model_hash_required": true,
+    "complete_receipts_required": true
+  },
+  "claim_boundary": {
+    "scope": "tested_repository_and_recurrence_families_only",
+    "weight_learning": false,
+    "cross_repository_transfer": false,
+    "general_coding_improvement": false,
+    "route_fire_alone_is_reuse": false,
+    "both_arms_pass_is_capability_lift": false
+  },
+  "required_before_seal": [
+    "fill_router_v3_bindings",
+    "freeze_writeback_router_calibration_tasks_labels_prompt_schema_and_grammar",
+    "bind_repository_and_project_scope_id",
+    "freeze_source_fix_manifest",
+    "freeze_role_blinded_bug_cards_family_assignment_policy_and_role_reveal",
+    "freeze_recurrence_family_labels",
+    "freeze_model_context_output_reservation_runtime_and_budgets",
+    "bind_candidate_extraction_source_and_hash",
+    "freeze_randomization_seed",
+    "verify_markdown_json_semantic_match",
+    "record_distinct_seal_commit"
+  ]
+}

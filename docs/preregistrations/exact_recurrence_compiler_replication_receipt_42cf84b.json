@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "receipt_id": "exact_recurrence_compiler_replication_42cf84b",
+  "date": "2026-07-10",
+  "status": "pass_local_clean_bundle_replication",
+  "bundle_commit": "42cf84b",
+  "bundle_sha256": "af7eb38496e6a9a6d75f24e329e6160b9796d6836b4f2ebc44d33ee5e86de252",
+  "scope_labels": [
+    "compiler_logic_replicated",
+    "sanitized_summary_aggregation_replicated",
+    "corpus_sweep_not_replicated_auth_required",
+    "local_clean_bundle_replication",
+    "not_a_second_machine_signature"
+  ],
+  "compiler": {
+    "clean_runs": 3,
+    "status": "pass",
+    "output_sha256": "4d1b33e2559703d06d592d43f6d03feb2ab6583c8b5fd3cb07d7553692c988ab"
+  },
+  "sanitized_summary_aggregation": {
+    "summary_hashes_verified": 12,
+    "issues_reaggregated": 3006,
+    "assignable_cards": 0,
+    "status": "pass"
+  },
+  "authenticated_live_corpus_rescan_performed": false,
+  "second_machine_signature": false
+}

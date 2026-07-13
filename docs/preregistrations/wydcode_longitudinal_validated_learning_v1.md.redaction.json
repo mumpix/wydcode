@@ -1,0 +1,9 @@
+{
+  "receipt_type": "public_redaction_provenance",
+  "derivative_of": "docs/preregistrations/wydcode_longitudinal_validated_learning_v1.md",
+  "original_sha256": "785e7fe342adb93b5b5f4b4131ef811ab82101751e03895c9c3484c999f00986",
+  "policy": "REDACTIONS.md",
+  "substitutions": [
+    "operator_identifier"
+  ]
+}

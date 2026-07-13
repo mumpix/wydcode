@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "type": "wydcode_blind_evaluation_api_deployment",
+  "deployed_at": "2026-07-11T21:36:38Z",
+  "api_base": "https://mumpixdb.com/wydcode/eval/",
+  "ballot_url": "https://mumpixdb.com/wydcode/ballot/",
+  "campaign": {
+    "campaign_id": "cmp_5b7e932b1e2541ccab9dcad19e3994ba",
+    "task_count": 6,
+    "distinct_repositories": 6,
+    "model_slots": 3,
+    "selection_commitment": "19991b4ec5304c97cc5ae645d56c903cc114599c6b09fd08bf781ccb40c85c61",
+    "catalog_sha256": "14b99fba51fcab263790c4e03bdf5b98a783a499a494551ef900b1edb9fe0b27",
+    "catalog_source": "SWE-bench/SWE-bench_Multilingual JavaScript/TypeScript"
+  },
+  "source": {
+    "socra_harness_commit": "d6ddaaa273a017bbd3c98135e4dac7c117af2fa2",
+    "ballot_commit": "f3a390f716307e8a4738015f9eebdbe66e691ef1",
+    "server_sha256": "485b9e168ad03ade1bd657bb988f56f95174a64169d905e1dc54a70f63e50305",
+    "worker_sha256": "33a948cd50adeccfbc708be17d48af386b6e4bed6c4b91ed8bfb8d95049c443e"
+  },
+  "sandbox": {
+    "outer_boundary": "dedicated disposable Lima VM",
+    "inner_boundary": "official SWE-bench per-instance Docker container",
+    "swebench_commit": "f7bbbb2ccdf479001d6467c9e34af59e44a840f9",
+    "docker_version": "29.1.3",
+    "architecture": "aarch64",
+    "max_parallel_cells": 1,
+    "cache_level": "none",
+    "worker_status_at_receipt": "active"
+  },
+  "verification": {
+    "unit_tests": {"passed": 6, "skipped_local_socket_sandbox": 1, "failed": 0},
+    "public_health": "pass",
+    "public_protocol_document": "pass",
+    "unauthenticated_admin": "401",
+    "unauthenticated_ballot": "401",
+    "model_registration_code_used_as_reviewer_token": "401",
+    "private_reviewer_token_before_results": "409 ballot_not_ready",
+    "deployed_server_hash_matches_source": true,
+    "deployed_worker_hash_matches_source": true
+  },
+  "private_handoffs": {
+    "model_invitation_filename": "wydcode-model-invitation-campaign-v1.json",
+    "model_invitation_sha256": "a9a88bdafd2b8ebc869f6b7e42b05211f85054d3bf9e4bfa0e3d355cd59182c9",
+    "reviewer_link_filename": "wydcode-private-reviewer-link-v1.txt",
+    "reviewer_link_sha256": "218afb3320ecd0ad986d11972aa4bb0974d9b7dd36edf2988ccca74c6e6ddb70",
+    "secrets_in_receipt": false
+  },
+  "scope": "API and sandbox infrastructure are live; no model has registered and no campaign cell has executed at receipt time."
+}

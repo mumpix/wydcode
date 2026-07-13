@@ -1,0 +1,2 @@
+{"cell_id": "e2--ornith-35b-q6", "event": "cell_started", "request_contract_sha256": "d10dc63e5f4d73e01eee235b4d4e1f5405eb8016ae5ffa2a34596f16e1885a3d", "sequence": 5, "timestamp": "2026-07-11T18:55:32Z"}
+{"classification": "bad_fix_gate_red", "event": "cell_completed", "result_sha256": "a0a713e47ba2d5e0a381d99b302f8cd2c237f6ab847af5ef27a2962c0cc1fd86", "timestamp": "2026-07-11T18:56:49Z"}

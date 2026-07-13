@@ -1,0 +1,243 @@
+{
+  "execution_authorized": false,
+  "manifest_content_sha256": "a3fdf00acc31e6693d3095d466f0e4bdd8a0c6d815c9f1404035266d18ce2594",
+  "manifest_sha256": "31f60ffc61aee01df1583ddf46064cbbde28b8e58a8039d3138e79bed6bc40c2",
+  "models": [
+    {
+      "actual": "b3da60c3643af02e7979eb47267c3046dc3f6e3a5c88b6790db12208c051116c",
+      "candidate_id": "ornith-35b-q6",
+      "expected": "b3da60c3643af02e7979eb47267c3046dc3f6e3a5c88b6790db12208c051116c",
+      "path": "<models>/ornith-1.0-35b-Q6_K.gguf",
+      "status": "match"
+    },
+    {
+      "actual": "1fe90b72e105d7bc71650aa59883edece3e84751af489075217a7ae717b1fe8d",
+      "candidate_id": "gemma4-coding-12b-q4",
+      "expected": "1fe90b72e105d7bc71650aa59883edece3e84751af489075217a7ae717b1fe8d",
+      "path": "<models>/gemma4-coding-Q4_K_M.gguf",
+      "status": "match"
+    },
+    {
+      "actual": "3a23a8cdce2b76b5f1338e5090be2068b3a9a1b62b8ad5277975f3e345220901",
+      "candidate_id": "devstral-small2-24b-q4",
+      "expected": "3a23a8cdce2b76b5f1338e5090be2068b3a9a1b62b8ad5277975f3e345220901",
+      "path": "<models>/Devstral-Small-2-24B-Instruct-2512-Q4_K_S.gguf",
+      "status": "match"
+    }
+  ],
+  "preflight_passed": true,
+  "prereg_sealed": true,
+  "prereg_sha256": "6344ece06907d89e84dac0301e6968c135abb6cd8b1c5ec88e23476c03e78dcb",
+  "runtime_files": [
+    {
+      "actual": "e4bfdf01199075b70252e675501aac3fe2a023cccab2d5bf5ec6d8a339be7edf",
+      "expected": "e4bfdf01199075b70252e675501aac3fe2a023cccab2d5bf5ec6d8a339be7edf",
+      "name": "axiom_model_pool",
+      "path": "<workspace>/Project AXIOM/model-pool.ts",
+      "status": "match"
+    },
+    {
+      "actual": "18c6c7cca3f578dd555f7eb7b83b740f396fd41d89515c3700b12ed4e75348fd",
+      "expected": "18c6c7cca3f578dd555f7eb7b83b740f396fd41d89515c3700b12ed4e75348fd",
+      "name": "axiom_model_pool_dist",
+      "path": "<workspace>/Project AXIOM/dist/model-pool.js",
+      "status": "match"
+    },
+    {
+      "actual": "3d14dcd822ed0a71bcca3f50e5c2f9f4b568f9644b9d3df6ee1b27d0e52738e5",
+      "expected": "3d14dcd822ed0a71bcca3f50e5c2f9f4b568f9644b9d3df6ee1b27d0e52738e5",
+      "name": "axiom_pool_service",
+      "path": "<workspace>/Project AXIOM/inference-pool-service.ts",
+      "status": "match"
+    },
+    {
+      "actual": "f4b7a7cee0136c905dd2b05a6e311f219103aedba1ed6d952efbe8a6513c863b",
+      "expected": "f4b7a7cee0136c905dd2b05a6e311f219103aedba1ed6d952efbe8a6513c863b",
+      "name": "axiom_pool_service_dist",
+      "path": "<workspace>/Project AXIOM/dist/inference-pool-service.js",
+      "status": "match"
+    },
+    {
+      "actual": "35736462b8709cf3edcf9389e31c146812f520206aa8698610730f77462d6cf1",
+      "expected": "35736462b8709cf3edcf9389e31c146812f520206aa8698610730f77462d6cf1",
+      "name": "axiom_slot_relay",
+      "path": "<workspace>/Project AXIOM/slot-relay.ts",
+      "status": "match"
+    },
+    {
+      "actual": "6a4d6aba21d0bf3aff48faeaf5f05d66eb464afb92b8634e7a253b34e6925748",
+      "expected": "6a4d6aba21d0bf3aff48faeaf5f05d66eb464afb92b8634e7a253b34e6925748",
+      "name": "axiom_slot_relay_dist",
+      "path": "<workspace>/Project AXIOM/dist/slot-relay.js",
+      "status": "match"
+    },
+    {
+      "actual": "03048b6393ea5031b8f016dc72779d66f61f1a0bd0b7f2c78137108fe46a93d6",
+      "expected": "03048b6393ea5031b8f016dc72779d66f61f1a0bd0b7f2c78137108fe46a93d6",
+      "name": "sweep_ballot_builder",
+      "path": "<workspace>/wydcode/scripts/build_model_tier_sweep_ballot.py",
+      "status": "match"
+    },
+    {
+      "actual": "a613661cffd061f8f4e6307a3130ff9e7b361154d8dfc882c0974a5f58738fd4",
+      "expected": "a613661cffd061f8f4e6307a3130ff9e7b361154d8dfc882c0974a5f58738fd4",
+      "name": "sweep_runner",
+      "path": "<workspace>/wydcode/scripts/run_local_model_tier_sweep.py",
+      "status": "match"
+    },
+    {
+      "actual": "a2d57f54805bd6f950ff0cf53c22dd90ade23e2faf71c3bba843eae0382adc04",
+      "expected": "a2d57f54805bd6f950ff0cf53c22dd90ade23e2faf71c3bba843eae0382adc04",
+      "name": "wydcode_cli",
+      "path": "<workspace>/wydcode/socra_harness/cli.py",
+      "status": "match"
+    },
+    {
+      "actual": "68350748e477d83bb02c56f61179cc72e4d08e717704506fdc90f8ede5e7286c",
+      "expected": "68350748e477d83bb02c56f61179cc72e4d08e717704506fdc90f8ede5e7286c",
+      "name": "wydcode_manager",
+      "path": "<workspace>/wydcode/socra_harness/job/manager.py",
+      "status": "match"
+    }
+  ],
+  "schema_version": 1,
+  "scope": "model_tier_sweep_preflight_no_inference",
+  "source_checkouts": [
+    {
+      "cell_id": "e1--ornith-35b-q6",
+      "commit_present": true,
+      "head": "f0a0b546b074b3b511c2319a1ce83d412894b91f",
+      "repo": "<workspace>/exam-repos/dayjs-e1",
+      "required_commit": "f0a0b546b074b3b511c2319a1ce83d412894b91f"
+    },
+    {
+      "cell_id": "e1--gemma4-coding-12b-q4",
+      "commit_present": true,
+      "head": "f0a0b546b074b3b511c2319a1ce83d412894b91f",
+      "repo": "<workspace>/exam-repos/dayjs-e1",
+      "required_commit": "f0a0b546b074b3b511c2319a1ce83d412894b91f"
+    },
+    {
+      "cell_id": "e1--devstral-small2-24b-q4",
+      "commit_present": true,
+      "head": "f0a0b546b074b3b511c2319a1ce83d412894b91f",
+      "repo": "<workspace>/exam-repos/dayjs-e1",
+      "required_commit": "f0a0b546b074b3b511c2319a1ce83d412894b91f"
+    },
+    {
+      "cell_id": "e2--devstral-small2-24b-q4",
+      "commit_present": true,
+      "head": "8c7de64276ad4b1f0fb792d8b7a24eabd6de199c",
+      "repo": "<workspace>/exam-repos/dayjs-e2",
+      "required_commit": "8c7de64276ad4b1f0fb792d8b7a24eabd6de199c"
+    },
+    {
+      "cell_id": "e2--ornith-35b-q6",
+      "commit_present": true,
+      "head": "8c7de64276ad4b1f0fb792d8b7a24eabd6de199c",
+      "repo": "<workspace>/exam-repos/dayjs-e2",
+      "required_commit": "8c7de64276ad4b1f0fb792d8b7a24eabd6de199c"
+    },
+    {
+      "cell_id": "e2--gemma4-coding-12b-q4",
+      "commit_present": true,
+      "head": "8c7de64276ad4b1f0fb792d8b7a24eabd6de199c",
+      "repo": "<workspace>/exam-repos/dayjs-e2",
+      "required_commit": "8c7de64276ad4b1f0fb792d8b7a24eabd6de199c"
+    },
+    {
+      "cell_id": "e3--gemma4-coding-12b-q4",
+      "commit_present": true,
+      "head": "9d2b6a1ec744ad5db13afd4d701f93349135dfec",
+      "repo": "<workspace>/exam-repos/dayjs-e3",
+      "required_commit": "9d2b6a1ec744ad5db13afd4d701f93349135dfec"
+    },
+    {
+      "cell_id": "e3--devstral-small2-24b-q4",
+      "commit_present": true,
+      "head": "9d2b6a1ec744ad5db13afd4d701f93349135dfec",
+      "repo": "<workspace>/exam-repos/dayjs-e3",
+      "required_commit": "9d2b6a1ec744ad5db13afd4d701f93349135dfec"
+    },
+    {
+      "cell_id": "e3--ornith-35b-q6",
+      "commit_present": true,
+      "head": "9d2b6a1ec744ad5db13afd4d701f93349135dfec",
+      "repo": "<workspace>/exam-repos/dayjs-e3",
+      "required_commit": "9d2b6a1ec744ad5db13afd4d701f93349135dfec"
+    },
+    {
+      "cell_id": "e4--ornith-35b-q6",
+      "commit_present": true,
+      "head": "3c2c6ee4db00bbb43a7a3bb0b56bc0d0f03daddc",
+      "repo": "<workspace>/exam-repos/dayjs-e4",
+      "required_commit": "3c2c6ee4db00bbb43a7a3bb0b56bc0d0f03daddc"
+    },
+    {
+      "cell_id": "e4--devstral-small2-24b-q4",
+      "commit_present": true,
+      "head": "3c2c6ee4db00bbb43a7a3bb0b56bc0d0f03daddc",
+      "repo": "<workspace>/exam-repos/dayjs-e4",
+      "required_commit": "3c2c6ee4db00bbb43a7a3bb0b56bc0d0f03daddc"
+    },
+    {
+      "cell_id": "e4--gemma4-coding-12b-q4",
+      "commit_present": true,
+      "head": "3c2c6ee4db00bbb43a7a3bb0b56bc0d0f03daddc",
+      "repo": "<workspace>/exam-repos/dayjs-e4",
+      "required_commit": "3c2c6ee4db00bbb43a7a3bb0b56bc0d0f03daddc"
+    },
+    {
+      "cell_id": "e5--devstral-small2-24b-q4",
+      "commit_present": true,
+      "head": "0898d9f63a82e233d63401d2dcf688bdb2b54e57",
+      "repo": "<workspace>/exam-repos/dayjs-e5",
+      "required_commit": "0898d9f63a82e233d63401d2dcf688bdb2b54e57"
+    },
+    {
+      "cell_id": "e5--gemma4-coding-12b-q4",
+      "commit_present": true,
+      "head": "0898d9f63a82e233d63401d2dcf688bdb2b54e57",
+      "repo": "<workspace>/exam-repos/dayjs-e5",
+      "required_commit": "0898d9f63a82e233d63401d2dcf688bdb2b54e57"
+    },
+    {
+      "cell_id": "e5--ornith-35b-q6",
+      "commit_present": true,
+      "head": "0898d9f63a82e233d63401d2dcf688bdb2b54e57",
+      "repo": "<workspace>/exam-repos/dayjs-e5",
+      "required_commit": "0898d9f63a82e233d63401d2dcf688bdb2b54e57"
+    },
+    {
+      "cell_id": "j1--gemma4-coding-12b-q4",
+      "commit_present": true,
+      "head": "b935d4a280eafa8835e6182551b63809e61243b0",
+      "repo": "<workspace>/axiom-stranger-a-json5",
+      "required_commit": "b935d4a280eafa8835e6182551b63809e61243b0"
+    },
+    {
+      "cell_id": "j1--ornith-35b-q6",
+      "commit_present": true,
+      "head": "b935d4a280eafa8835e6182551b63809e61243b0",
+      "repo": "<workspace>/axiom-stranger-a-json5",
+      "required_commit": "b935d4a280eafa8835e6182551b63809e61243b0"
+    },
+    {
+      "cell_id": "j1--devstral-small2-24b-q4",
+      "commit_present": true,
+      "head": "b935d4a280eafa8835e6182551b63809e61243b0",
+      "repo": "<workspace>/axiom-stranger-a-json5",
+      "required_commit": "b935d4a280eafa8835e6182551b63809e61243b0"
+    }
+  ],
+  "_public_redaction": {
+    "derivative_of": "docs/preregistrations/model_tier_sweep_v1/execution_preflight_v1.json",
+    "original_sha256": "b8f79d3a5a36f2a7fa83dab7da66601e76d8664f2909b079ef10ef7a9db8b9e9",
+    "policy": "REDACTIONS.md",
+    "substitutions": [
+      "canonical_builder_path",
+      "workspace_path",
+      "model_directory"
+    ]
+  }
+}

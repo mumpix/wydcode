@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "receipt_scope": "random_external_repo_dogfood",
+  "date_local": "2026-07-12",
+  "status": "completed_gate_red_no_promotion",
+  "selection": {
+    "rule": "Recent open GitHub issues labeled bug; explicit reproduction text; deterministic cyclic walk from seed modulo qualifying results; TypeScript or JavaScript repository with runnable tests; no skipping for difficulty.",
+    "random_seed": 2424786844,
+    "seed_material": "wydcode-random-dogfood-run-3|b7e0423a928ddb9d609fde7f41f0ba5e0a94a0f2",
+    "search_result_count": 100,
+    "qualifying_reproduction_count": 29,
+    "selected_qualifying_offset": 13,
+    "search_payload_sha256": "0ed64cacb3a1b229cf4825bd9c8df194dfc2acc6601713caf23bcc413d4547ef",
+    "walk": [
+      {
+        "repository": "airqo-platform/AirQo-frontend",
+        "issue": 3809,
+        "outcome": "disqualified_baseline_red",
+        "detail": "Locked install succeeded, but the unfixed baseline had 21 failures caused by the repository's localStorage test environment on the available Node runtime."
+      },
+      {
+        "repository": "mxtommy/Kip",
+        "issue": 1131,
+        "outcome": "disqualified_no_executable_reproduction",
+        "detail": "The Steps to Reproduce section contained only a failed video-upload comment."
+      },
+      {
+        "repository": "laulopezreal/KnightMind",
+        "issue": 154,
+        "outcome": "qualified"
+      }
+    ],
+    "repository": "laulopezreal/KnightMind",
+    "issue": 154,
+    "issue_url": "https://github.com/laulopezreal/KnightMind/issues/154",
+    "target_commit": "b9d77c8f730a8293658f7baa73087bf92841b955"
+  },
+  "baseline": {
+    "workspace": "apps/web",
+    "package_manager": "npm",
+    "locked_install": "passed",
+    "finite_test_command": "npm test -- --run --reporter=dot",
+    "test_files": "43 passed",
+    "tests": "432 passed",
+    "tracked_tree_clean_before_run": true
+  },
+  "runtime": {
+    "wydcode_version": "0.3.8_tagged_artifact_pre_registry_auth",
+    "wydcode_commit": "b7e0423a928ddb9d609fde7f41f0ba5e0a94a0f2",
+    "wydcode_tarball_sha256": "f0e962c8f93b9fce9bd07cfb9108a1fc49bedfb7a69657298b3921e19a8f9628",
+    "model": "ornith-1.0-35b-Q6_K.gguf",
+    "model_location": "<models>/ornith-1.0-35b-Q6_K.gguf",
+    "endpoint": "AXIOM lease-bound local inference pool",
+    "physical_slot_id": 0,
+    "hosted_fallback": false,
+    "initial_pool_shape": "4 x 8192-token physical slots",
+    "final_pool_shape": "1 x 32768-token physical slot",
+    "identity_preflight": "first job blocked before inference because configured model omitted the served .gguf suffix",
+    "context_preflight": "second job received HTTP 400 before generation because the 13067-token prompt exceeded an 8192-token slot",
+    "finish_reason": "length",
+    "prompt_tokens": 13070,
+    "completion_tokens": 8192,
+    "creator_call_ms": 174602,
+    "pool_wal_sha256": "d41b7f6f72d67d9c41fcf3d0efc9216314610bbd16a4f3a714ad986030d89991"
+  },
+  "task": {
+    "declared_files": [
+      "apps/web/src/pages/Puzzles.tsx"
+    ],
+    "creator_response_sha256": "f9f379aceef92f33867a3a119030e9d338629c361927e436449ca0a7a04439c3",
+    "staged_file_sha256": "297fa340f885ee8bd4b4aa7fa0c5e6affc06f379a8b4eb95746fe2c4ad368ce3",
+    "staged_lines": 769,
+    "model_output_finding": "The output rewrote the full component, changed finishButtonDisabled to a condition that remains true for a completed final session, and then truncated mid-JSX at the completion-token cap."
+  },
+  "scoring": {
+    "automatic_wydcode_outcome": "infrastructure_unavailable",
+    "automatic_wydcode_reason": "The repository is a monorepo with dependencies under apps/web; root-level static checker resolution found neither @babel/parser nor typescript.",
+    "prepared_overlay_command": "npm test -- --run src/pages/Puzzles.test.tsx --reporter=dot",
+    "prepared_overlay_returncode": 1,
+    "prepared_overlay_result": "Transform failed at Puzzles.tsx:769:93: Expected closing brace but found end of file; no tests ran.",
+    "classification": "length_death",
+    "secondary_classification": "bad_fix_gate_red",
+    "approved": false,
+    "promoted": false,
+    "real_tree_modified": false
+  },
+  "product_findings": [
+    {
+      "id": "monorepo_project_root_detection",
+      "severity": "P1_cold_contact",
+      "finding": "Initializing from apps/web canonicalized to the git root, so package manager and test command detection reported not detected despite a locked runnable workspace."
+    },
+    {
+      "id": "monorepo_static_checker_resolution",
+      "severity": "P1_trust_boundary_infrastructure",
+      "finding": "Static TypeScript checker resolution searched the git root rather than the declared file's workspace and blocked as infrastructure unavailable."
+    },
+    {
+      "id": "large_file_full_rewrite_length_death",
+      "severity": "P1_model_contract",
+      "finding": "A one-line behavioral fix elicited a full 1045-line file rewrite that exhausted 8192 output tokens and produced a truncated artifact."
+    },
+    {
+      "id": "blocked_attempt_manual_scoring_trace_gap",
+      "severity": "P1_evidence_integrity",
+      "finding": "The product correctly classified checker absence as infrastructure unavailable, but after an external prepared overlay proves the immutable artifact gate-red, there is no product verb to bind that scoring receipt and export the blocked attempt as a rejected trace."
+    }
+  ],
+  "cleanup": {
+    "lease_released": true,
+    "physical_slot_cache_cleared": true,
+    "pool_stopped": true,
+    "model_stopped": true,
+    "ports_closed": [
+      12639,
+      12642,
+      12644
+    ],
+    "target_tracked_tree_clean": true
+  },
+  "_public_redaction": {
+    "derivative_of": "docs/generated/random_repo_dogfood_knightmind_154_20260712.json",
+    "original_sha256": "c3a1018fde8c8e9c478e20d19397915258667a5a15c143e4b34c9c71629d03db",
+    "policy": "REDACTIONS.md",
+    "substitutions": [
+      "model_directory"
+    ]
+  }
+}

@@ -1,0 +1,2 @@
+{"cell_id": "e1--devstral-small2-24b-q4", "event": "cell_started", "request_contract_sha256": "44af9e7bee2d8fdee7d787b3850370032851cdab56d0461fbd2fc40d3cc8a4c6", "sequence": 3, "timestamp": "2026-07-11T18:49:21Z"}
+{"classification": "bad_fix_gate_red", "event": "cell_completed", "result_sha256": "2cadbce3b7b294c3dd625d9d0115c077ee13753db54dc666cfede5a3045798c4", "timestamp": "2026-07-11T18:52:04Z"}

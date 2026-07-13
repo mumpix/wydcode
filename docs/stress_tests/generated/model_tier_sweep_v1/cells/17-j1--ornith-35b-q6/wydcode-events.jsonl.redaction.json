@@ -1,0 +1,10 @@
+{
+  "receipt_type": "public_redaction_provenance",
+  "derivative_of": "docs/stress_tests/generated/model_tier_sweep_v1/cells/17-j1--ornith-35b-q6/wydcode-events.jsonl",
+  "original_sha256": "278ec6e7d5f16f4e925ee05189a0d8c7dfb5ceb5934903dd6d7d5037ba0829b3",
+  "policy": "REDACTIONS.md",
+  "substitutions": [
+    "canonical_builder_path",
+    "model_directory"
+  ]
+}

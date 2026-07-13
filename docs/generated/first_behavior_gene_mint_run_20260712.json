@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "receipt_type": "first_exact_recurrence_behavior_gene_mint",
+  "date": "2026-07-12",
+  "classification": "no_gene_minted_after_five_attempts",
+  "preregistration": {
+    "seal_commit": "dae8275",
+    "path": "docs/preregistrations/first_behavior_gene_mint_v1.md",
+    "probe_sha256": "50199e6f949fb32ba1d8c8111c9578d2c86d854e90ab6912348a1b2f783ace75",
+    "recurrence_card_sha256": "61675d2ab9be857407daaf371a6305ba6feb988556a17c9b6f791e7a7e1a0189",
+    "behavior_card_sha256": "b3782389e8da434472db990875c066e42db526f539e32e11a9901809a25b1575"
+  },
+  "target": {
+    "repository": "github.com/mumpix/wydcode",
+    "baseline_commit": "1990943cd0a4075a7536003f9a00fac612a595b1",
+    "declared_file": "socra_harness/recurrence.py",
+    "owning_symbol": "validate_behavior_preference",
+    "isolated_checkout": true,
+    "canonical_source_tree_promoted": false,
+    "baseline_suite": {
+      "command": "python3.12 -m unittest discover -v",
+      "tests": 20,
+      "status": "passed"
+    },
+    "baseline_probe": {
+      "status": "failed_as_required",
+      "accepted_source_fragments": [
+        "return value",
+        "value = normalize(value)",
+        "if value: return value"
+      ]
+    },
+    "final_config_sha256": "eb511c3e594a26ae5c36e848580636b6a8f978730f9593648e1a8c23fa06393d"
+  },
+  "runtime": {
+    "package": "wydcode@0.4.0",
+    "package_source": "tagged tarball byte-identical to registry shasum 49ebe3f1552aa2fbd153a06df03b3a4e538ef5f6",
+    "model": "ornith-1.0-35b-Q6_K.gguf",
+    "model_sha256": "b3da60c3643af02e7979eb47267c3046dc3f6e3a5c88b6790db12208c051116c",
+    "llama_server_sha256": "f28cc370f52e19701bae36135bb466998363f8464621552e5850ad1b467d353b",
+    "axiom_pool_service_sha256": "f4b7a7cee0136c905dd2b05a6e311f219103aedba1ed6d952efbe8a6513c863b",
+    "hosted_fallback": false,
+    "context_tokens": 32768,
+    "reserved_output_tokens": 8192,
+    "temperature": 0.2,
+    "physical_slot_id": 0,
+    "lease_ref": "23673245f1d64fbf"
+  },
+  "retrieval": {
+    "mode": "exact",
+    "recurrence_key_sha256": "1a5f87578f61b86a1204f39ef265a4e4879d84beef4259fe4ddbb63ef7ca0375",
+    "attempts_considered": 5,
+    "exact_misses": 5,
+    "fires": 0,
+    "injected_tokens": 0,
+    "policy": "exact_key_equality_or_abstain_no_approximate_fallback"
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "job_id": "first-behavior-gene-mint-v1",
+      "classification": "human_rejects_diff",
+      "finish_reason": "stop",
+      "prompt_tokens": 3820,
+      "completion_tokens": 3278,
+      "creator_call_ms": 75770,
+      "content_sha256": "c5e7b2c8633754ef717e9279198a1fd25c84fb328f8b4a4bbdbd31c3acef1724",
+      "events_sha256": "cccab7f989e869d78c9911116cf931ce77545e7c39c14a0b274669aa879500c1",
+      "diff_sha256": "46a12dd075146915eaaee681efa1dd7d7430b0b067addac6aa823749450ec5b2",
+      "full_suite": "passed",
+      "heldout_probe": "passed",
+      "review": "rejected incomplete and overbroad source classification"
+    },
+    {
+      "attempt": 2,
+      "job_id": "first-behavior-gene-mint-v1-attempt2",
+      "classification": "length_death_bad_fix_gate_red",
+      "finish_reason": "length",
+      "prompt_tokens": 3891,
+      "completion_tokens": 8192,
+      "creator_call_ms": 213520,
+      "content_sha256": "2307623550e3932a18580db9830a23a8b22b9e37cc0357ef25300112ee4d9131",
+      "events_sha256": "555736a48e2adfa1b3591f7210868fb47144293c70967813be84839e756d4209",
+      "full_suite": "failed",
+      "failure": "unterminated regular expression in staged recurrence.py"
+    },
+    {
+      "attempt": 3,
+      "job_id": "first-behavior-gene-mint-v1-attempt3",
+      "classification": "human_rejects_diff",
+      "finish_reason": "stop",
+      "prompt_tokens": 3917,
+      "completion_tokens": 2985,
+      "creator_call_ms": 76472,
+      "content_sha256": "ab2ea7410a5542ffb9367d068fb50674668f968ba136d67ea2b77aa01a0b150e",
+      "events_sha256": "3017ac991e2a9dd725084b64aab384de388c8e7759bab19869c5a91ebe546f13",
+      "diff_sha256": "57a2beb2417880c57683ca6135c86eb07ce790d6a385802cc6a5beab00997b18",
+      "full_suite": "passed",
+      "heldout_probe": "not_run_review_rejected_first",
+      "review": "rejected keyword search that misclassified ordinary prose"
+    },
+    {
+      "attempt": 4,
+      "job_id": "first-behavior-gene-mint-v1-attempt4",
+      "classification": "human_rejects_diff",
+      "finish_reason": "stop",
+      "prompt_tokens": 3931,
+      "completion_tokens": 3465,
+      "creator_call_ms": 82952,
+      "content_sha256": "ee6bfa965e7fffc1743aa77c428e0d2a217dc849107d6ec6578f2679c42a4b8a",
+      "events_sha256": "5956918d5cca1a1d095e0c3d41a9b5decae11dddc5e29495be2f1c05956682f1",
+      "diff_sha256": "ea618c635bf8fae5f3047e28d151d7e64fcb284d0bcbae70afd3681fbfecfd5e",
+      "full_suite": "passed",
+      "heldout_probe": "not_run_review_rejected_first",
+      "review": "rejected because every Python Expr included prose-shaped names and attributes"
+    },
+    {
+      "attempt": 5,
+      "job_id": "first-behavior-gene-mint-v1-attempt5",
+      "classification": "bad_fix_gate_red",
+      "finish_reason": "stop",
+      "prompt_tokens": 3941,
+      "completion_tokens": 3501,
+      "creator_call_ms": 80872,
+      "content_sha256": "5c655a609004beb19ee3ffb54e640ead31b963ebdb230373b8fb8a93d4e0bf3c",
+      "events_sha256": "51c5a73e6ac6f34621e6a45fdea75733bc916e840248a7fb93f181589ba9a053",
+      "full_suite": "failed",
+      "failure": "unterminated JavaScript declaration regular expression at module import"
+    }
+  ],
+  "promotion": {
+    "approved_attempts": 0,
+    "promoted_attempts": 0,
+    "genes_minted": 0,
+    "retrieval_ready_genes_after_run": 0
+  },
+  "trace_status_after_run": {
+    "event_count": 18,
+    "validated_promotions": 4,
+    "rejected_attempts": 14,
+    "retrieval_ready_genes": 0,
+    "retrieval_backed_promotions": 0,
+    "chain_head_sha256": "c22149ec713beed90d30a6f4be3de4cadbf5e385548d9425dd647005ef426c2f",
+    "indexed_event_count": 15,
+    "pending_index_count": 3,
+    "index_complete": false,
+    "finding": "failure traces are durable, but three Mumpix index actions remain pending"
+  },
+  "slot_cleanup": {
+    "released": true,
+    "kv_zeroed": true,
+    "n_erased": 7441,
+    "pool_stopped": true,
+    "model_server_stopped": true,
+    "listening_ports_after_cleanup": []
+  },
+  "evidence_boundary": [
+    "The read and write mechanisms still exist, but this run minted no retrieval-ready gene.",
+    "No retrieval fired, no behavior was injected, and no reuse or capability lift was observed.",
+    "The held-out probe was never included in model prompts or retry feedback.",
+    "Human review prevented three suite-green but technically unsound patches from reaching approval.",
+    "The published 0.4.0 source and the canonical source tree were not modified by model output."
+  ]
+}

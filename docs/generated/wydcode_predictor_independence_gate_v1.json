@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "type": "wydcode_predictor_independence_gate",
+  "recorded_at": "2026-07-11T21:48:30Z",
+  "campaign_id": "cmp_5b7e932b1e2541ccab9dcad19e3994ba",
+  "source": {
+    "commit": "3cc7a0c517b41825ee9fd011fd4637157e65c9ec",
+    "server_sha256": "1c7e369ebc81c47ea16018f119cbf1078d6aa938c00af3729668623a79945658",
+    "deployed_server_sha256": "1c7e369ebc81c47ea16018f119cbf1078d6aa938c00af3729668623a79945658",
+    "deployed_hash_matches_source": true,
+    "draft_preregistration_sha256": "0f21649aa800c3d4454afb3082de137972762829d64194989c67de1877e0159e"
+  },
+  "mechanism": {
+    "roles": [
+      "<operator>",
+      "codex",
+      "claude"
+    ],
+    "credential_scope": "one role and one campaign",
+    "slate_visibility": "exact registered models only after every slot registers",
+    "task_visibility": "none before campaign seal",
+    "other_prediction_visibility": "no predictor endpoint exists",
+    "submission": "one immutable aggregate row per role",
+    "admin_bundle_visibility": "only after all three rows are submitted",
+    "seal_binding": "prediction bundle SHA-256 must match server-stored rows"
+  },
+  "privacy_fact_required_by_seal": "SWE-bench repositories are public; hosted benchmark calls send only public benchmark code and do not change Wydcode's local-only product default or permit silent cloud fallback.",
+  "verification": {
+    "unit_tests_passed": 8,
+    "unit_tests_skipped_local_socket_sandbox": 1,
+    "unit_tests_failed": 0,
+    "immutable_prediction_test": "pass",
+    "cross_predictor_visibility_test": "pass",
+    "prediction_bundle_hash_test": "pass",
+    "live_carrera_credential_before_registration": "409 slate_not_ready",
+    "live_codex_credential_before_registration": "409 slate_not_ready",
+    "live_claude_credential_before_registration": "409 slate_not_ready"
+  },
+  "private_invitations": {
+    "carrera_sha256": "00b0e8bbd20d2211c5015df0ee37f863574d4f84bd5a9280d50d021b9d26bbae",
+    "codex_sha256": "766495d8923f8c949a6154707177fbdf49a866ca44f3d4decdc38cf434a94305",
+    "claude_sha256": "d42f5f3c5a145a4d22b4063b4a620513421acd5ef67fe597c01ce26497972400",
+    "tokens_in_receipt": false
+  },
+  "campaign_state": "registration_0_of_3_models_no_cells_revealed",
+  "_public_redaction": {
+    "derivative_of": "docs/generated/wydcode_predictor_independence_gate_v1.json",
+    "original_sha256": "5bc6a481bcbf7e8598fc5a6111c6f0cbd81938f65e42b29b8e0c5d3c9ddd5866",
+    "policy": "REDACTIONS.md",
+    "substitutions": [
+      "operator_identifier"
+    ]
+  }
+}

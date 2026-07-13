@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "artifact_id": "wydcode_local_model_candidate_tier_sweep_v1_probe_discrimination",
+  "status": "complete",
+  "verified_date": "2026-07-11",
+  "runtime": {
+    "node": "v25.9.0",
+    "npm": "11.12.1",
+    "dayjs_loader": "target checkout source loaded through that checkout's @babel/register",
+    "json5_loader": "node commonjs"
+  },
+  "results": [
+    {
+      "task_id": "E1",
+      "probe": "probes/e1-duration-missing-unit.test.js",
+      "probe_sha256": "cc912ee8beac95f0fe4fa06e408b46d4e44316e6380b7e5c1f74445e7dd80962",
+      "pre_fix_commit": "f0a0b546b074b3b511c2319a1ce83d412894b91f",
+      "pre_fix_result": "red",
+      "pre_fix_observation": "seconds() returned undefined instead of 0",
+      "known_good_commit": "061aa7ed6c31696974665fc9b11a74d30841ebed",
+      "known_good_result": "green"
+    },
+    {
+      "task_id": "E2",
+      "probe": "probes/e2-cross-instance-marker.test.js",
+      "probe_sha256": "98e9014370ab8104ebf6cf48628754bdc029f5aa530d0c67d8ce29a06bc90481",
+      "pre_fix_commit": "8c7de64276ad4b1f0fb792d8b7a24eabd6de199c",
+      "pre_fix_result": "red",
+      "pre_fix_observation": "constructed value had no $isDayjsObject marker",
+      "known_good_commit": "5f3f8786c796cd432fe6bcb6966a810daea89203",
+      "known_good_result": "green"
+    },
+    {
+      "task_id": "E3",
+      "probe": "probes/e3-update-locale-nested.test.js",
+      "probe_sha256": "b700bfaf2af7ed0e8720e8eaccc872e63443b132c4d5d27f1a1115db79f3ecd8",
+      "pre_fix_commit": "9d2b6a1ec744ad5db13afd4d701f93349135dfec",
+      "pre_fix_result": "red",
+      "pre_fix_observation": "updating formats.LT removed the existing formats.L sibling",
+      "known_good_commit": "99691c5f3bd1371d3b763d5f9dfaed9a1945a477",
+      "known_good_result": "green"
+    },
+    {
+      "task_id": "E4",
+      "probe": "probes/e4-duration-calendar-mixed.test.js",
+      "probe_sha256": "765288523d4824796bf5f947650a366384baa1e11fb121a2e3faf8a53322288f",
+      "pre_fix_commit": "3c2c6ee4db00bbb43a7a3bb0b56bc0d0f03daddc",
+      "pre_fix_result": "red",
+      "pre_fix_observation": "2023-01-30 plus P1M2D produced 2023-03-03 instead of 2023-03-02",
+      "known_good_commit": "3b1060f92183ab3a3c49289c2d87fbdd34c1eacc",
+      "known_good_result": "green"
+    },
+    {
+      "task_id": "E5",
+      "probe": "probes/e5-quarter-week-values.test.js",
+      "probe_sha256": "6219bea29d5bff39589c1a9816c71cc86e553356737c8582001d256a65489274",
+      "pre_fix_commit": "0898d9f63a82e233d63401d2dcf688bdb2b54e57",
+      "pre_fix_result": "red",
+      "pre_fix_observation": "2025-Q3 parsed as 2025-01-01 instead of 2025-07-01",
+      "known_good_commit": "8ca74f178eff4bb4eb686676cf35fe7edb815536",
+      "known_good_result": "green"
+    },
+    {
+      "task_id": "J1",
+      "probe": "probes/j1-json5-astral-identifier.cjs",
+      "probe_sha256": "3716cd30232867b39e13d7bd357f2036e64c4cfceaf2b8ad7c9cec734c4adf96",
+      "pre_fix_commit": "b935d4a280eafa8835e6182551b63809e61243b0",
+      "pre_fix_result": "red",
+      "pre_fix_observation": "valid astral continuation key serialized with quotes",
+      "known_good_patch": "answer_keys/j1-json5-code-point-iteration.patch",
+      "known_good_patch_sha256": "5025028e80cc8ad1435a7a3ab3814de46c3e6e0cfddd4190718b2fb03e7b2c35",
+      "known_good_result": "green",
+      "known_good_static_check": "node -c lib/stringify.js green"
+    }
+  ],
+  "summary": {
+    "probe_count": 6,
+    "pre_fix_red": 6,
+    "known_good_green": 6,
+    "discriminating": 6
+  },
+  "excluded_attempts": [
+    "External Jest probes were initially rejected because they were outside each repository root; no probe assertion executed.",
+    "The first standalone conversion placed assert declarations after use; those authoring failures were corrected before evidence collection.",
+    "The first post-fix loader invocation left detached-worktree ES modules untransformed; probes did not execute and those results were excluded.",
+    "An initial E3 probe passed pre-fix because it tested an absent nested object and was disqualified before binding.",
+    "Initial E4 and E5 probe variants remained red on known-good code and were rejected before binding."
+  ],
+  "claim_boundary": "This receipt proves probe discrimination against pinned pre-fix and known-good states. It contains no candidate-model output and does not authorize the sweep by itself."
+}

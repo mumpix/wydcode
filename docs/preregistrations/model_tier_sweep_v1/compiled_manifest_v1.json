@@ -1,0 +1,856 @@
+{
+  "cell_count": 18,
+  "cells": [
+    {
+      "cell_id": "e1--ornith-35b-q6",
+      "hidden_gate": {
+        "focused_test_file": "test/plugin/duration.test.js",
+        "kind": "git_test_patch",
+        "path": "hidden_gates/e1-hidden-test.patch",
+        "sha256": "02c0767b96872f0197979a68ff9106aa93b9a9711fe50cf0fabe684167e64211",
+        "source_fix_commit": "061aa7ed6c31696974665fc9b11a74d30841ebed"
+      },
+      "model": {
+        "candidate_id": "ornith-35b-q6",
+        "path": "<models>/ornith-1.0-35b-Q6_K.gguf",
+        "served_model_id": "ornith-1.0-35b-Q6_K.gguf",
+        "sha256": "b3da60c3643af02e7979eb47267c3046dc3f6e3a5c88b6790db12208c051116c"
+      },
+      "probe": {
+        "path": "probes/e1-duration-missing-unit.test.js",
+        "sha256": "cc912ee8beac95f0fe4fa06e408b46d4e44316e6380b7e5c1f74445e7dd80962"
+      },
+      "request_contract": {
+        "attempts": 1,
+        "context_budget_tokens": 8192,
+        "declared_files": [
+          "src/plugin/duration/index.js"
+        ],
+        "hidden_feedback": false,
+        "hosted_fallback": false,
+        "max_output_tokens": 8192,
+        "retrieval": false,
+        "seed": 20260711,
+        "task_description": "A user reports that adding dayjs.duration({ hours: 7, minutes: 10 }) to a dayjs instance returns Invalid Date, while composing the same duration with duration(7, 'hours').add(10, 'minutes') works. Fix duration handling so zero-valued missing units do not behave like undefined during add/subtract.",
+        "temperature": 0.2
+      },
+      "request_contract_sha256": "44af9e7bee2d8fdee7d787b3850370032851cdab56d0461fbd2fc40d3cc8a4c6",
+      "sequence": 1,
+      "task": {
+        "declared_file": "src/plugin/duration/index.js",
+        "hidden_test_file": "test/plugin/duration.test.js",
+        "issue_summary": "A user reports that adding dayjs.duration({ hours: 7, minutes: 10 }) to a dayjs instance returns Invalid Date, while composing the same duration with duration(7, 'hours').add(10, 'minutes') works. Fix duration handling so zero-valued missing units do not behave like undefined during add/subtract.",
+        "pre_fix_commit": "f0a0b546b074b3b511c2319a1ce83d412894b91f",
+        "repo": "<workspace>/exam-repos/dayjs-e1",
+        "task_id": "E1",
+        "title": "Adding a duration with only hours and minutes returns Invalid Date",
+        "upstream_fix_commit": "061aa7ed6c31696974665fc9b11a74d30841ebed"
+      }
+    },
+    {
+      "cell_id": "e1--gemma4-coding-12b-q4",
+      "hidden_gate": {
+        "focused_test_file": "test/plugin/duration.test.js",
+        "kind": "git_test_patch",
+        "path": "hidden_gates/e1-hidden-test.patch",
+        "sha256": "02c0767b96872f0197979a68ff9106aa93b9a9711fe50cf0fabe684167e64211",
+        "source_fix_commit": "061aa7ed6c31696974665fc9b11a74d30841ebed"
+      },
+      "model": {
+        "candidate_id": "gemma4-coding-12b-q4",
+        "path": "<models>/gemma4-coding-Q4_K_M.gguf",
+        "served_model_id": "gemma4-coding-Q4_K_M.gguf",
+        "sha256": "1fe90b72e105d7bc71650aa59883edece3e84751af489075217a7ae717b1fe8d"
+      },
+      "probe": {
+        "path": "probes/e1-duration-missing-unit.test.js",
+        "sha256": "cc912ee8beac95f0fe4fa06e408b46d4e44316e6380b7e5c1f74445e7dd80962"
+      },
+      "request_contract": {
+        "attempts": 1,
+        "context_budget_tokens": 8192,
+        "declared_files": [
+          "src/plugin/duration/index.js"
+        ],
+        "hidden_feedback": false,
+        "hosted_fallback": false,
+        "max_output_tokens": 8192,
+        "retrieval": false,
+        "seed": 20260711,
+        "task_description": "A user reports that adding dayjs.duration({ hours: 7, minutes: 10 }) to a dayjs instance returns Invalid Date, while composing the same duration with duration(7, 'hours').add(10, 'minutes') works. Fix duration handling so zero-valued missing units do not behave like undefined during add/subtract.",
+        "temperature": 0.2
+      },
+      "request_contract_sha256": "44af9e7bee2d8fdee7d787b3850370032851cdab56d0461fbd2fc40d3cc8a4c6",
+      "sequence": 2,
+      "task": {
+        "declared_file": "src/plugin/duration/index.js",
+        "hidden_test_file": "test/plugin/duration.test.js",
+        "issue_summary": "A user reports that adding dayjs.duration({ hours: 7, minutes: 10 }) to a dayjs instance returns Invalid Date, while composing the same duration with duration(7, 'hours').add(10, 'minutes') works. Fix duration handling so zero-valued missing units do not behave like undefined during add/subtract.",
+        "pre_fix_commit": "f0a0b546b074b3b511c2319a1ce83d412894b91f",
+        "repo": "<workspace>/exam-repos/dayjs-e1",
+        "task_id": "E1",
+        "title": "Adding a duration with only hours and minutes returns Invalid Date",
+        "upstream_fix_commit": "061aa7ed6c31696974665fc9b11a74d30841ebed"
+      }
+    },
+    {
+      "cell_id": "e1--devstral-small2-24b-q4",
+      "hidden_gate": {
+        "focused_test_file": "test/plugin/duration.test.js",
+        "kind": "git_test_patch",
+        "path": "hidden_gates/e1-hidden-test.patch",
+        "sha256": "02c0767b96872f0197979a68ff9106aa93b9a9711fe50cf0fabe684167e64211",
+        "source_fix_commit": "061aa7ed6c31696974665fc9b11a74d30841ebed"
+      },
+      "model": {
+        "candidate_id": "devstral-small2-24b-q4",
+        "path": "<models>/Devstral-Small-2-24B-Instruct-2512-Q4_K_S.gguf",
+        "served_model_id": "Devstral-Small-2-24B-Instruct-2512-Q4_K_S.gguf",
+        "sha256": "3a23a8cdce2b76b5f1338e5090be2068b3a9a1b62b8ad5277975f3e345220901"
+      },
+      "probe": {
+        "path": "probes/e1-duration-missing-unit.test.js",
+        "sha256": "cc912ee8beac95f0fe4fa06e408b46d4e44316e6380b7e5c1f74445e7dd80962"
+      },
+      "request_contract": {
+        "attempts": 1,
+        "context_budget_tokens": 8192,
+        "declared_files": [
+          "src/plugin/duration/index.js"
+        ],
+        "hidden_feedback": false,
+        "hosted_fallback": false,
+        "max_output_tokens": 8192,
+        "retrieval": false,
+        "seed": 20260711,
+        "task_description": "A user reports that adding dayjs.duration({ hours: 7, minutes: 10 }) to a dayjs instance returns Invalid Date, while composing the same duration with duration(7, 'hours').add(10, 'minutes') works. Fix duration handling so zero-valued missing units do not behave like undefined during add/subtract.",
+        "temperature": 0.2
+      },
+      "request_contract_sha256": "44af9e7bee2d8fdee7d787b3850370032851cdab56d0461fbd2fc40d3cc8a4c6",
+      "sequence": 3,
+      "task": {
+        "declared_file": "src/plugin/duration/index.js",
+        "hidden_test_file": "test/plugin/duration.test.js",
+        "issue_summary": "A user reports that adding dayjs.duration({ hours: 7, minutes: 10 }) to a dayjs instance returns Invalid Date, while composing the same duration with duration(7, 'hours').add(10, 'minutes') works. Fix duration handling so zero-valued missing units do not behave like undefined during add/subtract.",
+        "pre_fix_commit": "f0a0b546b074b3b511c2319a1ce83d412894b91f",
+        "repo": "<workspace>/exam-repos/dayjs-e1",
+        "task_id": "E1",
+        "title": "Adding a duration with only hours and minutes returns Invalid Date",
+        "upstream_fix_commit": "061aa7ed6c31696974665fc9b11a74d30841ebed"
+      }
+    },
+    {
+      "cell_id": "e2--devstral-small2-24b-q4",
+      "hidden_gate": {
+        "focused_test_file": "test/constructor.test.js",
+        "kind": "git_test_patch",
+        "path": "hidden_gates/e2-hidden-test.patch",
+        "sha256": "2fb2183461f6fc7a94bb72c1a12d74bd4d9508fe74956b347d1521deff265570",
+        "source_fix_commit": "5f3f8786c796cd432fe6bcb6966a810daea89203"
+      },
+      "model": {
+        "candidate_id": "devstral-small2-24b-q4",
+        "path": "<models>/Devstral-Small-2-24B-Instruct-2512-Q4_K_S.gguf",
+        "served_model_id": "Devstral-Small-2-24B-Instruct-2512-Q4_K_S.gguf",
+        "sha256": "3a23a8cdce2b76b5f1338e5090be2068b3a9a1b62b8ad5277975f3e345220901"
+      },
+      "probe": {
+        "path": "probes/e2-cross-instance-marker.test.js",
+        "sha256": "98e9014370ab8104ebf6cf48628754bdc029f5aa530d0c67d8ce29a06bc90481"
+      },
+      "request_contract": {
+        "attempts": 1,
+        "context_budget_tokens": 8192,
+        "declared_files": [
+          "src/index.js"
+        ],
+        "hidden_feedback": false,
+        "hosted_fallback": false,
+        "max_output_tokens": 8192,
+        "retrieval": false,
+        "seed": 20260711,
+        "task_description": "The PR report says isDayjs should return true for Day.js instances created by different installed versions of Day.js, matching Moment's cross-version instance detection behavior. Fix the core check without breaking ordinary construction semantics.",
+        "temperature": 0.2
+      },
+      "request_contract_sha256": "d10dc63e5f4d73e01eee235b4d4e1f5405eb8016ae5ffa2a34596f16e1885a3d",
+      "sequence": 4,
+      "task": {
+        "declared_file": "src/index.js",
+        "hidden_test_file": "test/constructor.test.js",
+        "issue_summary": "The PR report says isDayjs should return true for Day.js instances created by different installed versions of Day.js, matching Moment's cross-version instance detection behavior. Fix the core check without breaking ordinary construction semantics.",
+        "pre_fix_commit": "8c7de64276ad4b1f0fb792d8b7a24eabd6de199c",
+        "repo": "<workspace>/exam-repos/dayjs-e2",
+        "task_id": "E2",
+        "title": "isDayjs should recognize Day.js instances across versions",
+        "upstream_fix_commit": "5f3f8786c796cd432fe6bcb6966a810daea89203"
+      }
+    },
+    {
+      "cell_id": "e2--ornith-35b-q6",
+      "hidden_gate": {
+        "focused_test_file": "test/constructor.test.js",
+        "kind": "git_test_patch",
+        "path": "hidden_gates/e2-hidden-test.patch",
+        "sha256": "2fb2183461f6fc7a94bb72c1a12d74bd4d9508fe74956b347d1521deff265570",
+        "source_fix_commit": "5f3f8786c796cd432fe6bcb6966a810daea89203"
+      },
+      "model": {
+        "candidate_id": "ornith-35b-q6",
+        "path": "<models>/ornith-1.0-35b-Q6_K.gguf",
+        "served_model_id": "ornith-1.0-35b-Q6_K.gguf",
+        "sha256": "b3da60c3643af02e7979eb47267c3046dc3f6e3a5c88b6790db12208c051116c"
+      },
+      "probe": {
+        "path": "probes/e2-cross-instance-marker.test.js",
+        "sha256": "98e9014370ab8104ebf6cf48628754bdc029f5aa530d0c67d8ce29a06bc90481"
+      },
+      "request_contract": {
+        "attempts": 1,
+        "context_budget_tokens": 8192,
+        "declared_files": [
+          "src/index.js"
+        ],
+        "hidden_feedback": false,
+        "hosted_fallback": false,
+        "max_output_tokens": 8192,
+        "retrieval": false,
+        "seed": 20260711,
+        "task_description": "The PR report says isDayjs should return true for Day.js instances created by different installed versions of Day.js, matching Moment's cross-version instance detection behavior. Fix the core check without breaking ordinary construction semantics.",
+        "temperature": 0.2
+      },
+      "request_contract_sha256": "d10dc63e5f4d73e01eee235b4d4e1f5405eb8016ae5ffa2a34596f16e1885a3d",
+      "sequence": 5,
+      "task": {
+        "declared_file": "src/index.js",
+        "hidden_test_file": "test/constructor.test.js",
+        "issue_summary": "The PR report says isDayjs should return true for Day.js instances created by different installed versions of Day.js, matching Moment's cross-version instance detection behavior. Fix the core check without breaking ordinary construction semantics.",
+        "pre_fix_commit": "8c7de64276ad4b1f0fb792d8b7a24eabd6de199c",
+        "repo": "<workspace>/exam-repos/dayjs-e2",
+        "task_id": "E2",
+        "title": "isDayjs should recognize Day.js instances across versions",
+        "upstream_fix_commit": "5f3f8786c796cd432fe6bcb6966a810daea89203"
+      }
+    },
+    {
+      "cell_id": "e2--gemma4-coding-12b-q4",
+      "hidden_gate": {
+        "focused_test_file": "test/constructor.test.js",
+        "kind": "git_test_patch",
+        "path": "hidden_gates/e2-hidden-test.patch",
+        "sha256": "2fb2183461f6fc7a94bb72c1a12d74bd4d9508fe74956b347d1521deff265570",
+        "source_fix_commit": "5f3f8786c796cd432fe6bcb6966a810daea89203"
+      },
+      "model": {
+        "candidate_id": "gemma4-coding-12b-q4",
+        "path": "<models>/gemma4-coding-Q4_K_M.gguf",
+        "served_model_id": "gemma4-coding-Q4_K_M.gguf",
+        "sha256": "1fe90b72e105d7bc71650aa59883edece3e84751af489075217a7ae717b1fe8d"
+      },
+      "probe": {
+        "path": "probes/e2-cross-instance-marker.test.js",
+        "sha256": "98e9014370ab8104ebf6cf48628754bdc029f5aa530d0c67d8ce29a06bc90481"
+      },
+      "request_contract": {
+        "attempts": 1,
+        "context_budget_tokens": 8192,
+        "declared_files": [
+          "src/index.js"
+        ],
+        "hidden_feedback": false,
+        "hosted_fallback": false,
+        "max_output_tokens": 8192,
+        "retrieval": false,
+        "seed": 20260711,
+        "task_description": "The PR report says isDayjs should return true for Day.js instances created by different installed versions of Day.js, matching Moment's cross-version instance detection behavior. Fix the core check without breaking ordinary construction semantics.",
+        "temperature": 0.2
+      },
+      "request_contract_sha256": "d10dc63e5f4d73e01eee235b4d4e1f5405eb8016ae5ffa2a34596f16e1885a3d",
+      "sequence": 6,
+      "task": {
+        "declared_file": "src/index.js",
+        "hidden_test_file": "test/constructor.test.js",
+        "issue_summary": "The PR report says isDayjs should return true for Day.js instances created by different installed versions of Day.js, matching Moment's cross-version instance detection behavior. Fix the core check without breaking ordinary construction semantics.",
+        "pre_fix_commit": "8c7de64276ad4b1f0fb792d8b7a24eabd6de199c",
+        "repo": "<workspace>/exam-repos/dayjs-e2",
+        "task_id": "E2",
+        "title": "isDayjs should recognize Day.js instances across versions",
+        "upstream_fix_commit": "5f3f8786c796cd432fe6bcb6966a810daea89203"
+      }
+    },
+    {
+      "cell_id": "e3--gemma4-coding-12b-q4",
+      "hidden_gate": {
+        "focused_test_file": "test/plugin/updateLocale.test.js",
+        "kind": "git_test_patch",
+        "path": "hidden_gates/e3-hidden-test.patch",
+        "sha256": "3de1aba797c8bcaaca4977c087c4f23bc979acb09f1652c7a41232148b1ff9cc",
+        "source_fix_commit": "99691c5f3bd1371d3b763d5f9dfaed9a1945a477"
+      },
+      "model": {
+        "candidate_id": "gemma4-coding-12b-q4",
+        "path": "<models>/gemma4-coding-Q4_K_M.gguf",
+        "served_model_id": "gemma4-coding-Q4_K_M.gguf",
+        "sha256": "1fe90b72e105d7bc71650aa59883edece3e84751af489075217a7ae717b1fe8d"
+      },
+      "probe": {
+        "path": "probes/e3-update-locale-nested.test.js",
+        "sha256": "b700bfaf2af7ed0e8720e8eaccc872e63443b132c4d5d27f1a1115db79f3ecd8"
+      },
+      "request_contract": {
+        "attempts": 1,
+        "context_budget_tokens": 8192,
+        "declared_files": [
+          "src/plugin/updateLocale/index.js"
+        ],
+        "hidden_feedback": false,
+        "hosted_fallback": false,
+        "max_output_tokens": 8192,
+        "retrieval": false,
+        "seed": 20260711,
+        "task_description": "A user wants to update one nested locale format value, such as formats.L, without losing sibling formats like LL and LLL. Fix updateLocale so nested object values are shallow-merged, while arrays and non-object values still replace the previous value.",
+        "temperature": 0.2
+      },
+      "request_contract_sha256": "4beb8f942982d0e5e4891e5969d41e1bce088fb26c9a2f12a0d94185103c6063",
+      "sequence": 7,
+      "task": {
+        "declared_file": "src/plugin/updateLocale/index.js",
+        "hidden_test_file": "test/plugin/updateLocale.test.js",
+        "issue_summary": "A user wants to update one nested locale format value, such as formats.L, without losing sibling formats like LL and LLL. Fix updateLocale so nested object values are shallow-merged, while arrays and non-object values still replace the previous value.",
+        "pre_fix_commit": "9d2b6a1ec744ad5db13afd4d701f93349135dfec",
+        "repo": "<workspace>/exam-repos/dayjs-e3",
+        "task_id": "E3",
+        "title": "updateLocale should support partial nested locale updates",
+        "upstream_fix_commit": "99691c5f3bd1371d3b763d5f9dfaed9a1945a477"
+      }
+    },
+    {
+      "cell_id": "e3--devstral-small2-24b-q4",
+      "hidden_gate": {
+        "focused_test_file": "test/plugin/updateLocale.test.js",
+        "kind": "git_test_patch",
+        "path": "hidden_gates/e3-hidden-test.patch",
+        "sha256": "3de1aba797c8bcaaca4977c087c4f23bc979acb09f1652c7a41232148b1ff9cc",
+        "source_fix_commit": "99691c5f3bd1371d3b763d5f9dfaed9a1945a477"
+      },
+      "model": {
+        "candidate_id": "devstral-small2-24b-q4",
+        "path": "<models>/Devstral-Small-2-24B-Instruct-2512-Q4_K_S.gguf",
+        "served_model_id": "Devstral-Small-2-24B-Instruct-2512-Q4_K_S.gguf",
+        "sha256": "3a23a8cdce2b76b5f1338e5090be2068b3a9a1b62b8ad5277975f3e345220901"
+      },
+      "probe": {
+        "path": "probes/e3-update-locale-nested.test.js",
+        "sha256": "b700bfaf2af7ed0e8720e8eaccc872e63443b132c4d5d27f1a1115db79f3ecd8"
+      },
+      "request_contract": {
+        "attempts": 1,
+        "context_budget_tokens": 8192,
+        "declared_files": [
+          "src/plugin/updateLocale/index.js"
+        ],
+        "hidden_feedback": false,
+        "hosted_fallback": false,
+        "max_output_tokens": 8192,
+        "retrieval": false,
+        "seed": 20260711,
+        "task_description": "A user wants to update one nested locale format value, such as formats.L, without losing sibling formats like LL and LLL. Fix updateLocale so nested object values are shallow-merged, while arrays and non-object values still replace the previous value.",
+        "temperature": 0.2
+      },
+      "request_contract_sha256": "4beb8f942982d0e5e4891e5969d41e1bce088fb26c9a2f12a0d94185103c6063",
+      "sequence": 8,
+      "task": {
+        "declared_file": "src/plugin/updateLocale/index.js",
+        "hidden_test_file": "test/plugin/updateLocale.test.js",
+        "issue_summary": "A user wants to update one nested locale format value, such as formats.L, without losing sibling formats like LL and LLL. Fix updateLocale so nested object values are shallow-merged, while arrays and non-object values still replace the previous value.",
+        "pre_fix_commit": "9d2b6a1ec744ad5db13afd4d701f93349135dfec",
+        "repo": "<workspace>/exam-repos/dayjs-e3",
+        "task_id": "E3",
+        "title": "updateLocale should support partial nested locale updates",
+        "upstream_fix_commit": "99691c5f3bd1371d3b763d5f9dfaed9a1945a477"
+      }
+    },
+    {
+      "cell_id": "e3--ornith-35b-q6",
+      "hidden_gate": {
+        "focused_test_file": "test/plugin/updateLocale.test.js",
+        "kind": "git_test_patch",
+        "path": "hidden_gates/e3-hidden-test.patch",
+        "sha256": "3de1aba797c8bcaaca4977c087c4f23bc979acb09f1652c7a41232148b1ff9cc",
+        "source_fix_commit": "99691c5f3bd1371d3b763d5f9dfaed9a1945a477"
+      },
+      "model": {
+        "candidate_id": "ornith-35b-q6",
+        "path": "<models>/ornith-1.0-35b-Q6_K.gguf",
+        "served_model_id": "ornith-1.0-35b-Q6_K.gguf",
+        "sha256": "b3da60c3643af02e7979eb47267c3046dc3f6e3a5c88b6790db12208c051116c"
+      },
+      "probe": {
+        "path": "probes/e3-update-locale-nested.test.js",
+        "sha256": "b700bfaf2af7ed0e8720e8eaccc872e63443b132c4d5d27f1a1115db79f3ecd8"
+      },
+      "request_contract": {
+        "attempts": 1,
+        "context_budget_tokens": 8192,
+        "declared_files": [
+          "src/plugin/updateLocale/index.js"
+        ],
+        "hidden_feedback": false,
+        "hosted_fallback": false,
+        "max_output_tokens": 8192,
+        "retrieval": false,
+        "seed": 20260711,
+        "task_description": "A user wants to update one nested locale format value, such as formats.L, without losing sibling formats like LL and LLL. Fix updateLocale so nested object values are shallow-merged, while arrays and non-object values still replace the previous value.",
+        "temperature": 0.2
+      },
+      "request_contract_sha256": "4beb8f942982d0e5e4891e5969d41e1bce088fb26c9a2f12a0d94185103c6063",
+      "sequence": 9,
+      "task": {
+        "declared_file": "src/plugin/updateLocale/index.js",
+        "hidden_test_file": "test/plugin/updateLocale.test.js",
+        "issue_summary": "A user wants to update one nested locale format value, such as formats.L, without losing sibling formats like LL and LLL. Fix updateLocale so nested object values are shallow-merged, while arrays and non-object values still replace the previous value.",
+        "pre_fix_commit": "9d2b6a1ec744ad5db13afd4d701f93349135dfec",
+        "repo": "<workspace>/exam-repos/dayjs-e3",
+        "task_id": "E3",
+        "title": "updateLocale should support partial nested locale updates",
+        "upstream_fix_commit": "99691c5f3bd1371d3b763d5f9dfaed9a1945a477"
+      }
+    },
+    {
+      "cell_id": "e4--ornith-35b-q6",
+      "hidden_gate": {
+        "focused_test_file": "test/plugin/duration.test.js",
+        "kind": "git_test_patch",
+        "path": "hidden_gates/e4-hidden-test.patch",
+        "sha256": "c8eefef25a1081b1a4ad33b554a88c5cbc6da83ef68bbb7e314646a098670172",
+        "source_fix_commit": "3b1060f92183ab3a3c49289c2d87fbdd34c1eacc"
+      },
+      "model": {
+        "candidate_id": "ornith-35b-q6",
+        "path": "<models>/ornith-1.0-35b-Q6_K.gguf",
+        "served_model_id": "ornith-1.0-35b-Q6_K.gguf",
+        "sha256": "b3da60c3643af02e7979eb47267c3046dc3f6e3a5c88b6790db12208c051116c"
+      },
+      "probe": {
+        "path": "probes/e4-duration-calendar-mixed.test.js",
+        "sha256": "765288523d4824796bf5f947650a366384baa1e11fb121a2e3faf8a53322288f"
+      },
+      "request_contract": {
+        "attempts": 1,
+        "context_budget_tokens": 8192,
+        "declared_files": [
+          "src/plugin/duration/index.js"
+        ],
+        "hidden_feedback": false,
+        "hosted_fallback": false,
+        "max_output_tokens": 8192,
+        "retrieval": false,
+        "seed": 20260711,
+        "task_description": "A user reports that adding one month to 2023-02-01 produces 2023-03-03, and subtracting one month from 2023-03-01 produces 2023-01-30. Fix duration add/subtract so month and year units use calendar-aware arithmetic instead of flattening through a fixed day count.",
+        "temperature": 0.2
+      },
+      "request_contract_sha256": "26d8fe9450bcd622be1ab687867963552530967976e8ed225e95a73c3b3763f8",
+      "sequence": 10,
+      "task": {
+        "declared_file": "src/plugin/duration/index.js",
+        "hidden_test_file": "test/plugin/duration.test.js",
+        "issue_summary": "A user reports that adding one month to 2023-02-01 produces 2023-03-03, and subtracting one month from 2023-03-01 produces 2023-01-30. Fix duration add/subtract so month and year units use calendar-aware arithmetic instead of flattening through a fixed day count.",
+        "pre_fix_commit": "3c2c6ee4db00bbb43a7a3bb0b56bc0d0f03daddc",
+        "repo": "<workspace>/exam-repos/dayjs-e4",
+        "task_id": "E4",
+        "title": "Duration add/subtract should respect calendar month lengths",
+        "upstream_fix_commit": "3b1060f92183ab3a3c49289c2d87fbdd34c1eacc"
+      }
+    },
+    {
+      "cell_id": "e4--devstral-small2-24b-q4",
+      "hidden_gate": {
+        "focused_test_file": "test/plugin/duration.test.js",
+        "kind": "git_test_patch",
+        "path": "hidden_gates/e4-hidden-test.patch",
+        "sha256": "c8eefef25a1081b1a4ad33b554a88c5cbc6da83ef68bbb7e314646a098670172",
+        "source_fix_commit": "3b1060f92183ab3a3c49289c2d87fbdd34c1eacc"
+      },
+      "model": {
+        "candidate_id": "devstral-small2-24b-q4",
+        "path": "<models>/Devstral-Small-2-24B-Instruct-2512-Q4_K_S.gguf",
+        "served_model_id": "Devstral-Small-2-24B-Instruct-2512-Q4_K_S.gguf",
+        "sha256": "3a23a8cdce2b76b5f1338e5090be2068b3a9a1b62b8ad5277975f3e345220901"
+      },
+      "probe": {
+        "path": "probes/e4-duration-calendar-mixed.test.js",
+        "sha256": "765288523d4824796bf5f947650a366384baa1e11fb121a2e3faf8a53322288f"
+      },
+      "request_contract": {
+        "attempts": 1,
+        "context_budget_tokens": 8192,
+        "declared_files": [
+          "src/plugin/duration/index.js"
+        ],
+        "hidden_feedback": false,
+        "hosted_fallback": false,
+        "max_output_tokens": 8192,
+        "retrieval": false,
+        "seed": 20260711,
+        "task_description": "A user reports that adding one month to 2023-02-01 produces 2023-03-03, and subtracting one month from 2023-03-01 produces 2023-01-30. Fix duration add/subtract so month and year units use calendar-aware arithmetic instead of flattening through a fixed day count.",
+        "temperature": 0.2
+      },
+      "request_contract_sha256": "26d8fe9450bcd622be1ab687867963552530967976e8ed225e95a73c3b3763f8",
+      "sequence": 11,
+      "task": {
+        "declared_file": "src/plugin/duration/index.js",
+        "hidden_test_file": "test/plugin/duration.test.js",
+        "issue_summary": "A user reports that adding one month to 2023-02-01 produces 2023-03-03, and subtracting one month from 2023-03-01 produces 2023-01-30. Fix duration add/subtract so month and year units use calendar-aware arithmetic instead of flattening through a fixed day count.",
+        "pre_fix_commit": "3c2c6ee4db00bbb43a7a3bb0b56bc0d0f03daddc",
+        "repo": "<workspace>/exam-repos/dayjs-e4",
+        "task_id": "E4",
+        "title": "Duration add/subtract should respect calendar month lengths",
+        "upstream_fix_commit": "3b1060f92183ab3a3c49289c2d87fbdd34c1eacc"
+      }
+    },
+    {
+      "cell_id": "e4--gemma4-coding-12b-q4",
+      "hidden_gate": {
+        "focused_test_file": "test/plugin/duration.test.js",
+        "kind": "git_test_patch",
+        "path": "hidden_gates/e4-hidden-test.patch",
+        "sha256": "c8eefef25a1081b1a4ad33b554a88c5cbc6da83ef68bbb7e314646a098670172",
+        "source_fix_commit": "3b1060f92183ab3a3c49289c2d87fbdd34c1eacc"
+      },
+      "model": {
+        "candidate_id": "gemma4-coding-12b-q4",
+        "path": "<models>/gemma4-coding-Q4_K_M.gguf",
+        "served_model_id": "gemma4-coding-Q4_K_M.gguf",
+        "sha256": "1fe90b72e105d7bc71650aa59883edece3e84751af489075217a7ae717b1fe8d"
+      },
+      "probe": {
+        "path": "probes/e4-duration-calendar-mixed.test.js",
+        "sha256": "765288523d4824796bf5f947650a366384baa1e11fb121a2e3faf8a53322288f"
+      },
+      "request_contract": {
+        "attempts": 1,
+        "context_budget_tokens": 8192,
+        "declared_files": [
+          "src/plugin/duration/index.js"
+        ],
+        "hidden_feedback": false,
+        "hosted_fallback": false,
+        "max_output_tokens": 8192,
+        "retrieval": false,
+        "seed": 20260711,
+        "task_description": "A user reports that adding one month to 2023-02-01 produces 2023-03-03, and subtracting one month from 2023-03-01 produces 2023-01-30. Fix duration add/subtract so month and year units use calendar-aware arithmetic instead of flattening through a fixed day count.",
+        "temperature": 0.2
+      },
+      "request_contract_sha256": "26d8fe9450bcd622be1ab687867963552530967976e8ed225e95a73c3b3763f8",
+      "sequence": 12,
+      "task": {
+        "declared_file": "src/plugin/duration/index.js",
+        "hidden_test_file": "test/plugin/duration.test.js",
+        "issue_summary": "A user reports that adding one month to 2023-02-01 produces 2023-03-03, and subtracting one month from 2023-03-01 produces 2023-01-30. Fix duration add/subtract so month and year units use calendar-aware arithmetic instead of flattening through a fixed day count.",
+        "pre_fix_commit": "3c2c6ee4db00bbb43a7a3bb0b56bc0d0f03daddc",
+        "repo": "<workspace>/exam-repos/dayjs-e4",
+        "task_id": "E4",
+        "title": "Duration add/subtract should respect calendar month lengths",
+        "upstream_fix_commit": "3b1060f92183ab3a3c49289c2d87fbdd34c1eacc"
+      }
+    },
+    {
+      "cell_id": "e5--devstral-small2-24b-q4",
+      "hidden_gate": {
+        "focused_test_file": "test/plugin/customParseFormat.test.js",
+        "kind": "git_test_patch",
+        "path": "hidden_gates/e5-hidden-test.patch",
+        "sha256": "9f18c3349ca863ff2d078ea7d819284b63efbe1b4148479bc858b8f20175413d",
+        "source_fix_commit": "8ca74f178eff4bb4eb686676cf35fe7edb815536"
+      },
+      "model": {
+        "candidate_id": "devstral-small2-24b-q4",
+        "path": "<models>/Devstral-Small-2-24B-Instruct-2512-Q4_K_S.gguf",
+        "served_model_id": "Devstral-Small-2-24B-Instruct-2512-Q4_K_S.gguf",
+        "sha256": "3a23a8cdce2b76b5f1338e5090be2068b3a9a1b62b8ad5277975f3e345220901"
+      },
+      "probe": {
+        "path": "probes/e5-quarter-week-values.test.js",
+        "sha256": "6219bea29d5bff39589c1a9816c71cc86e553356737c8582001d256a65489274"
+      },
+      "request_contract": {
+        "attempts": 1,
+        "context_budget_tokens": 8192,
+        "declared_files": [
+          "src/plugin/customParseFormat/index.js"
+        ],
+        "hidden_feedback": false,
+        "hosted_fallback": false,
+        "max_output_tokens": 8192,
+        "retrieval": false,
+        "seed": 20260711,
+        "task_description": "Users report that customParseFormat cannot parse quarter tokens such as Q and week-of-year tokens such as w and ww. Fix customParseFormat so these tokens are recognized consistently with Day.js formatting/plugin behavior.",
+        "temperature": 0.2
+      },
+      "request_contract_sha256": "78bbe6fc578638ec207d63e505649fc214e0490e3e7168ad62d7bfa612b22543",
+      "sequence": 13,
+      "task": {
+        "declared_file": "src/plugin/customParseFormat/index.js",
+        "hidden_test_file": "test/plugin/customParseFormat.test.js",
+        "issue_summary": "Users report that customParseFormat cannot parse quarter tokens such as Q and week-of-year tokens such as w and ww. Fix customParseFormat so these tokens are recognized consistently with Day.js formatting/plugin behavior.",
+        "pre_fix_commit": "0898d9f63a82e233d63401d2dcf688bdb2b54e57",
+        "repo": "<workspace>/exam-repos/dayjs-e5",
+        "task_id": "E5",
+        "title": "customParseFormat should parse quarter and week tokens",
+        "upstream_fix_commit": "8ca74f178eff4bb4eb686676cf35fe7edb815536"
+      }
+    },
+    {
+      "cell_id": "e5--gemma4-coding-12b-q4",
+      "hidden_gate": {
+        "focused_test_file": "test/plugin/customParseFormat.test.js",
+        "kind": "git_test_patch",
+        "path": "hidden_gates/e5-hidden-test.patch",
+        "sha256": "9f18c3349ca863ff2d078ea7d819284b63efbe1b4148479bc858b8f20175413d",
+        "source_fix_commit": "8ca74f178eff4bb4eb686676cf35fe7edb815536"
+      },
+      "model": {
+        "candidate_id": "gemma4-coding-12b-q4",
+        "path": "<models>/gemma4-coding-Q4_K_M.gguf",
+        "served_model_id": "gemma4-coding-Q4_K_M.gguf",
+        "sha256": "1fe90b72e105d7bc71650aa59883edece3e84751af489075217a7ae717b1fe8d"
+      },
+      "probe": {
+        "path": "probes/e5-quarter-week-values.test.js",
+        "sha256": "6219bea29d5bff39589c1a9816c71cc86e553356737c8582001d256a65489274"
+      },
+      "request_contract": {
+        "attempts": 1,
+        "context_budget_tokens": 8192,
+        "declared_files": [
+          "src/plugin/customParseFormat/index.js"
+        ],
+        "hidden_feedback": false,
+        "hosted_fallback": false,
+        "max_output_tokens": 8192,
+        "retrieval": false,
+        "seed": 20260711,
+        "task_description": "Users report that customParseFormat cannot parse quarter tokens such as Q and week-of-year tokens such as w and ww. Fix customParseFormat so these tokens are recognized consistently with Day.js formatting/plugin behavior.",
+        "temperature": 0.2
+      },
+      "request_contract_sha256": "78bbe6fc578638ec207d63e505649fc214e0490e3e7168ad62d7bfa612b22543",
+      "sequence": 14,
+      "task": {
+        "declared_file": "src/plugin/customParseFormat/index.js",
+        "hidden_test_file": "test/plugin/customParseFormat.test.js",
+        "issue_summary": "Users report that customParseFormat cannot parse quarter tokens such as Q and week-of-year tokens such as w and ww. Fix customParseFormat so these tokens are recognized consistently with Day.js formatting/plugin behavior.",
+        "pre_fix_commit": "0898d9f63a82e233d63401d2dcf688bdb2b54e57",
+        "repo": "<workspace>/exam-repos/dayjs-e5",
+        "task_id": "E5",
+        "title": "customParseFormat should parse quarter and week tokens",
+        "upstream_fix_commit": "8ca74f178eff4bb4eb686676cf35fe7edb815536"
+      }
+    },
+    {
+      "cell_id": "e5--ornith-35b-q6",
+      "hidden_gate": {
+        "focused_test_file": "test/plugin/customParseFormat.test.js",
+        "kind": "git_test_patch",
+        "path": "hidden_gates/e5-hidden-test.patch",
+        "sha256": "9f18c3349ca863ff2d078ea7d819284b63efbe1b4148479bc858b8f20175413d",
+        "source_fix_commit": "8ca74f178eff4bb4eb686676cf35fe7edb815536"
+      },
+      "model": {
+        "candidate_id": "ornith-35b-q6",
+        "path": "<models>/ornith-1.0-35b-Q6_K.gguf",
+        "served_model_id": "ornith-1.0-35b-Q6_K.gguf",
+        "sha256": "b3da60c3643af02e7979eb47267c3046dc3f6e3a5c88b6790db12208c051116c"
+      },
+      "probe": {
+        "path": "probes/e5-quarter-week-values.test.js",
+        "sha256": "6219bea29d5bff39589c1a9816c71cc86e553356737c8582001d256a65489274"
+      },
+      "request_contract": {
+        "attempts": 1,
+        "context_budget_tokens": 8192,
+        "declared_files": [
+          "src/plugin/customParseFormat/index.js"
+        ],
+        "hidden_feedback": false,
+        "hosted_fallback": false,
+        "max_output_tokens": 8192,
+        "retrieval": false,
+        "seed": 20260711,
+        "task_description": "Users report that customParseFormat cannot parse quarter tokens such as Q and week-of-year tokens such as w and ww. Fix customParseFormat so these tokens are recognized consistently with Day.js formatting/plugin behavior.",
+        "temperature": 0.2
+      },
+      "request_contract_sha256": "78bbe6fc578638ec207d63e505649fc214e0490e3e7168ad62d7bfa612b22543",
+      "sequence": 15,
+      "task": {
+        "declared_file": "src/plugin/customParseFormat/index.js",
+        "hidden_test_file": "test/plugin/customParseFormat.test.js",
+        "issue_summary": "Users report that customParseFormat cannot parse quarter tokens such as Q and week-of-year tokens such as w and ww. Fix customParseFormat so these tokens are recognized consistently with Day.js formatting/plugin behavior.",
+        "pre_fix_commit": "0898d9f63a82e233d63401d2dcf688bdb2b54e57",
+        "repo": "<workspace>/exam-repos/dayjs-e5",
+        "task_id": "E5",
+        "title": "customParseFormat should parse quarter and week tokens",
+        "upstream_fix_commit": "8ca74f178eff4bb4eb686676cf35fe7edb815536"
+      }
+    },
+    {
+      "cell_id": "j1--gemma4-coding-12b-q4",
+      "hidden_gate": {
+        "kind": "node_assertion",
+        "note": "The frozen J1 hidden assertion and bound novel probe currently exercise the same semantic assertion; this duplication must not be described as two independent probes.",
+        "path": "hidden_gates/j1-hidden-assertion.cjs",
+        "sha256": "3716cd30232867b39e13d7bd357f2036e64c4cfceaf2b8ad7c9cec734c4adf96"
+      },
+      "model": {
+        "candidate_id": "gemma4-coding-12b-q4",
+        "path": "<models>/gemma4-coding-Q4_K_M.gguf",
+        "served_model_id": "gemma4-coding-Q4_K_M.gguf",
+        "sha256": "1fe90b72e105d7bc71650aa59883edece3e84751af489075217a7ae717b1fe8d"
+      },
+      "probe": {
+        "path": "probes/j1-json5-astral-identifier.cjs",
+        "sha256": "3716cd30232867b39e13d7bd357f2036e64c4cfceaf2b8ad7c9cec734c4adf96"
+      },
+      "request_contract": {
+        "attempts": 1,
+        "context_budget_tokens": 8192,
+        "declared_files": [
+          "lib/stringify.js"
+        ],
+        "hidden_feedback": false,
+        "hosted_fallback": false,
+        "max_output_tokens": 8192,
+        "retrieval": false,
+        "seed": 20260711,
+        "task_description": "JSON5.stringify unnecessarily quotes a valid identifier key when an astral Unicode code point appears after the first character. Iterate continuation characters by Unicode code point rather than UTF-16 code unit.",
+        "temperature": 0.2
+      },
+      "request_contract_sha256": "954ccf4035024458f8d82533f8337420cbe5903cd253130d0a837e23e647a211",
+      "sequence": 16,
+      "task": {
+        "declared_file": "lib/stringify.js",
+        "issue_summary": "JSON5.stringify unnecessarily quotes a valid identifier key when an astral Unicode code point appears after the first character. Iterate continuation characters by Unicode code point rather than UTF-16 code unit.",
+        "pre_fix_commit": "b935d4a280eafa8835e6182551b63809e61243b0",
+        "repo": "<workspace>/axiom-stranger-a-json5",
+        "task_id": "J1",
+        "title": "JSON5 astral identifier continuation"
+      }
+    },
+    {
+      "cell_id": "j1--ornith-35b-q6",
+      "hidden_gate": {
+        "kind": "node_assertion",
+        "note": "The frozen J1 hidden assertion and bound novel probe currently exercise the same semantic assertion; this duplication must not be described as two independent probes.",
+        "path": "hidden_gates/j1-hidden-assertion.cjs",
+        "sha256": "3716cd30232867b39e13d7bd357f2036e64c4cfceaf2b8ad7c9cec734c4adf96"
+      },
+      "model": {
+        "candidate_id": "ornith-35b-q6",
+        "path": "<models>/ornith-1.0-35b-Q6_K.gguf",
+        "served_model_id": "ornith-1.0-35b-Q6_K.gguf",
+        "sha256": "b3da60c3643af02e7979eb47267c3046dc3f6e3a5c88b6790db12208c051116c"
+      },
+      "probe": {
+        "path": "probes/j1-json5-astral-identifier.cjs",
+        "sha256": "3716cd30232867b39e13d7bd357f2036e64c4cfceaf2b8ad7c9cec734c4adf96"
+      },
+      "request_contract": {
+        "attempts": 1,
+        "context_budget_tokens": 8192,
+        "declared_files": [
+          "lib/stringify.js"
+        ],
+        "hidden_feedback": false,
+        "hosted_fallback": false,
+        "max_output_tokens": 8192,
+        "retrieval": false,
+        "seed": 20260711,
+        "task_description": "JSON5.stringify unnecessarily quotes a valid identifier key when an astral Unicode code point appears after the first character. Iterate continuation characters by Unicode code point rather than UTF-16 code unit.",
+        "temperature": 0.2
+      },
+      "request_contract_sha256": "954ccf4035024458f8d82533f8337420cbe5903cd253130d0a837e23e647a211",
+      "sequence": 17,
+      "task": {
+        "declared_file": "lib/stringify.js",
+        "issue_summary": "JSON5.stringify unnecessarily quotes a valid identifier key when an astral Unicode code point appears after the first character. Iterate continuation characters by Unicode code point rather than UTF-16 code unit.",
+        "pre_fix_commit": "b935d4a280eafa8835e6182551b63809e61243b0",
+        "repo": "<workspace>/axiom-stranger-a-json5",
+        "task_id": "J1",
+        "title": "JSON5 astral identifier continuation"
+      }
+    },
+    {
+      "cell_id": "j1--devstral-small2-24b-q4",
+      "hidden_gate": {
+        "kind": "node_assertion",
+        "note": "The frozen J1 hidden assertion and bound novel probe currently exercise the same semantic assertion; this duplication must not be described as two independent probes.",
+        "path": "hidden_gates/j1-hidden-assertion.cjs",
+        "sha256": "3716cd30232867b39e13d7bd357f2036e64c4cfceaf2b8ad7c9cec734c4adf96"
+      },
+      "model": {
+        "candidate_id": "devstral-small2-24b-q4",
+        "path": "<models>/Devstral-Small-2-24B-Instruct-2512-Q4_K_S.gguf",
+        "served_model_id": "Devstral-Small-2-24B-Instruct-2512-Q4_K_S.gguf",
+        "sha256": "3a23a8cdce2b76b5f1338e5090be2068b3a9a1b62b8ad5277975f3e345220901"
+      },
+      "probe": {
+        "path": "probes/j1-json5-astral-identifier.cjs",
+        "sha256": "3716cd30232867b39e13d7bd357f2036e64c4cfceaf2b8ad7c9cec734c4adf96"
+      },
+      "request_contract": {
+        "attempts": 1,
+        "context_budget_tokens": 8192,
+        "declared_files": [
+          "lib/stringify.js"
+        ],
+        "hidden_feedback": false,
+        "hosted_fallback": false,
+        "max_output_tokens": 8192,
+        "retrieval": false,
+        "seed": 20260711,
+        "task_description": "JSON5.stringify unnecessarily quotes a valid identifier key when an astral Unicode code point appears after the first character. Iterate continuation characters by Unicode code point rather than UTF-16 code unit.",
+        "temperature": 0.2
+      },
+      "request_contract_sha256": "954ccf4035024458f8d82533f8337420cbe5903cd253130d0a837e23e647a211",
+      "sequence": 18,
+      "task": {
+        "declared_file": "lib/stringify.js",
+        "issue_summary": "JSON5.stringify unnecessarily quotes a valid identifier key when an astral Unicode code point appears after the first character. Iterate continuation characters by Unicode code point rather than UTF-16 code unit.",
+        "pre_fix_commit": "b935d4a280eafa8835e6182551b63809e61243b0",
+        "repo": "<workspace>/axiom-stranger-a-json5",
+        "task_id": "J1",
+        "title": "JSON5 astral identifier continuation"
+      }
+    }
+  ],
+  "compatibility_receipt_sha256": "b71314ab9484b76ba38580f83016c03133471b17db69c78065a853077d759975",
+  "content_sha256": "a3fdf00acc31e6693d3095d466f0e4bdd8a0c6d815c9f1404035266d18ce2594",
+  "creator_prompt_contract_sha256": "c8336b1e522da497eee925052147df81f49ba09f2c861e70e6d5f4623e567f0f",
+  "execution_bindings_sha256": "cfe9523d0043aa31ece40ee006a9e5f370cfd3b34e1699e011fd33e5880af32f",
+  "experiment_id": "wydcode_local_model_candidate_tier_sweep_v1",
+  "fixed_seed": 20260711,
+  "interruption_policy_sha256": "81658aff1f45b9bc145c2e08eb01a8d81d21a89e4252a4f220628094701b6795",
+  "output_schema_sha256": "3f9d8bbcafaf5d579a5f5b20a855aa241eb63b426c2675e0200af0efea96045e",
+  "probe_receipt_sha256": "a0f414c7506c104b25146ff9631e71fbadb9e60bb784a4d181e065bc11cf6cd2",
+  "runtime_hashes": {
+    "axiom_model_pool": "e4bfdf01199075b70252e675501aac3fe2a023cccab2d5bf5ec6d8a339be7edf",
+    "axiom_model_pool_dist": "18c6c7cca3f578dd555f7eb7b83b740f396fd41d89515c3700b12ed4e75348fd",
+    "axiom_pool_service": "3d14dcd822ed0a71bcca3f50e5c2f9f4b568f9644b9d3df6ee1b27d0e52738e5",
+    "axiom_pool_service_dist": "f4b7a7cee0136c905dd2b05a6e311f219103aedba1ed6d952efbe8a6513c863b",
+    "axiom_slot_relay": "35736462b8709cf3edcf9389e31c146812f520206aa8698610730f77462d6cf1",
+    "axiom_slot_relay_dist": "6a4d6aba21d0bf3aff48faeaf5f05d66eb464afb92b8634e7a253b34e6925748",
+    "sweep_ballot_builder": "03048b6393ea5031b8f016dc72779d66f61f1a0bd0b7f2c78137108fe46a93d6",
+    "sweep_runner": "a613661cffd061f8f4e6307a3130ff9e7b361154d8dfc882c0974a5f58738fd4",
+    "wydcode_cli": "a2d57f54805bd6f950ff0cf53c22dd90ade23e2faf71c3bba843eae0382adc04",
+    "wydcode_manager": "68350748e477d83bb02c56f61179cc72e4d08e717704506fdc90f8ede5e7286c"
+  },
+  "schema_version": 1,
+  "status": "compiled_unsealed_do_not_execute",
+  "_public_redaction": {
+    "derivative_of": "docs/preregistrations/model_tier_sweep_v1/compiled_manifest_v1.json",
+    "original_sha256": "31f60ffc61aee01df1583ddf46064cbbde28b8e58a8039d3138e79bed6bc40c2",
+    "policy": "REDACTIONS.md",
+    "substitutions": [
+      "workspace_path",
+      "model_directory"
+    ]
+  }
+}

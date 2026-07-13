@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "artifact_id": "wydcode_local_model_candidate_tier_sweep_v1_pre_request_startup_failure",
+  "date": "2026-07-11",
+  "cell_id": "e1--ornith-35b-q6",
+  "classification": "pre_request_environment_setup_failure",
+  "model_backend_loaded": true,
+  "model_request_sent": false,
+  "lease_created": false,
+  "failure": "AXIOM startup slot reconciliation received HTTP 501 because llama.cpp was not launched with --slot-save-path",
+  "repair": "Seal amendment 1 adds a fresh per-cell slot-state directory and passes it through --slot-save-path; the whole cell restarts without reusing output.",
+  "raw_artifact_hashes_before_restart": {
+    "events_jsonl": "a65cf598b989990fd09fc77e3dfe5bfc2a0b699300d12cdb1514608a7328ff9b",
+    "axiom_pool_log": "3b30e98cecabc0a7aba475b54d7abf6c23da71190fe96b69c327de70bf3cac91",
+    "llama_server_log": "18ca2d163df77a372812f2f764841ac8b8d3a865a8b42770ec27c5e7e6b5e9f1"
+  },
+  "claim_boundary": "This receipt records startup behavior only. It contains no model completion, patch, gate result, or scored cell outcome."
+}

@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "receipt_type": "wydcode_release_candidate",
+  "date_local": "2026-07-12",
+  "status": "prepared_not_published",
+  "package": {
+    "name": "wydcode",
+    "version": "0.4.2",
+    "source_commit": "da9e04788b53fd85094b8d48611661793e8617f2",
+    "source_status": "clean",
+    "tarball": "dist/wydcode-package-0.4.2/wydcode-0.4.2.tgz",
+    "sha256": "5ceadae708550e41c5e3264e0543cfe39302fd1e81347fe228ddb1123fb1dfab",
+    "npm_shasum": "79074f41e1d323904e2e292211b1484660cbfe93",
+    "files": 41,
+    "packed_size_kb": 94.6,
+    "unpacked_size_kb": 412.5,
+    "license": "BUSL-1.1"
+  },
+  "change": {
+    "implementation_commit": "3c1b5e3b3e4148ff56af59f66c2228b6ae850460",
+    "regression_receipt_commit": "7193762",
+    "description": "Automatically use exact anchored edits when a single-file full replacement would consume at least 75 percent of the reserved output budget.",
+    "fail_closed_conditions": [
+      "missing anchor",
+      "repeated or overlapping anchor",
+      "undeclared path",
+      "mixed files and edits contracts",
+      "more than 16 edits",
+      "no-op edit"
+    ]
+  },
+  "verification": {
+    "unittest_suite": "27 passed",
+    "python_compile": "passed",
+    "package_install": "passed with published mumpix@1.1.3",
+    "node_wrapper_help_smoke": "passed",
+    "sensitive_or_builder_path_hits_in_tarball": 0,
+    "provenance_commit_matches": true,
+    "provenance_status_clean": true,
+    "live_ornith_regression": "same 1110-line target changed from 8192-token length death to one 680-token anchored edit with full-suite and held-out gates green"
+  },
+  "audit_note": {
+    "canonical_private_tree": "The canonical research worktree contains intentionally path-bearing private receipts and is not the public distribution surface.",
+    "npm_tarball": "The exact candidate tarball was independently extracted and scanned; no user-home, private-temp, production-host, or common credential pattern matched.",
+    "public_source_rule": "Update the public repository through the existing sanitized snapshot generator; never push the canonical private research history directly."
+  },
+  "publication_boundary": [
+    "No npm publish was attempted.",
+    "No Git tag or GitHub release was created.",
+    "The tarball is a release candidate until the human npm authentication ceremony and registry-byte verification complete."
+  ]
+}

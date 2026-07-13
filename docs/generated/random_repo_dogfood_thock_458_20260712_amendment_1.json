@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "receipt_scope": "append_only_dogfood_finding_fix_verification",
+  "date_local": "2026-07-12",
+  "amends": {
+    "path": "docs/generated/random_repo_dogfood_thock_458_20260712.json",
+    "reason": "Record runtime verification of the three P1 fixes without mutating the original receipt."
+  },
+  "implementation": {
+    "commit": "b7e0423a928ddb9d609fde7f41f0ba5e0a94a0f2",
+    "tag": "v0.3.8",
+    "tarball_sha256": "f0e962c8f93b9fce9bd07cfb9108a1fc49bedfb7a69657298b3921e19a8f9628",
+    "npm_shasum": "753683f15be7a01936482fad1b34a2233d60fe38",
+    "registry_status_at_receipt": "publish_authentication_pending"
+  },
+  "verification": {
+    "finite_test_command_detected": ["pnpm", "test:run"],
+    "dependency_trees_reused": 8,
+    "dependency_auto_repair": false,
+    "workspace_suites_reached": true,
+    "workspace_suites_passed_before_infrastructure_failure": 6,
+    "terminal_gate_event": "milestone_runner_unavailable",
+    "terminal_gate_outcome": "infrastructure_unavailable",
+    "infrastructure_detail": "The apps/web pretest reached tsx, which could not open its IPC pipe in the execution sandbox. This was no longer classified as a red test.",
+    "explicit_rejection_event": "promotion_human_rejected",
+    "rejection_failure_class": "human_rejects_diff",
+    "rejected_bundle_hash_bound": true,
+    "later_approval_blocked": true,
+    "central_trace_event_count": 2,
+    "central_rejected_attempts": 2,
+    "central_indexed_events": 2,
+    "central_pending_index_count": 0,
+    "central_chain_head_sha256": "6584f910d5c8bdad1325193951513d0f2ac48af768e37e0505a18b499dd617aa"
+  },
+  "tests": {
+    "focused_regression_tests": "10 passed",
+    "installed_artifact_external_cwd_trace_smoke": "1 exported, 1 indexed, 0 pending"
+  }
+}

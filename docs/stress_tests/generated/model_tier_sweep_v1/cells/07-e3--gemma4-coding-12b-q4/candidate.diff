@@ -1,0 +1,29 @@
+--- a/src/plugin/updateLocale/index.js
++++ b/src/plugin/updateLocale/index.js
+@@ -3,11 +3,23 @@
+     const localeList = dayjs.Ls
+     const localeConfig = localeList[locale]
+     if (!localeConfig) return
++
+     const customConfigKeys = customConfig ? Object.keys(customConfig) : []
+     customConfigKeys.forEach((c) => {
+-      localeConfig[c] = customConfig[c]
++      const newValue = customConfig[c]
++      if (
++        typeof newValue === 'object' &&
++        newValue !== null &&
++        !Array.isArray(newValue) &&
++        typeof localeConfig[c] === 'object' &&
++        localeConfig[c] !== null &&
++        !Array.isArray(localeConfig[c])
++      ) {
++        Object.assign(localeConfig[c], newValue)
++      } else {
++        localeConfig[c] = newValue
++      }
+     })
+     return localeConfig // eslint-disable-line consistent-return
+   }
+-}
+-
++}

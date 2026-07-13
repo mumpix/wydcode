@@ -1,0 +1,26 @@
+[Unit]
+Description=Wydcode SWE-bench evaluation worker
+After=network-online.target docker.service
+Wants=network-online.target docker.service
+
+[Service]
+Type=simple
+User=mumpix
+Group=mumpix
+SupplementaryGroups=docker
+WorkingDirectory=/opt/SWE-bench
+EnvironmentFile=/etc/wydcode-eval-worker.env
+Environment=HF_HOME=/var/lib/wydcode-eval-worker/huggingface
+Environment=XDG_CACHE_HOME=/var/lib/wydcode-eval-worker/cache
+ExecStart=/opt/swebench-venv/bin/python /opt/wydcode-eval/worker.py --swebench-root /opt/SWE-bench --python /opt/swebench-venv/bin/python --work-root /var/lib/wydcode-eval-worker/runs --sandbox-marker /etc/wydcode-swebench-sandbox --namespace none
+Restart=on-failure
+RestartSec=15
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+StateDirectory=wydcode-eval-worker
+ReadWritePaths=/opt/SWE-bench/logs /var/run/docker.sock
+
+[Install]
+WantedBy=multi-user.target

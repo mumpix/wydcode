@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "receipt_scope": "npm_registry_release_verification",
+  "timestamp_utc": "2026-07-12T23:09:31Z",
+  "package": "wydcode",
+  "version": "0.4.0",
+  "tag": "v0.4.0",
+  "tag_object": "6add186cdf5a4ed1bc9c529c8c57b626dbfd5928",
+  "source_commit": "bd80c88522742f4c2d989525ad4ff2cb0fb0fa8b",
+  "tarball_sha256": "fb5e485a0e449579e95bda4d7a05d3a7229793a6c77f328fc27b1b9281266c0e",
+  "expected_npm_shasum": "49ebe3f1552aa2fbd153a06df03b3a4e538ef5f6",
+  "registry_npm_shasum": "49ebe3f1552aa2fbd153a06df03b3a4e538ef5f6",
+  "registry_integrity": "sha512-DtIkQ25vlsNp+V46LaV4SvqhczYnLcmhfWZ5xQLlcC3zC4L+92FP2a1/1qu+lTvibRrYPGbFurLMIZ0awPVJlw==",
+  "registry_tarball": "https://registry.npmjs.org/wydcode/-/wydcode-0.4.0.tgz",
+  "tag_registry_byte_match": true,
+  "latest": "0.4.0",
+  "files": 41,
+  "packed_bytes": 92115,
+  "unpacked_bytes": 401284,
+  "license": "BUSL-1.1",
+  "verification": {
+    "unit_and_integration_tests": "20/20 passed",
+    "external_tarball_install": "passed",
+    "installed_fix_and_approve_cli": "passed",
+    "recurrence_runtime_and_example_cards_present": true,
+    "cache_or_bytecode_files_packed": 0,
+    "registry_redownload_cmp": "byte-identical"
+  },
+  "feature_boundary": {
+    "exact_recurrence_read_half_published": true,
+    "retrieval_ready_genes_at_publish": 0,
+    "real_retrieval_fires_at_publish": 0,
+    "validated_reuses_at_publish": 0,
+    "preexisting_traces_backfilled": false,
+    "paired_capability_lift_claimed": false
+  }
+}

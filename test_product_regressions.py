@@ -18,12 +18,75 @@ from socra_harness.job.manager import (
     job_review_promotion_main,
     js_syntax_check,
     link_existing_dependency_trees,
+    materialize_anchored_edits,
     preserve_existing_final_newlines,
+    select_creator_output_contract,
     sha256_file,
 )
+from socra_harness.tui.app import read_chat
 
 
 class ProductRegressionTests(unittest.TestCase):
+    def test_chat_reader_non_positive_limit_returns_no_messages(self) -> None:
+        with tempfile.TemporaryDirectory() as raw:
+            path = Path(raw) / "chat.jsonl"
+            path.write_text(
+                '{"role":"user","content":"first"}\n'
+                '{"role":"assistant","content":"second"}\n',
+                encoding="utf-8",
+            )
+
+            self.assertEqual([], read_chat(path, limit=-1))
+            self.assertEqual([], read_chat(path, limit=0))
+            self.assertEqual([{"role": "assistant", "content": "second"}], read_chat(path, limit=1))
+
+    def test_large_single_file_uses_anchored_edit_contract(self) -> None:
+        task = {"id": "task-002", "description": "Fix boundary", "declared_files": ["src/large.py"]}
+        context = [{"path": "src/large.py", "exists": True, "content": "value = 1\n" * 4000}]
+
+        contract = select_creator_output_contract(task, context, reserved_output_tokens=4096)
+        messages = build_creator_messages(Path("."), Path("."), task, context, [], None, contract)
+
+        self.assertEqual("anchored_edits", contract["mode"])
+        self.assertIn('"edits"', messages[0]["content"])
+        self.assertIn("must match the existing file exactly once", messages[0]["content"])
+        self.assertNotIn("complete replacement file content", messages[0]["content"])
+
+    def test_small_single_file_keeps_full_replacement_contract(self) -> None:
+        task = {"id": "task-002", "description": "Fix boundary", "declared_files": ["src/small.py"]}
+        context = [{"path": "src/small.py", "exists": True, "content": "value = 1\n"}]
+
+        contract = select_creator_output_contract(task, context, reserved_output_tokens=4096)
+        messages = build_creator_messages(Path("."), Path("."), task, context, [], None, contract)
+
+        self.assertEqual("full_replacement", contract["mode"])
+        self.assertIn("complete replacement file content", messages[0]["content"])
+
+    def test_anchored_edits_materialize_unique_nonoverlapping_changes(self) -> None:
+        context = [{"path": "src/state.py", "exists": True, "content": "start\nvalue = 1\nend\n"}]
+        payload = {"edits": [{"path": "src/state.py", "before": "value = 1", "after": "value = 2"}]}
+
+        materialized, metadata = materialize_anchored_edits(payload, context, {"src/state.py"})
+
+        self.assertEqual("start\nvalue = 2\nend\n", materialized["files"][0]["content"])
+        self.assertEqual(1, len(metadata))
+        self.assertNotIn("before", metadata[0])
+        self.assertNotIn("after", metadata[0])
+
+    def test_anchored_edits_fail_closed_on_ambiguous_anchor(self) -> None:
+        context = [{"path": "src/state.py", "exists": True, "content": "value = 1\nvalue = 1\n"}]
+        payload = {"edits": [{"path": "src/state.py", "before": "value = 1", "after": "value = 2"}]}
+
+        with self.assertRaisesRegex(ValueError, "matched 2 times"):
+            materialize_anchored_edits(payload, context, {"src/state.py"})
+
+    def test_anchored_edits_count_overlapping_matches_as_ambiguous(self) -> None:
+        context = [{"path": "src/state.py", "exists": True, "content": "aaa"}]
+        payload = {"edits": [{"path": "src/state.py", "before": "aa", "after": "b"}]}
+
+        with self.assertRaisesRegex(ValueError, "matched 2 times"):
+            materialize_anchored_edits(payload, context, {"src/state.py"})
+
     def test_simple_event_reader_zero_limit_returns_no_events(self) -> None:
         with tempfile.TemporaryDirectory() as raw:
             path = Path(raw) / "events.jsonl"

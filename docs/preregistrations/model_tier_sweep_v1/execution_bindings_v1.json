@@ -1,0 +1,185 @@
+{
+  "artifact_id": "wydcode_local_model_candidate_tier_sweep_v1_execution_bindings",
+  "claim_boundary": "No model request was made while producing this binding. J1 hidden and novel assertions are duplicate evidence, not independent probes.",
+  "creator_prompt_contract": {
+    "build_creator_messages_source": "def build_creator_messages(\n    job_dir: Path,\n    project: Path,\n    task: dict[str, Any],\n    file_context: list[dict[str, Any]] | None = None,\n    retry_feedback: list[dict[str, Any]] | None = None,\n) -> list[dict[str, str]]:\n    handoff_path = job_dir / \"handoff.md\"\n    handoff = handoff_path.read_text(encoding=\"utf-8\", errors=\"replace\") if handoff_path.exists() else \"\"\n    files = file_context if file_context is not None else read_declared_file_context(project, task)\n    declared = [str(path) for path in task.get(\"declared_files\", [])]\n    conventions = project_conventions(project, job_dir)\n    js_rule = str(conventions.get(\"javascript_import_rule\") or \"Follow the existing project module syntax.\")\n    if len(declared) == 1:\n        system = \"\\n\".join(\n            [\n                \"You are the Socra Creator agent.\",\n                f\"Project JavaScript module rule: {js_rule}\",\n                f\"This task has exactly one declared file: {declared[0]}.\",\n                \"Return only the complete replacement file content for that one file.\",\n                \"Do not return JSON, Markdown explanation, diffs, or patches.\",\n                \"A code fence is allowed but not required.\",\n                \"You may not create or modify any other path.\",\n            ]\n        )\n    else:\n        system = \"\\n\".join(\n            [\n                \"You are the Socra Creator agent.\",\n                f\"Project JavaScript module rule: {js_rule}\",\n                \"Return only valid JSON. Do not use Markdown fences unless unavoidable.\",\n                \"Output schema:\",\n                '{\"files\":[{\"path\":\"relative/path\",\"content_lines\":[\"full replacement file content line 1\",\"line 2\"]}],\"notes\":\"short implementation notes\"}',\n                \"Prefer content_lines for code so newlines do not need JSON escaping. content as one string is also accepted.\",\n                \"You may only write paths listed in the declared files. Any other path fails the task.\",\n                \"Return full file contents, not diffs or patches.\",\n                \"If a declared file does not need changes, omit it from files and explain in notes.\",\n            ]\n        )\n    user = json.dumps(\n        {\n            \"prompt_layout\": CREATOR_PROMPT_LAYOUT,\n            \"project_conventions\": conventions,\n            \"handoff_md\": handoff,\n            \"declared_file_contents\": files,\n            \"task\": {\n                \"id\": task.get(\"id\"),\n                \"description\": task.get(\"description\"),\n                \"acceptance\": task.get(\"acceptance\", []),\n                \"risk_tier\": task.get(\"risk_tier\"),\n                \"declared_files\": task.get(\"declared_files\", []),\n            },\n            \"previous_attempt_feedback\": retry_feedback or [],\n        },\n        indent=2,\n    )\n    return [{\"role\": \"system\", \"content\": system}, {\"role\": \"user\", \"content\": user}]\n",
+    "call_creator_model_source": "def call_creator_model(creator: dict[str, Any], messages: list[dict[str, str]], *, json_mode: bool = True) -> dict[str, Any]:\n    endpoint = str(creator.get(\"endpoint\") or \"http://127.0.0.1:11439/v1\").rstrip(\"/\")\n    url = endpoint + \"/chat/completions\"\n    max_tokens = int(creator.get(\"max_output_tokens\", 4096))\n    payload = {\n        \"model\": creator.get(\"model_alias\") or creator.get(\"model\") or \"Socra-14B-Coder\",\n        \"messages\": messages,\n        \"temperature\": float(creator.get(\"temperature\", 0.2)),\n        \"max_tokens\": max_tokens,\n    }\n    seed = creator.get(\"seed\")\n    if seed is not None:\n        payload[\"seed\"] = int(seed)\n    if json_mode:\n        payload[\"response_format\"] = {\"type\": \"json_object\"}\n    timeout_seconds = int(creator.get(\"timeout_seconds\") or max(240, min(1800, max_tokens // 8)))\n    request = urllib.request.Request(\n        url,\n        data=json.dumps(payload).encode(\"utf-8\"),\n        headers={\"Content-Type\": \"application/json\"},\n        method=\"POST\",\n    )\n    try:\n        with urllib.request.urlopen(request, timeout=timeout_seconds) as response:\n            body = response.read().decode(\"utf-8\", errors=\"replace\")\n    except urllib.error.HTTPError as exc:\n        body = exc.read().decode(\"utf-8\", errors=\"replace\")\n        raise RuntimeError(f\"creator_http_{exc.code}: {body[:2000]}\") from exc\n    data = json.loads(body)\n    choice = (data.get(\"choices\") or [{}])[0]\n    message = choice.get(\"message\") or {}\n    content = message.get(\"content\")\n    if not isinstance(content, str):\n        content = \"\"\n    reasoning_content = message.get(\"reasoning_content\")\n    if not isinstance(reasoning_content, str):\n        reasoning_content = \"\"\n    return {\n        \"url\": url,\n        \"request_model\": payload[\"model\"],\n        \"response_model\": data.get(\"model\"),\n        \"content\": content,\n        \"reasoning_content\": reasoning_content,\n        \"finish_reason\": choice.get(\"finish_reason\"),\n        \"usage\": data.get(\"usage\") if isinstance(data.get(\"usage\"), dict) else {},\n        \"request_max_tokens\": max_tokens,\n        \"request_temperature\": payload[\"temperature\"],\n        \"request_seed\": payload.get(\"seed\"),\n        \"json_mode\": json_mode,\n        \"raw\": data,\n    }\n",
+    "configuration": {
+      "attempts": 1,
+      "context_budget_tokens": 8192,
+      "hidden_feedback": false,
+      "hosted_fallback": false,
+      "max_output_tokens": 8192,
+      "retrieval": false,
+      "seed": 20260711,
+      "temperature": 0.2
+    }
+  },
+  "creator_prompt_contract_sha256": "c8336b1e522da497eee925052147df81f49ba09f2c861e70e6d5f4623e567f0f",
+  "hidden_gates": {
+    "E1": {
+      "focused_test_file": "test/plugin/duration.test.js",
+      "kind": "git_test_patch",
+      "path": "hidden_gates/e1-hidden-test.patch",
+      "sha256": "02c0767b96872f0197979a68ff9106aa93b9a9711fe50cf0fabe684167e64211",
+      "source_fix_commit": "061aa7ed6c31696974665fc9b11a74d30841ebed"
+    },
+    "E2": {
+      "focused_test_file": "test/constructor.test.js",
+      "kind": "git_test_patch",
+      "path": "hidden_gates/e2-hidden-test.patch",
+      "sha256": "2fb2183461f6fc7a94bb72c1a12d74bd4d9508fe74956b347d1521deff265570",
+      "source_fix_commit": "5f3f8786c796cd432fe6bcb6966a810daea89203"
+    },
+    "E3": {
+      "focused_test_file": "test/plugin/updateLocale.test.js",
+      "kind": "git_test_patch",
+      "path": "hidden_gates/e3-hidden-test.patch",
+      "sha256": "3de1aba797c8bcaaca4977c087c4f23bc979acb09f1652c7a41232148b1ff9cc",
+      "source_fix_commit": "99691c5f3bd1371d3b763d5f9dfaed9a1945a477"
+    },
+    "E4": {
+      "focused_test_file": "test/plugin/duration.test.js",
+      "kind": "git_test_patch",
+      "path": "hidden_gates/e4-hidden-test.patch",
+      "sha256": "c8eefef25a1081b1a4ad33b554a88c5cbc6da83ef68bbb7e314646a098670172",
+      "source_fix_commit": "3b1060f92183ab3a3c49289c2d87fbdd34c1eacc"
+    },
+    "E5": {
+      "focused_test_file": "test/plugin/customParseFormat.test.js",
+      "kind": "git_test_patch",
+      "path": "hidden_gates/e5-hidden-test.patch",
+      "sha256": "9f18c3349ca863ff2d078ea7d819284b63efbe1b4148479bc858b8f20175413d",
+      "source_fix_commit": "8ca74f178eff4bb4eb686676cf35fe7edb815536"
+    },
+    "J1": {
+      "kind": "node_assertion",
+      "note": "The frozen J1 hidden assertion and bound novel probe currently exercise the same semantic assertion; this duplication must not be described as two independent probes.",
+      "path": "hidden_gates/j1-hidden-assertion.cjs",
+      "sha256": "3716cd30232867b39e13d7bd357f2036e64c4cfceaf2b8ad7c9cec734c4adf96"
+    }
+  },
+  "interruption_policy": {
+    "completed_cell_reuse": "allowed only when classification is a frozen terminal label",
+    "model_output_reuse": false,
+    "resume_behavior": "reuse only a terminal result.json; otherwise delete the incomplete cell directory and restart from a fresh local clone",
+    "signal_behavior": "record cell_interrupted, revoke lease, erase physical slot through AXIOM release, stop pool and model"
+  },
+  "interruption_policy_sha256": "81658aff1f45b9bc145c2e08eb01a8d81d21a89e4252a4f220628094701b6795",
+  "llama_server": {
+    "bound_path": "/opt/homebrew/bin/llama-server",
+    "required_sha256": "f28cc370f52e19701bae36135bb466998363f8464621552e5850ad1b467d353b",
+    "status": "path and executable bytes verified"
+  },
+  "output_schema": {
+    "append_only_events": [
+      "cell_started",
+      "cell_completed",
+      "cell_failed",
+      "cell_interrupted",
+      "lease_release_failed"
+    ],
+    "cell_result_required": [
+      "schema_version",
+      "sequence",
+      "cell_id",
+      "task",
+      "model",
+      "classification",
+      "gates",
+      "diff_sha256",
+      "finish_reason",
+      "usage",
+      "request_seed",
+      "physical_slot_id",
+      "hosted_fallback"
+    ],
+    "terminal_labels": [
+      "semantic_pass",
+      "test_shaped_fix",
+      "bad_fix_gate_red",
+      "not_a_patch",
+      "malformed_output",
+      "length_death",
+      "endpoint_failure",
+      "environment_gate_unavailable"
+    ]
+  },
+  "output_schema_sha256": "3f9d8bbcafaf5d579a5f5b20a855aa241eb63b426c2675e0200af0efea96045e",
+  "public_ballot_builder": {
+    "path": "scripts/build_model_tier_sweep_ballot.py",
+    "policy": "refuse unless exactly 18 results form six bugs with three anonymous candidates each; emit identities only to a separate private reveal file",
+    "sha256": "03048b6393ea5031b8f016dc72779d66f61f1a0bd0b7f2c78137108fe46a93d6"
+  },
+  "repositories": {
+    "<workspace>/axiom-stranger-a-json5": {
+      "commit_present": true,
+      "node_modules_present": true,
+      "package_json_sha256": "1927c4592e3811cf9b8c86e568df1c41a373b628b4b322f88872395ef87e2ba5",
+      "package_lock_sha256": "31b411696d95c57aa97962bde511bb9f48fd72ffe3fdfae5c5b1a6e872fdeb05",
+      "required_commit": "b935d4a280eafa8835e6182551b63809e61243b0"
+    },
+    "<workspace>/exam-repos/dayjs-e1": {
+      "commit_present": true,
+      "node_modules_present": true,
+      "package_json_sha256": "9ed6e5f7fd04778d669b87aa2195b5c3d012055571599a4c8014d672d24db751",
+      "package_lock_sha256": "c68f1e093a72eecf1b9e9f8340b4e8865d0d22b5be31beeafd33910e80b165aa",
+      "required_commit": "f0a0b546b074b3b511c2319a1ce83d412894b91f"
+    },
+    "<workspace>/exam-repos/dayjs-e2": {
+      "commit_present": true,
+      "node_modules_present": true,
+      "package_json_sha256": "9ed6e5f7fd04778d669b87aa2195b5c3d012055571599a4c8014d672d24db751",
+      "package_lock_sha256": "c68f1e093a72eecf1b9e9f8340b4e8865d0d22b5be31beeafd33910e80b165aa",
+      "required_commit": "8c7de64276ad4b1f0fb792d8b7a24eabd6de199c"
+    },
+    "<workspace>/exam-repos/dayjs-e3": {
+      "commit_present": true,
+      "node_modules_present": true,
+      "package_json_sha256": "9e492ed7fdc7be4298cf302401992d331cf0a9766396fcfdef1eb8cf4f93a47b",
+      "package_lock_sha256": "1783e00988501abda97d21864457e420d876053beb2cb2335cdfa96806c636cd",
+      "required_commit": "9d2b6a1ec744ad5db13afd4d701f93349135dfec"
+    },
+    "<workspace>/exam-repos/dayjs-e4": {
+      "commit_present": true,
+      "node_modules_present": true,
+      "package_json_sha256": "9ed6e5f7fd04778d669b87aa2195b5c3d012055571599a4c8014d672d24db751",
+      "package_lock_sha256": "c68f1e093a72eecf1b9e9f8340b4e8865d0d22b5be31beeafd33910e80b165aa",
+      "required_commit": "3c2c6ee4db00bbb43a7a3bb0b56bc0d0f03daddc"
+    },
+    "<workspace>/exam-repos/dayjs-e5": {
+      "commit_present": true,
+      "node_modules_present": true,
+      "package_json_sha256": "9ed6e5f7fd04778d669b87aa2195b5c3d012055571599a4c8014d672d24db751",
+      "package_lock_sha256": "c68f1e093a72eecf1b9e9f8340b4e8865d0d22b5be31beeafd33910e80b165aa",
+      "required_commit": "0898d9f63a82e233d63401d2dcf688bdb2b54e57"
+    }
+  },
+  "runner": {
+    "default_mode": "preflight_no_inference",
+    "execute_guard": "SEALED prereg + matching seal receipt + green hash preflight + bound llama-server hash",
+    "path": "scripts/run_local_model_tier_sweep.py",
+    "sha256": "a613661cffd061f8f4e6307a3130ff9e7b361154d8dfc882c0974a5f58738fd4"
+  },
+  "runtime": {
+    "node": "v25.9.0",
+    "npm": "11.12.1",
+    "platform": "macOS-27.0-arm64-arm-64bit-Mach-O",
+    "python": "3.14.6",
+    "timezone": "UTC for all gates"
+  },
+  "schema_version": 1,
+  "seed_contract_check": {
+    "path": "scripts/check_creator_seed_contract.py",
+    "sha256": "862e8181146a027f7793ea97c063a500642d67e3d2d384fcd8c94a56811757ca"
+  },
+  "status": "bound_unsealed_do_not_execute",
+  "_public_redaction": {
+    "derivative_of": "docs/preregistrations/model_tier_sweep_v1/execution_bindings_v1.json",
+    "original_sha256": "cfe9523d0043aa31ece40ee006a9e5f370cfd3b34e1699e011fd33e5880af32f",
+    "policy": "REDACTIONS.md",
+    "substitutions": [
+      "workspace_path"
+    ]
+  }
+}

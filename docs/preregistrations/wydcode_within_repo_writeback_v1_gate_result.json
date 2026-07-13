@@ -1,0 +1,24 @@
+{
+  "artifact_id": "wydcode_within_repo_writeback_v1_gate_result",
+  "date": "2026-07-10",
+  "status": "blocked_entry_gate_router_v3_failed",
+  "draft_commit": "e0e50ee",
+  "draft_markdown_sha256": "1fdb7d829e023f05125be6fb36912dfeacc7e1bb1cf622696f4f75f86e6def3b",
+  "draft_json_sha256": "96e11304142185e54c8a676f15633a16ec64e1aea77c8aed802acfc769d12c94",
+  "entry_gate": {
+    "required": "dayjs_moment_transfer_router_calibration_v3_satisfies_rule_A",
+    "observed": "calibration_failed_no_threshold_satisfies_rule_A",
+    "v3_result_artifact": "docs/stress_tests/generated/dayjs_moment_transfer_v3/calibration_result_v1.json",
+    "v3_result_receipt_sha256": "003c82cb7ebd9dfbe649b840c74d6e75e3dfe3c08e0d031636177ad58cf8bbd0",
+    "v3_ledger_sha256": "6a00c61802afb5e19ffd2569d550b1737551ff7b32078edd4448b1b770f289e7",
+    "v3_distribution_sha256": "6ff17be3a50629f5d07648d92d7f3a7b8076f4684ece1a6cdf406a367aece09f",
+    "v3_threshold_sha256": "6c9d83aaec33b5a6cb5833ed49441568a7891645cbe0ed894bec2cbaeba40141"
+  },
+  "decision": {
+    "seal_writeback_v1": false,
+    "run_writeback_v1": false,
+    "substitute_router_or_threshold": false,
+    "allowed_followup": "new_preregistration_only"
+  },
+  "note": "The frozen writeback draft is unchanged. A trace-keyed recurrence design or model-size sweep is a different experiment and may not be treated as a rescue of v1."
+}

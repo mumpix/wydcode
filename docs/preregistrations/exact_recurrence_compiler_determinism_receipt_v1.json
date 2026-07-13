@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "receipt_id": "exact_recurrence_compiler_determinism_v1",
+  "recorded_at": "2026-07-10T22:42:47-07:00",
+  "command": "python3 scripts/check_exact_recurrence_compiler.py",
+  "status": "pass",
+  "clean_runs": 3,
+  "outputs_byte_identical": true,
+  "output_sha256": "4d1b33e2559703d06d592d43f6d03feb2ab6583c8b5fd3cb07d7553692c988ab",
+  "compiler_sha256": "5ef7b96b6383b81f2749a2e1750a4f19cf36eb522fa544d767af38c23ddc7d4c",
+  "test_sha256": "85b3cc635b487ebe7d902c84b7daf6f662282d0fd47825b2d1912bb318334a92",
+  "fixture_sha256": "06bbacc50def2696486fb471200b0874ac7bb35ca0a47d5987e4c25336130f04"
+}

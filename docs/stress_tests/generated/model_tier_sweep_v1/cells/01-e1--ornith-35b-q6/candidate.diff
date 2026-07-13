@@ -1,0 +1,17 @@
+--- a/src/plugin/duration/index.js
++++ b/src/plugin/duration/index.js
+@@ -28,7 +28,7 @@
+ let $d
+ let $u
+ 
+-const wrapper = (input, instance, unit) =>
++const wrapper = (input, instance, locale) =>
+   new Duration(input, unit, instance.$l) // eslint-disable-line no-use-before-define
+ 
+ const prettyUnit = unit => `${$u.p(unit)}s`
+@@ -293,4 +293,4 @@
+ 
+     return oldSubtract.bind(this)(value, unit)
+   }
+-}
++}

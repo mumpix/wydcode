@@ -1,0 +1,10 @@
+{
+  "receipt_type": "public_redaction_provenance",
+  "derivative_of": "docs/stress_tests/generated/model_tier_sweep_v1/cells/14-e5--gemma4-coding-12b-q4/wydcode-events.jsonl",
+  "original_sha256": "426cb02a7f9f755f1621fa94057f12fae08a061e52fd3ba1912f8f39afa6cf16",
+  "policy": "REDACTIONS.md",
+  "substitutions": [
+    "canonical_builder_path",
+    "model_directory"
+  ]
+}

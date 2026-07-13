@@ -64,6 +64,8 @@ def append_jsonl(path: Path, row: dict[str, Any]) -> None:
 
 
 def read_chat(path: Path, limit: int = 10) -> list[dict[str, Any]]:
+    if limit <= 0:
+        return []
     if not path.exists():
         return []
     rows: list[dict[str, Any]] = []

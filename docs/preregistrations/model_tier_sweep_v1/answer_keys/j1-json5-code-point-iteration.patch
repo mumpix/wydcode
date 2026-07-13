@@ -1,0 +1,15 @@
+diff --git a/lib/stringify.js b/lib/stringify.js
+index ea60e27..c53db78 100644
+--- a/lib/stringify.js
++++ b/lib/stringify.js
+@@ -215,8 +215,8 @@ module.exports = function stringify (value, replacer, space) {
+             return quoteString(key, true)
+         }
+ 
+-        for (let i = firstChar.length; i < key.length; i++) {
+-            if (!util.isIdContinueChar(String.fromCodePoint(key.codePointAt(i)))) {
++        for (const char of key.slice(firstChar.length)) {
++            if (!util.isIdContinueChar(char)) {
+                 return quoteString(key, true)
+             }
+         }
