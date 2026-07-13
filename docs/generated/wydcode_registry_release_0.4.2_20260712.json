@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "receipt_type": "wydcode_registry_and_public_source_release",
+  "date_local": "2026-07-12",
+  "status": "published_and_verified",
+  "package": {
+    "name": "wydcode",
+    "version": "0.4.2",
+    "npm_dist_tag": "latest",
+    "npm_shasum": "e169b3d5ee4e0faacfa51403ee7825c7f8470e5e",
+    "npm_integrity": "sha512-LKnoRv/W19TpO46rfestfBBktozXSz3xry0W+F2KqoQjShv1B/navxnvnZYTViztfFlYLIp5nMOT7NZdxExZzQ==",
+    "sha256": "bc4446811c93f886a9ca3fd63ea4daa3ef63b8f01d909aade9f665775490b84b",
+    "files": 41,
+    "size_bytes": 94652,
+    "license": "BUSL-1.1"
+  },
+  "canonical_source": {
+    "tag": "v0.4.2",
+    "tag_commit": "7a5c4922ae83877eaca53cf84a608e12b83f3e7d",
+    "source_status": "clean",
+    "tag_rebuild_sha256": "bc4446811c93f886a9ca3fd63ea4daa3ef63b8f01d909aade9f665775490b84b",
+    "candidate_and_tag_build_byte_equal": true,
+    "registry_and_tag_build_byte_equal": true
+  },
+  "public_source": {
+    "repository": "https://github.com/mumpix/wydcode",
+    "snapshot_source_commit": "7a5c4922ae83877eaca53cf84a608e12b83f3e7d",
+    "redacted_files": 110,
+    "tracked_files": 418,
+    "audit_findings": 0,
+    "tests": "28 passed",
+    "pull_request": "https://github.com/mumpix/wydcode/pull/2",
+    "required_check": "audit",
+    "required_check_conclusion": "SUCCESS",
+    "required_check_url": "https://github.com/mumpix/wydcode/actions/runs/29216822623/job/86714232654",
+    "merge_commit": "019830326175162a286c06543843234ca680f8a9",
+    "public_tag": "v0.4.2",
+    "public_tag_commit": "019830326175162a286c06543843234ca680f8a9",
+    "release_url": "https://github.com/mumpix/wydcode/releases/tag/v0.4.2",
+    "asset_url": "https://github.com/mumpix/wydcode/releases/download/v0.4.2/wydcode-0.4.2.tgz",
+    "asset_digest": "sha256:bc4446811c93f886a9ca3fd63ea4daa3ef63b8f01d909aade9f665775490b84b"
+  },
+  "authentication_boundaries": {
+    "npm": "browser authorization completed by the operator; no credential entered into chat",
+    "github": "device authorization completed by the operator after the prior token expired; existing SSH key was not modified on the successful flow"
+  },
+  "release_contents": [
+    "fail-closed anchored-edit output contract for large single-file targets",
+    "validated non-positive read_chat limit fix",
+    "portable packaged HumanEval example without builder-specific paths",
+    "append-only sanitized evidence snapshot"
+  ],
+  "evidence_boundary": [
+    "The same 1110-line regression target improved from an 8192-token length death to one 680-token anchored edit with full-suite and held-out gates green.",
+    "Two retrieval-ready probationary genes exist.",
+    "No retrieval has fired and no reuse or capability lift is claimed."
+  ]
+}

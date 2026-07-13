@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "receipt_type": "wydcode_release_candidate",
+  "date_local": "2026-07-12",
+  "status": "prepared_not_published",
+  "supersedes": "docs/generated/wydcode_0.4.2_release_candidate_20260712.json",
+  "supersession_reason": "The first candidate omitted the independently validated read_chat boundary fix and initially exposed builder paths in a packaged example.",
+  "package": {
+    "name": "wydcode",
+    "version": "0.4.2",
+    "source_commit": "7a5c4922ae83877eaca53cf84a608e12b83f3e7d",
+    "source_status": "clean",
+    "tarball": "dist/wydcode-package-0.4.2/wydcode-0.4.2.tgz",
+    "sha256": "bc4446811c93f886a9ca3fd63ea4daa3ef63b8f01d909aade9f665775490b84b",
+    "npm_shasum": "e169b3d5ee4e0faacfa51403ee7825c7f8470e5e",
+    "files": 41,
+    "packed_size_kb": 94.7,
+    "unpacked_size_kb": 412.5,
+    "license": "BUSL-1.1"
+  },
+  "included_changes": [
+    {
+      "commit": "3c1b5e3b3e4148ff56af59f66c2228b6ae850460",
+      "description": "Fail-closed anchored-edit output contract for large single-file targets."
+    },
+    {
+      "commit": "da9e04788b53fd85094b8d48611661793e8617f2",
+      "description": "Portable packaged HumanEval example without builder-specific paths."
+    },
+    {
+      "commit": "7a5c4922ae83877eaca53cf84a608e12b83f3e7d",
+      "description": "Validated non-positive read_chat limit fix and permanent regression test."
+    }
+  ],
+  "verification": {
+    "unittest_suite": "28 passed",
+    "heldout_read_chat_probe": "passed",
+    "package_install_with_mumpix_1_1_3": "passed",
+    "node_wrapper_help_smoke": "passed",
+    "sensitive_or_builder_path_hits_in_tarball": 0,
+    "provenance_commit_matches": true,
+    "provenance_status_clean": true,
+    "live_ornith_regression": "same 1110-line target changed from 8192-token length death to one 680-token anchored edit with full-suite and held-out gates green"
+  },
+  "publication_boundary": [
+    "No npm publish was attempted.",
+    "No Git tag or GitHub release was created.",
+    "Only this v2 SHA-256 identifies the current 0.4.2 candidate.",
+    "Public source must be regenerated through the sanitized snapshot path rather than pushing the private canonical history."
+  ]
+}

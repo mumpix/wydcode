@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "receipt_type": "anchored_edit_schema_constraint_and_third_gene",
+  "date_local": "2026-07-12",
+  "classification": "output_contract_hardened_validated_seed_acquired_no_retrieval_or_reuse",
+  "implementation": {
+    "commit": "a52b861",
+    "wire_transport": "llama_cpp_response_format_json_object_schema",
+    "thinking_disabled_for_schema": true,
+    "schema_binds": [
+      "declared paths",
+      "one to sixteen edits",
+      "path, before, and after strings",
+      "no additional object properties"
+    ],
+    "llama_cpp_documentation": "https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md"
+  },
+  "regression_origin": {
+    "failed_job": "third-behavior-gene-mint-v1",
+    "failed_trace_event": "trace-00000022",
+    "failure_class": "creator_output_malformed",
+    "detail": "The unconstrained model described the correct guard but closed the before string with an array bracket, preventing anchored-edit materialization."
+  },
+  "transport_verification": {
+    "mocked_request_test": "passed",
+    "live_small_schema_smoke": "valid JSON parsed and materialized without repair",
+    "exact_failed_prompt_replay": {
+      "input_prompt_tokens": 13505,
+      "completion_tokens": 273,
+      "finish_reason": "stop",
+      "parser_repair": null,
+      "result_sha256": "b8e7f513ce10ad82c58061a76f7e34b2fd8ebec1f92769219be784ed1ed5bfe2",
+      "overlay_suite": "28 passed",
+      "overlay_probe": "passed"
+    },
+    "important_wire_finding": "This llama.cpp build accepted type=json_schema with a direct schema but did not enforce it. The documented type=json_object plus schema form enforced the grammar and was therefore bound as the runtime transport."
+  },
+  "governed_run": {
+    "job_id": "anchored-schema-regression-v2",
+    "target_baseline": "7a5c4922ae83877eaca53cf84a608e12b83f3e7d",
+    "target_path": "socra_harness/tui/app.py",
+    "target_symbol": "read_chat",
+    "config_sha256": "62a625e3c2dda59577655228858faf81162c4bd35b85c2be1affc84d4d66efe7",
+    "events_sha256": "931d4396cfd2d98562fa4c93baf5469e5306411de44266a09fcbfdea8e272f35",
+    "creator_response_sha256": "a9655fa6c5ec383f0541a597d825aa13699e13bdb6712be29df8372719cf0504",
+    "anchored_edits_sha256": "e579f3a49970053f4bafab8803c344338f51007ab1f50842103d1110f28a078f",
+    "schema_sha256": "7f7e0272898e6dfb4af58926a66a7ef831688a1a3cfbd892a72e05722faf8752",
+    "retrieval_status": "exact_recurrence_miss",
+    "retrieval_fired": false,
+    "finish_reason": "stop",
+    "prompt_tokens": 13507,
+    "completion_tokens": 279,
+    "total_tokens": 13786,
+    "reasoning_chars": 0,
+    "parser_repair_applied": false,
+    "edit_count": 1,
+    "changed_lines": 2
+  },
+  "gates": {
+    "baseline_suite": "28 passed",
+    "baseline_probe": "failed as required with AttributeError",
+    "staged_full_suite": "28 passed",
+    "staged_heldout_probe": "passed",
+    "human_review": "accepted minimal non-dict record guard",
+    "promotion_preflight": "passed",
+    "promoted_full_suite": "28 passed",
+    "promoted_heldout_probe": "passed",
+    "hidden_feedback_used": false
+  },
+  "promotion": {
+    "isolated_checkout_only": true,
+    "bundle_sha256": "568124a28b8861bae06a3e7adb7823d612637e933daa25aaf7b070d679730831",
+    "apply_receipt_sha256": "9ce2e6e21d9de26fe25ce854cfe2f102dbe5084eca1d209c4013035c753ad195",
+    "authorization_sha256": "ff5b5dd21fb170523513004e02c376737d8a10186a115f9a1a325e7de53e87eb",
+    "heldout_evidence_sha256": "6b7b3a5fe93e8aa9544ec395bacbc3aedb9e18743eef43c73e8d1f91cbe221d6",
+    "behavior_card_sha256": "9e8e9a26971c62858d50abf6ff699b1d13dfa2491162331f5dc4a6cf90784194",
+    "dry_run_diff_sha256": "56ab8d359f0f2e5cf8bd2f2c22cb53fee716ad1de6d05703ab437ec24053d657",
+    "central_event_id": "trace-00000023",
+    "central_event_sha256": "4770f94211721f42df632af51014434563143c2873e352b727858f0ebcf5b801",
+    "gene_id": "project-fix::352039e86ab8c29f57f635fd499d0e226f13541a9d811e95e7de83c56dea7638::698944ec22a730ee2af8f0dc6504e16d7453b81cb0ec0d612495d3cae92b3c64::v1",
+    "gene_state": "probationary",
+    "validated_reuse_count": 0,
+    "requires_n_star": 3
+  },
+  "corpus_after": {
+    "event_count": 23,
+    "validated_promotions": 7,
+    "rejected_attempts": 16,
+    "retrieval_ready_genes": 3,
+    "retrieval_backed_promotions": 0,
+    "indexed_event_count": 23,
+    "pending_index_count": 0,
+    "index_complete": true,
+    "chain_head_sha256": "4770f94211721f42df632af51014434563143c2873e352b727858f0ebcf5b801",
+    "ledger_sha256": "0028805bb9c7045d18bc1d7cc67f754659581c8082465fac1c16d3d705faad47",
+    "mumpix_indexed_receipts_sha256": "d9b513a300273b3e0888da72f7d4c9a8212331d99219e71e9c30b7c2ea570c1b"
+  },
+  "slot_cleanup": {
+    "released": true,
+    "kv_zeroed": true,
+    "n_erased": 13785,
+    "pool_wal_sha256": "7ee64c815af4649627e158e908c2e56fdd7a7e61e6ced493f1f50fec66c38109",
+    "pool_stopped": true,
+    "model_server_stopped": true,
+    "listening_ports_after_cleanup": []
+  },
+  "excluded_execution": {
+    "job_id": "anchored-schema-regression-v1",
+    "reason": "Python module path precedence loaded the target checkout's old v0.4.2 implementation instead of commit a52b861.",
+    "treatment": "Unapproved, unpromoted, unexported, and excluded from schema-hardening evidence."
+  },
+  "evidence_boundary": [
+    "Grammar-constrained anchored edits are verified against the real llama.cpp server, not only a mocked request.",
+    "The previously malformed semantic solution became a valid minimal patch and minted the third probationary gene.",
+    "Exact retrieval missed; no prior behavior was injected.",
+    "Three genes are retrieval-ready, but no real recurrence has fired and no reuse or capability lift has been observed."
+  ]
+}

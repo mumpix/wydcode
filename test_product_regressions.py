@@ -12,7 +12,9 @@ from socra_harness.events import read_events as read_simple_events
 from socra_harness.init import detect_test_command
 from socra_harness.job.events import JobEventLog, read_events
 from socra_harness.job.manager import (
+    anchored_edit_response_schema,
     build_creator_messages,
+    call_creator_model,
     classify_gate_process,
     job_reject_promotion_main,
     job_review_promotion_main,
@@ -23,6 +25,7 @@ from socra_harness.job.manager import (
     select_creator_output_contract,
     sha256_file,
 )
+from socra_harness.recurrence import sha256_json as recurrence_sha256_json
 from socra_harness.tui.app import read_chat
 
 
@@ -39,6 +42,21 @@ class ProductRegressionTests(unittest.TestCase):
             self.assertEqual([], read_chat(path, limit=-1))
             self.assertEqual([], read_chat(path, limit=0))
             self.assertEqual([{"role": "assistant", "content": "second"}], read_chat(path, limit=1))
+
+    def test_chat_reader_ignores_valid_non_object_json_rows(self) -> None:
+        with tempfile.TemporaryDirectory() as raw:
+            path = Path(raw) / "chat.jsonl"
+            path.write_text(
+                '[]\n'
+                '"scalar"\n'
+                '7\n'
+                'true\n'
+                'null\n'
+                '{"role":"user","content":"kept"}\n',
+                encoding="utf-8",
+            )
+
+            self.assertEqual([{"role": "user", "content": "kept"}], read_chat(path))
 
     def test_large_single_file_uses_anchored_edit_contract(self) -> None:
         task = {"id": "task-002", "description": "Fix boundary", "declared_files": ["src/large.py"]}
@@ -86,6 +104,55 @@ class ProductRegressionTests(unittest.TestCase):
 
         with self.assertRaisesRegex(ValueError, "matched 2 times"):
             materialize_anchored_edits(payload, context, {"src/state.py"})
+
+    def test_anchored_edit_schema_binds_shape_and_declared_paths(self) -> None:
+        schema = anchored_edit_response_schema({"src/state.py"}, max_edits=3)
+
+        self.assertEqual(["src/state.py"], schema["properties"]["edits"]["items"]["properties"]["path"]["enum"])
+        self.assertEqual(1, schema["properties"]["edits"]["minItems"])
+        self.assertEqual(3, schema["properties"]["edits"]["maxItems"])
+        self.assertFalse(schema["additionalProperties"])
+        self.assertFalse(schema["properties"]["edits"]["items"]["additionalProperties"])
+
+    def test_creator_call_sends_schema_constraint_and_disables_thinking(self) -> None:
+        captured: list[dict[str, object]] = []
+
+        class Response:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *_args):
+                return False
+
+            def read(self) -> bytes:
+                return json.dumps(
+                    {
+                        "model": "fixture",
+                        "choices": [{"message": {"content": '{"edits":[]}'}, "finish_reason": "stop"}],
+                        "usage": {},
+                    }
+                ).encode()
+
+        def fake_urlopen(request, timeout):
+            captured.append(json.loads(request.data.decode()))
+            return Response()
+
+        schema = anchored_edit_response_schema({"src/state.py"})
+        with patch("urllib.request.urlopen", fake_urlopen):
+            result = call_creator_model(
+                {"endpoint": "http://fixture/v1"},
+                [{"role": "user", "content": "fix it"}],
+                response_schema=schema,
+            )
+
+        self.assertEqual({"type": "json_object", "schema": schema}, captured[0]["response_format"])
+        self.assertEqual({"enable_thinking": False}, captured[0]["chat_template_kwargs"])
+        self.assertEqual("json_schema", result["structured_output_mode"])
+        self.assertEqual(
+            "llama_cpp_response_format_json_object_schema", result["structured_output_transport"]
+        )
+        self.assertTrue(result["thinking_disabled_for_schema"])
+        self.assertEqual(recurrence_sha256_json(schema), result["structured_output_schema_sha256"])
 
     def test_simple_event_reader_zero_limit_returns_no_events(self) -> None:
         with tempfile.TemporaryDirectory() as raw:

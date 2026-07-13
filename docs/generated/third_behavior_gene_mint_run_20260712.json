@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "receipt_type": "third_exact_recurrence_behavior_gene_mint",
+  "date_local": "2026-07-12",
+  "classification": "output_contract_failure_gate_red_no_gene",
+  "preregistration": {
+    "seal_commit": "b338729",
+    "path": "docs/preregistrations/third_behavior_gene_mint_valid_json_shape_v1.md",
+    "baseline_commit": "7a5c4922ae83877eaca53cf84a608e12b83f3e7d",
+    "probe_sha256": "280cedbed1828ea38c3d9ead4660b305d32f7917f2fe1809fae0b81c6caa68e6",
+    "recurrence_card_sha256": "6d61270427879116a43ebd1ddae5f3bd483e18e9e6d8b812d298498a1ec9bd46",
+    "recurrence_key_sha256": "698944ec22a730ee2af8f0dc6504e16d7453b81cb0ec0d612495d3cae92b3c64",
+    "behavior_card_sha256": "9e8e9a26971c62858d50abf6ff699b1d13dfa2491162331f5dc4a6cf90784194"
+  },
+  "target": {
+    "repository": "github.com/mumpix/wydcode",
+    "path": "socra_harness/tui/app.py",
+    "symbol": "read_chat",
+    "bug": "valid non-object JSONL records caused AttributeError before role filtering",
+    "source_lines": 1112,
+    "source_bytes": 44873,
+    "isolated_checkout": true,
+    "canonical_source_tree_promoted": false
+  },
+  "baseline": {
+    "full_suite": "28 passed",
+    "heldout_probe": "failed as required with AttributeError on a decoded JSON array",
+    "tracked_tree_clean": true
+  },
+  "runtime": {
+    "package": "wydcode@0.4.2 tagged tarball",
+    "config_sha256": "1ca3820178672c738fe14a5124b5fbf730b67e8b94db0ef6ba5c889579aee3ed",
+    "job_sha256": "ce264627383d8e7c3c577cdb6dd32ec2b5e05e9b0621acdcbd5e4c98b117205f",
+    "plan_sha256": "2251ca5e291e1034541951a957b07cf1ff02542e91d7d5aa17f5ba34abe1422a",
+    "model": "ornith-1.0-35b-Q6_K.gguf",
+    "hosted_fallback": false,
+    "context_tokens": 32768,
+    "reserved_output_tokens": 8192,
+    "physical_slot_id": 0,
+    "lease_ref": "5d01cf1dbb1cfafa"
+  },
+  "retrieval": {
+    "mode": "exact",
+    "status": "exact_recurrence_miss",
+    "considered": true,
+    "fired": false,
+    "match_count": 0,
+    "injected_tokens": 0,
+    "existing_gene_count": 2
+  },
+  "generation": {
+    "attempts": 1,
+    "output_contract": "anchored_edits",
+    "contract_reason": "replacement_estimate_exceeds_output_headroom",
+    "estimated_full_replacement_tokens": 11219,
+    "finish_reason": "stop",
+    "prompt_tokens": 13503,
+    "completion_tokens": 515,
+    "total_tokens": 14018,
+    "creator_call_ms": 29781,
+    "content_chars": 537,
+    "reasoning_chars": 1389,
+    "content_sha256": "92ced32498a102543237b3577ac56d52ca8270d4ceb8c15ff4612389d2a29cdb",
+    "creator_response_sha256": "afc950f72c4a2feac69e5d40c669121438912ac8fe0f421b82f56d5412671ef1",
+    "events_sha256": "2412002ebda3578f4b253b76b86e0f781564e560bdd44901f17557957a0259a2"
+  },
+  "gates": {
+    "creator_contract": "failed closed before patch materialization",
+    "failure": "creator_output_malformed: Expecting ',' delimiter at line 1 column 157",
+    "full_suite_after_generation": "not run because no patch could be materialized",
+    "staged_heldout_probe": "not run because no staged overlay existed",
+    "human_review": "not available because the task never reached passed state",
+    "approved": false,
+    "promoted": false,
+    "real_tree_modified": false
+  },
+  "model_output_finding": {
+    "semantic_intent_appears_minimal_and_correct": true,
+    "proposed_behavior": "require the decoded row to be a dict before role lookup",
+    "machine_contract_valid": false,
+    "detail": "The response used 515 completion tokens and described the expected one-line guard, but closed the before string with an array bracket. The invalid anchored-edit JSON could not be materialized, so semantic correctness was not scored."
+  },
+  "trace_after": {
+    "event_count": 22,
+    "validated_promotions": 6,
+    "rejected_attempts": 16,
+    "retrieval_ready_genes": 2,
+    "retrieval_backed_promotions": 0,
+    "indexed_event_count": 22,
+    "pending_index_count": 0,
+    "index_complete": true,
+    "central_event_id": "trace-00000022",
+    "chain_head_sha256": "24c85d6cf6701d6a6b3f2cacea2dfbaf9b90031419e1e22e2609a7d2168e27e5",
+    "ledger_sha256": "651133ade3d44b58eee227412df7b1cc3d163ca3ea7b7d99a8d3dd8715ab64c0",
+    "mumpix_indexed_receipts_sha256": "8713ed5c727e21d5b7a79a96e5001f0c8f92226eb416fb551ebf75c8972bfdb0"
+  },
+  "slot_cleanup": {
+    "released": true,
+    "kv_zeroed": true,
+    "n_erased": 14017,
+    "pool_wal_sha256": "3d69f3f45ea48ab6029044aff2a0be4b3ce3f29de18f22d40d1f2705131179a5",
+    "pool_stopped": true,
+    "model_server_stopped": true,
+    "listening_ports_after_cleanup": []
+  },
+  "evidence_boundary": [
+    "Exact retrieval correctly abstained; no behavior was injected.",
+    "No patch was materialized, gated, reviewed, approved, or promoted.",
+    "The semantic intent looked correct in prose, but this run cannot count as a semantic pass because the machine output contract was malformed.",
+    "No gene was minted and no retrieval, reuse, or capability lift was observed.",
+    "The corpus remains at two probationary retrieval-ready genes and zero fires."
+  ]
+}
