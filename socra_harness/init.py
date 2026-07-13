@@ -83,7 +83,8 @@ def detect_test_command(project: Path, package_manager: str | None) -> list[str]
     package = load_package_json(project)
     scripts = package.get("scripts") if isinstance(package.get("scripts"), dict) else {}
     if package_manager and isinstance(scripts, dict):
-        for script in ["test", "check", "build"]:
+        # Prefer explicitly finite CI/run scripts over watch-oriented defaults.
+        for script in ["test:run", "test:ci", "ci:test", "test", "check", "build"]:
             value = scripts.get(script)
             if isinstance(value, str) and value.strip():
                 return package_command(package_manager, script)
@@ -167,6 +168,12 @@ def build_config(args: argparse.Namespace, project: Path, repo_root: Path) -> di
             "source_writes_require_promote": True,
             "review_and_approval_are_separate_steps": True,
             "approval_is_hash_bound": True,
+        },
+        "traces": {
+            "cross_project": True,
+            "home": "~/.wydcode/traces",
+            "source_of_truth": "hash_chained_jsonl",
+            "mumpix_index": True,
         },
     }
 

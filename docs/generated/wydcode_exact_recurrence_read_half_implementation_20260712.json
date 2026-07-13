@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "receipt_scope": "exact_recurrence_read_half_implementation",
+  "timestamp_utc": "2026-07-12T22:58:00Z",
+  "implementation_commit": "df89d446d6305dcf1762e8c775e90efea601740b",
+  "status": "implemented_unexercised_no_eligible_genes",
+  "frozen_inputs": {
+    "compiler_sha256": "5ef7b96b6383b81f2749a2e1750a4f19cf36eb522fa544d767af38c23ddc7d4c",
+    "normalization_grammar_sha256": "e036b949e1a4eccf6ff7b13bff8721621c6aa2ef5af4e8f2c78d79cd8d6af409"
+  },
+  "runtime_hashes": {
+    "socra_harness/recurrence.py": "206f12e77761ac1fa126bf2496557d4a15b9c3aa7809ce3f7d7238e67a07f90a",
+    "socra_harness/central_traces.py": "197782c8348359753a66bbdb6edb2fc62da322b45dde3b39e0212f7a2ed7b8fa",
+    "socra_harness/job/manager.py": "3ca1df09efc6e4655b9ba23b0d4198cec803398dc3b40f56aeda79a26a92de6e"
+  },
+  "implemented_contract": {
+    "matching": "complete frozen recurrence tuple exact equality",
+    "forbidden_routing": [
+      "model relevance scoring",
+      "embedding similarity",
+      "nearest-neighbor lookup",
+      "threshold routing",
+      "approximate fallback"
+    ],
+    "abstentions": [
+      "missing or invalid recurrence card",
+      "project mismatch",
+      "zero exact matches",
+      "multiple exact matches",
+      "exact task replay",
+      "invalid or privacy-unsafe stored gene",
+      "insufficient context budget after output reservation"
+    ],
+    "gene_admission": [
+      "focused task gate passed",
+      "full-suite milestone passed after the task gate",
+      "held-out evidence passed with hidden feedback disabled",
+      "reviewer-authored behavior contains no patch-shaped content",
+      "behavior is bound to the authorized bundle hash",
+      "repository identity and complete recurrence key agree"
+    ],
+    "injection": "PREFER behavior only; no source or patch; fixed input budget; output cap unchanged",
+    "events": [
+      "retrieval_considered",
+      "retrieval_fired",
+      "retrieval_backed_promotion"
+    ],
+    "paired_control": "same frozen task in an isolated checkout with --retrieval disabled"
+  },
+  "verification": {
+    "unit_and_integration_tests": "20/20 passed",
+    "runtime_compiler_matches_frozen_compiler": true,
+    "hash_chained_exact_lookup": "passed",
+    "match_miss_collision_replay_tests": "passed",
+    "behavior_and_evidence_validation": "passed",
+    "plan_hash_binds_recurrence_and_control_mode": true,
+    "plan_only_cli_smoke": "passed",
+    "clean_candidate_package_version": "0.4.0",
+    "clean_candidate_package_sha256": "abc675137b09145ec8c7d4c20bbff38ad034c197b2087ffac341e4c6c83af7c7",
+    "clean_candidate_package_files": 41,
+    "cache_or_bytecode_files_packed": 0,
+    "candidate_published": false
+  },
+  "live_ledger_boundary": {
+    "events": 15,
+    "validated_promotions": 4,
+    "rejected_attempts": 11,
+    "retrieval_ready_genes": 0,
+    "retrieval_backed_promotions": 0,
+    "preexisting_traces_backfilled": false
+  },
+  "claim_boundary": {
+    "retrieval_runtime_implemented": true,
+    "real_retrieval_fired": false,
+    "validated_reuse_demonstrated": false,
+    "paired_capability_lift_demonstrated": false,
+    "model_calls_made_for_this_receipt": 0
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "card_id": "math-add-terminal-assertion-v1",
+  "repository_identity": "github.com/mumpix/wydcode",
+  "owning_path": "src/math.js",
+  "owning_symbol_or_api": "add",
+  "invariant": {
+    "error_or_assertion_class": "AssertionError",
+    "operation": "add two numeric operands",
+    "expected_relation": "result equals the arithmetic sum"
+  }
+}

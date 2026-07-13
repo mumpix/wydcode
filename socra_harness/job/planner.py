@@ -11,16 +11,19 @@ from .events import JobEvent
 def canonical_task_hash(tasks: list[dict[str, Any]]) -> str:
     immutable_tasks = []
     for task in tasks:
-        immutable_tasks.append(
-            {
-                "id": task.get("id"),
-                "description": task.get("description"),
-                "acceptance": task.get("acceptance", []),
-                "risk_tier": task.get("risk_tier"),
-                "depends_on": task.get("depends_on", []),
-                "declared_files": task.get("declared_files", []),
-            }
-        )
+        immutable = {
+            "id": task.get("id"),
+            "description": task.get("description"),
+            "acceptance": task.get("acceptance", []),
+            "risk_tier": task.get("risk_tier"),
+            "depends_on": task.get("depends_on", []),
+            "declared_files": task.get("declared_files", []),
+        }
+        if "recurrence" in task:
+            immutable["recurrence"] = task.get("recurrence")
+        if "retrieval_mode" in task:
+            immutable["retrieval_mode"] = task.get("retrieval_mode")
+        immutable_tasks.append(immutable)
     payload = json.dumps(immutable_tasks, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 

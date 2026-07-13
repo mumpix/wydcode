@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 from pathlib import Path
 
 
@@ -81,18 +82,12 @@ def render_package_json(package_dir: Path, version: str) -> None:
         "files": [
             "bin/wydcode.js",
             "SOCRA_SOURCE.md",
-            "docs",
-            "!docs/launch_post_draft_v1.md",
-            "!docs/generated/npm_package_smoke_20260709.json",
+            "examples/*.json",
             "examples/*.md",
             "examples/*.py",
             "fixtures",
-            "scripts/*.py",
-            "scripts/*.sh",
-            "!scripts/build_public_snapshot.py",
-            "!scripts/build_wydcode_package.sh",
-            "!scripts/render_wydcode_package.py",
             "socra_harness/**/*.py",
+            "socra_harness/**/*.cjs",
             "README.md",
             "SECURITY.md",
             "NOTICE",
@@ -105,6 +100,7 @@ def render_package_json(package_dir: Path, version: str) -> None:
         "homepage": "https://github.com/mumpix/wydcode",
         "bugs": {"url": "https://github.com/mumpix/wydcode/issues"},
         "publishConfig": {"access": "public"},
+        "dependencies": {"mumpix": "^1.1.3"},
     }
     (package_dir / "package.json").write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
 
@@ -114,16 +110,15 @@ def render_pyproject(path: Path, version: str) -> None:
     replacements = {
         'name = "socra-harness"': 'name = "wydcode"',
         'name = "wydcode"': 'name = "wydcode"',
-        'version = "0.1.0"': f'version = "{version}"',
-        'version = "0.3.2"': f'version = "{version}"',
-        'version = "0.3.3"': f'version = "{version}"',
-        'version = "0.3.4"': f'version = "{version}"',
         'description = "Local-first Socra harness for wrapping any GGUF with benchmark, repair, route, and terminal UI tooling."': 'description = "Local-first long-running bug fixer with hash-bound human review."',
         'license = {text = "Proprietary"}': 'license = {text = "BUSL-1.1"}',
         'license = {text = "Apache-2.0"}': 'license = {text = "BUSL-1.1"}',
     }
     for old, new in replacements.items():
         text = text.replace(old, new)
+    text, count = re.subn(r'(?m)^version = "[^"]+"$', f'version = "{version}"', text, count=1)
+    if count != 1:
+        raise ValueError(f"expected one project version in {path}, found {count}")
     if 'wydcode = "socra_harness.cli:main"' not in text:
         text = text.replace(
             'socra-harness = "socra_harness.cli:main"',
@@ -225,12 +220,16 @@ def main() -> int:
         },
     )
 
-    patch_text(
-        package_dir / "socra_harness" / "__init__.py",
-        {
-            '__version__ = "0.1.0"': f'__version__ = "{args.version}"',
-        },
+    init_path = package_dir / "socra_harness" / "__init__.py"
+    init_text, count = re.subn(
+        r'(?m)^__version__ = "[^"]+"$',
+        f'__version__ = "{args.version}"',
+        read(init_path),
+        count=1,
     )
+    if count != 1:
+        raise ValueError(f"expected one package version in {init_path}, found {count}")
+    write(init_path, init_text)
 
     return 0
 

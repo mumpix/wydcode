@@ -45,7 +45,7 @@ def patterns() -> list[tuple[str, re.Pattern[str]]]:
         ("npm_token", re.compile("npm" + r"_[A-Za-z0-9]{20,}")),
         ("pypi_token", re.compile("pypi" + r"-[A-Za-z0-9_-]{20,}")),
         ("aws_access_key", re.compile("AK" + r"IA[0-9A-Z]{16}")),
-        ("openai_style_key", re.compile("sk" + r"-[A-Za-z0-9_-]{20,}")),
+        ("openai_style_key", re.compile(r"(?<![A-Za-z0-9])sk-[A-Za-z0-9_-]{20,}")),
     ]
 
 

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "wydcode"
-version = "0.3.4"
+version = "0.4.1"
 description = "Local-first long-running bug fixer with hash-bound human review."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -19,3 +19,6 @@ socra-harness = "socra_harness.cli:main"
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["socra_harness*"]
+
+[tool.setuptools.package-data]
+socra_harness = ["*.cjs"]

@@ -12,7 +12,7 @@ tree first, then rebuild.
 USAGE
 }
 
-VERSION="0.3.4"
+VERSION="0.4.1"
 SOURCE_REF="WORKTREE"
 OUT_DIR=""
 
@@ -45,6 +45,9 @@ done
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 OUT_DIR="${OUT_DIR:-$REPO_ROOT/dist/wydcode-package}"
+if [[ "$OUT_DIR" != /* ]]; then
+  OUT_DIR="$REPO_ROOT/$OUT_DIR"
+fi
 TEMP_ROOT="${TMPDIR:-/tmp}"
 
 if [[ "$SOURCE_REF" == "WORKTREE" ]]; then
@@ -82,8 +85,10 @@ mkdir -p \
 
 cp "$SOURCE_DIR/bin/socra-harness.js" "$OUT_DIR/bin/wydcode.js"
 cp "$SOURCE_DIR/LICENSE" "$OUT_DIR/LICENSE"
+cp "$SOURCE_DIR/NOTICE" "$OUT_DIR/NOTICE"
 cp "$SOURCE_DIR/README.md" "$OUT_DIR/README.md"
 cp "$SOURCE_DIR/SECURITY.md" "$OUT_DIR/SECURITY.md"
+cp "$SOURCE_DIR/TRADEMARKS.md" "$OUT_DIR/TRADEMARKS.md"
 cp "$SOURCE_DIR/pyproject.toml" "$OUT_DIR/pyproject.toml"
 cp -R "$SOURCE_DIR/docs/." "$OUT_DIR/docs/"
 cp -R "$SOURCE_DIR/examples/." "$OUT_DIR/examples/"

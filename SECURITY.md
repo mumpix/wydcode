@@ -13,6 +13,8 @@ state directory.
 - `approve` is a separate command and is bound to the presented diff hash.
 - `promote` is the only product command that writes the real source tree.
 - Generated config disables hosted fallback by default.
+- Validated-fix traces stay local under `~/.wydcode/traces` and contain hashes
+  and metadata, not source or patch content.
 
 ## What `wydcode` Does Not Protect
 
@@ -35,6 +37,16 @@ state directory.
 ## Network And Installs
 
 Product `fix` uses the endpoint recorded in `.socra/config.json`.
+
+The cross-project trace ledger and its MumpixDB index are local files. No trace
+upload or hosted fallback occurs. Set `WYDCODE_TRACE_HOME` to move the store to
+another local volume.
+
+The hash-chained JSONL ledger is authoritative; the MumpixDB index is derived.
+Treat a nonzero `wydcode traces status` pending count as an evidence-integrity
+failure and run `wydcode traces sync --project .` before relying on retrieval.
+The CLI surfaces index failures without rolling back an already-applied,
+hash-receipted promotion.
 
 Interactive sandbox commands are separate from product promotion. If you enable
 network or install access for interactive agents, keep it inside disposable

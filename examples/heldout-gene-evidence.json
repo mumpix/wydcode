@@ -1,0 +1,6 @@
+{
+  "status": "passed",
+  "probe_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "hidden_feedback_used": false,
+  "description": "Replace probe_sha256 with the SHA-256 of the real held-out result artifact."
+}
