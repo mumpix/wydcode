@@ -961,6 +961,35 @@ def select_creator_output_contract(
     }
 
 
+def anchored_edit_response_schema(allowed: set[str], max_edits: int = MAX_ANCHORED_EDITS) -> dict[str, Any]:
+    paths = sorted(normalize_declared_path(path) for path in allowed)
+    if not paths:
+        raise ValueError("anchored edit schema requires at least one declared path")
+    return {
+        "type": "object",
+        "properties": {
+            "edits": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": max_edits,
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "path": {"type": "string", "enum": paths},
+                        "before": {"type": "string", "minLength": 1},
+                        "after": {"type": "string"},
+                    },
+                    "required": ["path", "before", "after"],
+                    "additionalProperties": False,
+                },
+            },
+            "notes": {"type": "string"},
+        },
+        "required": ["edits"],
+        "additionalProperties": False,
+    }
+
+
 def materialize_anchored_edits(
     payload: dict[str, Any], file_context: list[dict[str, Any]], allowed: set[str]
 ) -> tuple[dict[str, Any], list[dict[str, Any]]]:
@@ -1211,7 +1240,13 @@ def build_creator_messages(
     return [{"role": "system", "content": system}, {"role": "user", "content": user}]
 
 
-def call_creator_model(creator: dict[str, Any], messages: list[dict[str, str]], *, json_mode: bool = True) -> dict[str, Any]:
+def call_creator_model(
+    creator: dict[str, Any],
+    messages: list[dict[str, str]],
+    *,
+    json_mode: bool = True,
+    response_schema: dict[str, Any] | None = None,
+) -> dict[str, Any]:
     endpoint = str(creator.get("endpoint") or "http://127.0.0.1:11439/v1").rstrip("/")
     url = endpoint + "/chat/completions"
     max_tokens = int(creator.get("max_output_tokens", 4096))
@@ -1224,7 +1259,15 @@ def call_creator_model(creator: dict[str, Any], messages: list[dict[str, str]], 
     seed = creator.get("seed")
     if seed is not None:
         payload["seed"] = int(seed)
-    if json_mode:
+    if response_schema is not None:
+        # llama.cpp's enforced schema transport is json_object + schema. Its
+        # json_schema variant is accepted by some builds without constraining
+        # output, so do not use acceptance of the request as proof of grammar use.
+        payload["response_format"] = {"type": "json_object", "schema": response_schema}
+        # llama.cpp applies response grammars to the answer channel. Keeping a
+        # reasoning channel active has historically allowed unconstrained output.
+        payload["chat_template_kwargs"] = {"enable_thinking": False}
+    elif json_mode:
         payload["response_format"] = {"type": "json_object"}
     timeout_seconds = int(creator.get("timeout_seconds") or max(240, min(1800, max_tokens // 8)))
     request = urllib.request.Request(
@@ -1260,6 +1303,14 @@ def call_creator_model(creator: dict[str, Any], messages: list[dict[str, str]], 
         "request_temperature": payload["temperature"],
         "request_seed": payload.get("seed"),
         "json_mode": json_mode,
+        "structured_output_schema_sha256": (
+            recurrence_sha256_json(response_schema) if response_schema is not None else None
+        ),
+        "structured_output_mode": "json_schema" if response_schema is not None else ("json_object" if json_mode else None),
+        "structured_output_transport": (
+            "llama_cpp_response_format_json_object_schema" if response_schema is not None else None
+        ),
+        "thinking_disabled_for_schema": response_schema is not None,
         "raw": data,
     }
 
@@ -3287,8 +3338,35 @@ def job_run_next_main(args: argparse.Namespace) -> int:
                 if validated_behavior
                 else base_messages
             )
+            allowed = declared_file_set(task)
+            response_schema = (
+                anchored_edit_response_schema(allowed, int(output_contract.get("max_edits") or MAX_ANCHORED_EDITS))
+                if output_contract.get("mode") == "anchored_edits"
+                else None
+            )
+            response_schema_sha256 = recurrence_sha256_json(response_schema) if response_schema is not None else None
             request_path = artifact_dir / "creator-request.json"
-            request_path.write_text(json.dumps({"messages": messages}, indent=2) + "\n", encoding="utf-8")
+            request_path.write_text(
+                json.dumps(
+                    {
+                        "messages": messages,
+                        "structured_output": (
+                            {
+                                "mode": "json_schema",
+                                "schema": response_schema,
+                                "schema_sha256": response_schema_sha256,
+                                "transport": "llama_cpp_response_format_json_object_schema",
+                                "thinking_disabled": True,
+                            }
+                            if response_schema is not None
+                            else None
+                        ),
+                    },
+                    indent=2,
+                )
+                + "\n",
+                encoding="utf-8",
+            )
             log.append(
                 "creator_request_written",
                 {
@@ -3302,16 +3380,24 @@ def job_run_next_main(args: argparse.Namespace) -> int:
                     "retrieval_fired": bool(retrieval.get("fired")),
                     "retrieval_selection_sha256": retrieval_selection_sha256,
                     "prompt_layout": CREATOR_PROMPT_LAYOUT,
+                    "structured_output_mode": "json_schema" if response_schema is not None else None,
+                    "structured_output_schema_sha256": response_schema_sha256,
+                    "structured_output_transport": (
+                        "llama_cpp_response_format_json_object_schema" if response_schema is not None else None
+                    ),
+                    "thinking_disabled_for_schema": response_schema is not None,
                 },
             )
 
             creator_call_ms = 0
             creator_call_start = None
             try:
-                allowed = declared_file_set(task)
                 creator_call_start = time.monotonic()
                 response = call_creator_model(
-                    creator, messages, json_mode=output_contract.get("mode") == "anchored_edits" or len(allowed) != 1
+                    creator,
+                    messages,
+                    json_mode=output_contract.get("mode") == "anchored_edits" or len(allowed) != 1,
+                    response_schema=response_schema,
                 )
                 creator_call_ms = elapsed_ms(creator_call_start)
             except Exception as exc:  # noqa: BLE001 - local model failures are durable task failures.
@@ -3403,6 +3489,10 @@ def job_run_next_main(args: argparse.Namespace) -> int:
                             "request_max_tokens": response.get("request_max_tokens"),
                             "request_temperature": response.get("request_temperature"),
                             "json_mode": response.get("json_mode"),
+                            "structured_output_mode": response.get("structured_output_mode"),
+                            "structured_output_schema_sha256": response.get("structured_output_schema_sha256"),
+                            "structured_output_transport": response.get("structured_output_transport"),
+                            "thinking_disabled_for_schema": response.get("thinking_disabled_for_schema"),
                             "creator_call_ms": creator_call_ms,
                             "prompt_layout": CREATOR_PROMPT_LAYOUT,
                             "parser_repair_applied": False,
@@ -3454,6 +3544,10 @@ def job_run_next_main(args: argparse.Namespace) -> int:
                     "request_max_tokens": response.get("request_max_tokens"),
                     "request_temperature": response.get("request_temperature"),
                     "json_mode": response.get("json_mode"),
+                    "structured_output_mode": response.get("structured_output_mode"),
+                    "structured_output_schema_sha256": response.get("structured_output_schema_sha256"),
+                    "structured_output_transport": response.get("structured_output_transport"),
+                    "thinking_disabled_for_schema": response.get("thinking_disabled_for_schema"),
                     "creator_call_ms": creator_call_ms,
                     "prompt_layout": CREATOR_PROMPT_LAYOUT,
                     "parser_repair_applied": bool(parser_repair),

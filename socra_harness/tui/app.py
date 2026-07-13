@@ -74,6 +74,8 @@ def read_chat(path: Path, limit: int = 10) -> list[dict[str, Any]]:
             row = json.loads(line)
         except json.JSONDecodeError:
             continue
+        if not isinstance(row, dict):
+            continue
         if row.get("role") in {"user", "assistant", "system"}:
             rows.append(row)
     return rows[-limit:]

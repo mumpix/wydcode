@@ -1,0 +1,11 @@
+{
+  "card_id": "read-chat-valid-non-object-json-v1",
+  "repository_identity": "github.com/mumpix/wydcode",
+  "owning_path": "socra_harness/tui/app.py",
+  "owning_symbol_or_api": "read_chat",
+  "invariant": {
+    "error_or_assertion_class": "AttributeError",
+    "operation": "read chat history",
+    "expected_relation": "valid non-object JSON rows are ignored"
+  }
+}

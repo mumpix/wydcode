@@ -6,7 +6,7 @@ derivatives of private originals. Every changed JSON receipt embeds its
 sidecar. Redactions substitute machine paths and maintainer identifiers only.
 They do not alter outcomes, measurements, classifications, or artifact hashes.
 
-Private canonical source commit: `7a5c4922ae83877eaca53cf84a608e12b83f3e7d`
+Private canonical source commit: `bd6e4f2a51f24f8ffaf30c5976f82d7fae5040f9`
 
 Files intentionally omitted from the public snapshot:
 

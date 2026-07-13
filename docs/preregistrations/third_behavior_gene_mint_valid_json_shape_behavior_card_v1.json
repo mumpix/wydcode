@@ -1,0 +1,17 @@
+{
+  "approach": "Validate the decoded record shape before applying chat-role filtering so unsupported JSON values remain inert.",
+  "invariants_to_preserve": [
+    "Missing chat logs continue to produce an empty result.",
+    "Malformed JSON syntax and unsupported roles remain ignored.",
+    "Accepted user, assistant, and system messages retain chronological order and caller-supplied bounds."
+  ],
+  "checks_to_run": [
+    "Mix object messages with array, scalar, numeric, boolean, and null JSON rows.",
+    "Exercise positive, zero, and negative history bounds.",
+    "Run the complete repository test suite."
+  ],
+  "known_nonmatches": [
+    "This behavior does not change JSONL append semantics.",
+    "This behavior does not accept new chat roles or alter recurrence routing."
+  ]
+}
