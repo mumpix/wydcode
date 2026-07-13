@@ -1,0 +1,9 @@
+{
+  "receipt_type": "public_redaction_provenance",
+  "derivative_of": "services/wydcode_eval_api/README.md",
+  "original_sha256": "eef420d59c6f1b6eeb5733c90c539f6d8dcd63e77a890579ed71771d46820fde",
+  "policy": "REDACTIONS.md",
+  "substitutions": [
+    "operator_identifier"
+  ]
+}

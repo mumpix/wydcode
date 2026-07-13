@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "receipt_type": "blind_best_solution_vote_transcribed_from_reviewer_report",
+  "reviewer": "<operator>",
+  "ballot_id": "wydcode-tier-sweep-a3fdf00acc31",
+  "public_ballot_sha256": "4896394bd3761e861150b11d6742b53e7ef49392a26ae6b0c630e0b1f362e6aa",
+  "private_reveal_key_sha256": "73cd1ca21f6d3da03b7677d00933f1bf7e506dcf34433eebd267829cd9c42502",
+  "source": "reviewer_pasted_final_summary_in_chat",
+  "cryptographic_browser_receipt_supplied": false,
+  "votes": {
+    "E1": "B",
+    "E2": "NONE",
+    "E3": "B",
+    "E4": "C",
+    "E5": "NONE",
+    "J1": "NONE"
+  },
+  "revealed_selections": {
+    "E1": {
+      "label": "B",
+      "model": "devstral-small2-24b-q4",
+      "classification": "bad_fix_gate_red"
+    },
+    "E2": {
+      "label": "NONE",
+      "model": null,
+      "classification": "human_rejected_all"
+    },
+    "E3": {
+      "label": "B",
+      "model": "ornith-35b-q6",
+      "classification": "test_shaped_fix"
+    },
+    "E4": {
+      "label": "C",
+      "model": "ornith-35b-q6",
+      "classification": "bad_fix_gate_red"
+    },
+    "E5": {
+      "label": "NONE",
+      "model": null,
+      "classification": "human_rejected_all"
+    },
+    "J1": {
+      "label": "NONE",
+      "model": null,
+      "classification": "human_rejected_all"
+    }
+  },
+  "descriptive_tally": {
+    "labels": {
+      "A": 0,
+      "B": 2,
+      "C": 1,
+      "NONE": 3
+    },
+    "models_selected": {
+      "devstral-small2-24b-q4": 1,
+      "gemma4-coding-12b-q4": 0,
+      "ornith-35b-q6": 2
+    },
+    "human_rejected_all": 3,
+    "selected_semantic_passes": 0
+  },
+  "interpretation": "The vote is a secondary descriptive signal. Frozen probes and gates remain the ranking authority. No candidate achieved semantic_pass, so selected patches are visually preferred proposals, not accepted fixes.",
+  "_public_redaction": {
+    "derivative_of": "docs/stress_tests/generated/model_tier_sweep_v1/carrera_blind_ballot_receipt_v1.json",
+    "original_sha256": "6dfdf32533fe2ab77271ba267d7154cd52fc8c005bc6f474dacb8a93fda06e51",
+    "policy": "REDACTIONS.md",
+    "substitutions": [
+      "operator_identifier"
+    ]
+  }
+}

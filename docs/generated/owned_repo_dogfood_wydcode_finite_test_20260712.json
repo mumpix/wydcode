@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "receipt_scope": "owned_repo_small_file_dogfood",
+  "date_local": "2026-07-12",
+  "status": "completed_human_rejected_no_promotion",
+  "target": {
+    "repository": "wydcode canonical private repository",
+    "checkout": "fbd597e",
+    "bug_source": "Run-three finite-test-command cold-contact finding",
+    "task": "Make bare npm Vitest scripts finite for unattended gates without changing already-finite scripts.",
+    "declared_file": "socra_harness/init.py",
+    "selection_reason": "Owned-repo real bug with a small target file; second acquisition attempt below the known large-file length-death wall."
+  },
+  "probe": {
+    "sha256": "bb5170aab09dd9249e2213415e08f8f70ffe34490f301e449294244218ee521e",
+    "baseline_exit_code": 1,
+    "baseline_failure": "Bare npm Vitest was returned unchanged as npm run test.",
+    "controls": [
+      "node --test remains unchanged",
+      "Jest remains unchanged",
+      "explicit test:run remains preferred"
+    ],
+    "staged_exit_code": 1,
+    "staged_failure": "The patch returned npm run test -- vitest --run instead of forwarding only --run to the existing Vitest script."
+  },
+  "baseline": {
+    "focused_regression_tests": "10 passed",
+    "tracked_tree_clean": true
+  },
+  "runtime": {
+    "wydcode_version": "0.3.8",
+    "wydcode_registry_shasum": "753683f15be7a01936482fad1b34a2233d60fe38",
+    "model": "ornith-1.0-35b-Q6_K.gguf",
+    "endpoint": "AXIOM lease-bound local inference pool",
+    "physical_slot_id": 0,
+    "slot_context_tokens": 32768,
+    "request_seed": 117475699,
+    "hosted_fallback": false,
+    "finish_reason": "stop",
+    "prompt_tokens": 2857,
+    "completion_tokens": 2639,
+    "creator_call_ms": 59543,
+    "creator_response_sha256": "1be99fcbfa77f7c3fe19cb2ded85d05c9536fac6bdf317ab1221ef148b680d39",
+    "staged_file_sha256": "5f3b4b789e2940b8553dd21573742dbb7d81f2f9f74ca060abbc56ab04a8a54e",
+    "pool_wal_sha256": "ba7ee2e7cfcc5dbd85c51a2d959835ef7c10b0d12bd8d1e5cc6834f2f0763ec4"
+  },
+  "scoring": {
+    "visible_regression_tests": "10 passed",
+    "held_out_probe": "failed",
+    "human_review": "rejected",
+    "classification": "human_rejects_diff",
+    "fix_quality_subtype": "incorrect_process_argument_forwarding",
+    "finding": "The patch correctly recognized bare Vitest as watch-oriented but duplicated the executable name in npm's forwarded arguments, so the generated command was not the intended finite test invocation.",
+    "dry_run_diff_sha256": "7efca39aa3bf34766dc71e8d1438aa2a1a6fc122411f49766e6e7f009911659d",
+    "promotion_bundle_sha256": "c50160fd573684ee3b6d6b10f9b2ccf2cf8f68dd7634dfd50def723a2ecbcbd8",
+    "rejection_sha256": "2109dece7dc208edfc79bf205c33e7955dfab99f53a726fc14dd1f191fb71255",
+    "approved": false,
+    "promoted": false,
+    "real_tree_modified": false
+  },
+  "trace": {
+    "job_events_sha256": "46a2baa9ca5d345780075debd4e712c7ffa78881476c1818a3e47539ceca9f33",
+    "central_event_id": "trace-00000005",
+    "central_event_sha256": "91557a4fa2ebdc1136e5a469770fa14f3720a649d63809e8b0ef6df8723a27f9",
+    "global_event_count_after": 5,
+    "global_rejected_attempts_after": 5,
+    "global_validated_promotions_after": 0,
+    "pending_index_count": 0,
+    "index_complete": true
+  },
+  "interpretation": {
+    "length_death_avoided": true,
+    "small_file_produced_reviewable_patch": true,
+    "visible_green_hidden_red": true,
+    "validated_gene_minted": false,
+    "acquisition_status": "zero validated promotions after five indexed rejected attempts"
+  },
+  "cleanup": {
+    "lease_released": true,
+    "physical_slot_cache_cleared": true,
+    "pool_stopped": true,
+    "model_stopped": true,
+    "ports_closed": [12639, 12642, 12644],
+    "target_tracked_tree_clean": true
+  }
+}

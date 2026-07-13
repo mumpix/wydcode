@@ -1,0 +1,68 @@
+--- a/src/index.js
++++ b/src/index.js
+@@ -6,7 +6,7 @@
+ const Ls = {} // global loaded locale
+ Ls[L] = en
+ 
+-const isDayjs = d => d instanceof Dayjs // eslint-disable-line no-use-before-define
++const isDayjs = d => d instanceof Dayjs || (d && d._isDayjs === true) // eslint-disable-line no-use-before-define
+ 
+ const parseLocale = (preset, object, isLocal) => {
+   let l
+@@ -409,55 +409,4 @@
+   }
+ 
+   toJSON() {
+-    return this.isValid() ? this.toISOString() : null
+-  }
+-
+-  toISOString() {
+-    // ie 8 return
+-    // new Dayjs(this.valueOf() + this.$d.getTimezoneOffset() * 60000)
+-    // .format('YYYY-MM-DDTHH:mm:ss.SSS[Z]')
+-    return this.$d.toISOString()
+-  }
+-
+-  toString() {
+-    return this.$d.toUTCString()
+-  }
+-}
+-
+-const proto = Dayjs.prototype
+-dayjs.prototype = proto;
+-[
+-  ['$ms', C.MS],
+-  ['$s', C.S],
+-  ['$m', C.MIN],
+-  ['$H', C.H],
+-  ['$W', C.D],
+-  ['$M', C.M],
+-  ['$y', C.Y],
+-  ['$D', C.DATE]
+-].forEach((g) => {
+-  proto[g[1]] = function (input) {
+-    return this.$g(input, g[0], g[1])
+-  }
+-})
+-
+-dayjs.extend = (plugin, option) => {
+-  if (!plugin.$i) { // install plugin only once
+-    plugin(option, Dayjs, dayjs)
+-    plugin.$i = true
+-  }
+-  return dayjs
+-}
+-
+-dayjs.locale = parseLocale
+-
+-dayjs.isDayjs = isDayjs
+-
+-dayjs.unix = timestamp => (
+-  dayjs(timestamp * 1e3)
+-)
+-
+-dayjs.en = Ls[L]
+-dayjs.Ls = Ls
+-dayjs.p = {}
+-export default dayjs
++    return this.isValid()

@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "receipt_scope": "retrieval_runtime_readiness_audit",
+  "timestamp_utc": "2026-07-12T22:20:49Z",
+  "source_commit": "7b5905631b4769644d4ee363f0ce38ac9f08d29b",
+  "status": "blocked_before_model_run",
+  "decision": "do_not_label_another_dogfood_run_as_a_retrieval_trial",
+  "runtime_hashes": {
+    "socra_harness/central_traces.py": "39b99db6ce94628db399001cb14e58aeebc280e1ec618cf505ec50f66f71d299",
+    "socra_harness/job/manager.py": "54d78781bca22b6079fc3594d8d6b38a7d76b8aebb24305ecc3d3fe6388965d4",
+    "socra_harness/mumpix_trace_bridge.cjs": "9ad5522e5639528d2c76439b3bbfac7f6f8de924c57df9b0a187065f44e4b152",
+    "socra_harness/cli.py": "93e5fad4366d8085d6552e3c1886a3373560d0fcd031e58967d9345592d1e0ce"
+  },
+  "live_trace_status": {
+    "event_count": 15,
+    "validated_promotions": 4,
+    "rejected_attempts": 11,
+    "project_count": 4,
+    "indexed_event_count": 15,
+    "pending_index_count": 0,
+    "chain_head_sha256": "d45243397fd05ab7b14d3f28161e5eee494720eb09e01812690b3ba7e22603dc"
+  },
+  "findings": [
+    "central_traces.py exports and indexes validated and rejected traces but exposes no retrieval query",
+    "mumpix_trace_bridge.cjs calls remember only and exposes no recall path",
+    "build_creator_messages injects file context and retry feedback but no validated behavior",
+    "the CLI exposes traces status and traces sync only",
+    "promoted traces intentionally exclude source and patch content and currently contain only partial path-and-relation recurrence fields",
+    "the runtime emits no retrieval_considered, retrieval_fired, or validated_reuse event"
+  ],
+  "evidence_boundary": {
+    "acquisition": "implemented and complete for the 15-event ledger",
+    "retrieval": "not implemented in the shipped runtime",
+    "reuse": "not measurable because no retrieval route can fire",
+    "four_promotions": "validated experimental seed traces, not retrieval-ready behavior genes"
+  },
+  "minimum_unblock": [
+    "define and validate a privacy-safe behavior artifact at promotion",
+    "bind a complete deterministic recurrence key and fail closed when fields are missing or ambiguous",
+    "query eligible validated behavior before creator generation",
+    "inject only the selected behavior under an explicit token budget",
+    "emit hash-bound retrieval consideration, fire, and downstream validation events",
+    "score reuse only when a fresh gated fix passes and route attribution is complete"
+  ],
+  "model_calls_made": 0,
+  "tracked_project_writes": 0
+}

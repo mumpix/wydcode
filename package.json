@@ -1,6 +1,6 @@
 {
   "name": "wydcode",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "Local-first code fixes staged behind hash-bound human review.",
   "license": "BUSL-1.1",
   "author": "Mumpix",

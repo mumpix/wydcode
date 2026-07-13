@@ -1,0 +1,67 @@
+{
+  "artifact_modified": false,
+  "artifact_sha256": "7179d2eff02a325f955556e20919eb6cab452d1e3212819a924fa1b897375bba",
+  "cell_id": "j1--devstral-small2-24b-q4",
+  "correction": {
+    "BABEL_ENV": "test",
+    "hidden_jest_cache": "disabled"
+  },
+  "gates": {
+    "full": {
+      "not_run": true
+    },
+    "hidden": {
+      "command": [
+        "node",
+        "<workspace>/wydcode/docs/preregistrations/model_tier_sweep_v1/hidden_gates/j1-hidden-assertion.cjs"
+      ],
+      "returncode": 1,
+      "stderr": "node:assert:149\n  throw new AssertionError(obj);\n  ^\n\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ \"{'a\ud801\udc00b':1}\"\n- '{a\ud801\udc00b:1}'\n\n    at Object.<anonymous> (<workspace>/wydcode/docs/preregistrations/model_tier_sweep_v1/hidden_gates/j1-hidden-assertion.cjs:6:8)\n    at Module._compile (node:internal/modules/cjs/loader:1829:14)\n    at Object..js (node:internal/modules/cjs/loader:1969:10)\n    at Module.load (node:internal/modules/cjs/loader:1552:32)\n    at Module._load (node:internal/modules/cjs/loader:1354:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: \"{'a\ud801\udc00b':1}\",\n  expected: '{a\ud801\udc00b:1}',\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v25.9.0\n",
+      "stdout": "",
+      "wall_ms": 23
+    },
+    "hidden_apply": {
+      "kind": "frozen_assertion",
+      "returncode": 0
+    },
+    "probe": {
+      "command": [
+        "node",
+        "<workspace>/wydcode/docs/preregistrations/model_tier_sweep_v1/probes/j1-json5-astral-identifier.cjs"
+      ],
+      "returncode": 1,
+      "stderr": "node:assert:149\n  throw new AssertionError(obj);\n  ^\n\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ \"{'a\ud801\udc00b':1}\"\n- '{a\ud801\udc00b:1}'\n\n    at Object.<anonymous> (<workspace>/wydcode/docs/preregistrations/model_tier_sweep_v1/probes/j1-json5-astral-identifier.cjs:6:8)\n    at Module._compile (node:internal/modules/cjs/loader:1829:14)\n    at Object..js (node:internal/modules/cjs/loader:1969:10)\n    at Module.load (node:internal/modules/cjs/loader:1552:32)\n    at Module._load (node:internal/modules/cjs/loader:1354:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: \"{'a\ud801\udc00b':1}\",\n  expected: '{a\ud801\udc00b:1}',\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v25.9.0\n",
+      "stdout": "",
+      "wall_ms": 23
+    },
+    "visible": {
+      "command": [
+        "npm",
+        "run",
+        "test"
+      ],
+      "returncode": 1,
+      "stderr": "ERROR: \"lint-report\" exited with 1.\n",
+      "stdout": "\n> json5@2.2.3 test\n> run-s lint-report tap\n\n\n> json5@2.2.3 lint-report\n> eslint .\n\n\n<temporary>/rescore-18-swn47irw/scoring-overlay/lib/stringify.js\n  264:2  error  Newline required at end of file but not found  eol-last\n\n\u2716 1 problem (1 error, 0 warnings)\n  1 error and 0 warnings potentially fixable with the `--fix` option.\n\n",
+      "wall_ms": 448
+    }
+  },
+  "model": "devstral-small2-24b-q4",
+  "model_called": false,
+  "original_classification": "bad_fix_gate_red",
+  "original_result_sha256": "d3d4350e1cdb07347dd954c0923912a8f673603f4c7905ff371e1dd632f7af64",
+  "receipt_type": "append_only_gate_rescore",
+  "rescored_classification": "bad_fix_gate_red",
+  "schema_version": 3,
+  "sequence": 18,
+  "task": "J1",
+  "_public_redaction": {
+    "derivative_of": "docs/stress_tests/generated/model_tier_sweep_v1_rescore_v3/cells/18-j1--devstral-small2-24b-q4/rescore-result.json",
+    "original_sha256": "3b44f85e308704efff620628896c20a285203ff67b4db1e829ac5db538b6cf0e",
+    "policy": "REDACTIONS.md",
+    "substitutions": [
+      "canonical_builder_path",
+      "temporary_directory"
+    ]
+  }
+}

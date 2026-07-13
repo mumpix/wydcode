@@ -1,0 +1,25 @@
+commit 5f3f8786c796cd432fe6bcb6966a810daea89203
+Author: iamkun <kunhello@outlook.com>
+Date:   Thu Jul 27 14:08:45 2023 +0800
+
+    fix: fix isDayjs check logic (#2383)
+
+diff --git a/test/constructor.test.js b/test/constructor.test.js
+index b14b2fe..66cdbfc 100644
+--- a/test/constructor.test.js
++++ b/test/constructor.test.js
+@@ -13,6 +13,14 @@ it('supports instanceof dayjs', () => {
+   expect(dayjs() instanceof dayjs).toBeTruthy()
+ })
+ 
++it('$isDayjsObject', () => {
++  const mockOtherVersionDayjsObj = {
++    $isDayjsObject: true
++  }
++  expect(dayjs.isDayjs(mockOtherVersionDayjsObj)).toBeTruthy()
++})
++
+ it('does not break isDayjs', () => {
+   expect(dayjs.isDayjs(dayjs())).toBeTruthy()
++  expect(dayjs.isDayjs(new Date())).toBeFalsy()
+ })

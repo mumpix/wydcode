@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "preregistration_id": "wydcode_trace_keyed_writeback_v1",
+  "status": "draft_not_sealed_must_not_run",
+  "drafted_at": "2026-07-10",
+  "program_branch": "trace_keyed_recurrence",
+  "not_a_continuation_of": "wydcode_within_repo_writeback_v1",
+  "preseal_census_gate": {
+    "protocol": "wydcode_exact_recurrence_census_v1",
+    "status": "blocked_historical_evidence_insufficient",
+    "repository_selection": "first_eligible_in_frozen_manifest_order",
+    "no_eligible_repository_outcome": "insufficient_exact_recurrence",
+    "key_loosening_after_census_forbidden": true,
+    "seal_commit": "98b0e06",
+    "result_commit": "git_commit_containing_census_result",
+    "result_sha256": "7cbb9ca7e6605b8a14b1fc3cde8ab31cd9ce104a51514e2889d1dbe1d6d423b8",
+    "selected_repository_and_position": null,
+    "base_rate_summary": "not_measured_zero_assignable_cards_from_3006_issues"
+  },
+  "prior_gate": {
+    "router_v3_result_commit": "3c64fd6",
+    "decision": "failed_rule_a",
+    "calls_terminal": 480,
+    "calls_valid": 471,
+    "calls_abstained": 9,
+    "threshold": 0.8,
+    "precision": 0.667,
+    "recall": 0.5,
+    "null_fires": "0/4",
+    "optimistic_length_death_precision": 0.727,
+    "model_sha256": "b3da60c3643af02e7979eb47267c3046dc3f6e3a5c88b6790db12208c051116c"
+  },
+  "trusted_retrieval": {
+    "method": "exact_recurrence_key_equality",
+    "key_fields": [
+      "canonical_repository_identity",
+      "repository_relative_owning_production_path",
+      "owning_production_symbol_or_exported_api",
+      "normalized_violated_invariant_signature"
+    ],
+    "forbidden": [
+      "model_relevance_scoring",
+      "threshold_routing",
+      "top_k_judgment",
+      "embedding_similarity",
+      "semantic_similarity",
+      "discretionary_synonym_expansion",
+      "manual_key_repair",
+      "approximate_fallback"
+    ],
+    "missing_key_outcome": "recurrence_key_unassignable",
+    "collision_outcome": "recurrence_key_collision_abstain"
+  },
+  "learned_unit": {
+    "type": "PREFER",
+    "scope": "project",
+    "contains_patch_or_source": false,
+    "requires_validated_source_promotion": true,
+    "requires_n_star": 3
+  },
+  "extractor_gate": {
+    "compiler_sha256": "BIND_AT_SEAL",
+    "normalization_grammar_sha256": "BIND_AT_SEAL",
+    "validation_card_manifest_sha256": "BIND_AT_SEAL",
+    "expected_key_manifest_sha256": "BIND_AT_SEAL",
+    "determinism_receipt_sha256": "BIND_AT_SEAL",
+    "required_exact_agreement": 1.0,
+    "required_unassignable_abstention": 1.0,
+    "allowed_eligible_collisions": 0,
+    "clean_repetitions": 3
+  },
+  "corpus": {
+    "repository_count": 1,
+    "minimum_families": 4,
+    "source_fixes_per_family": 1,
+    "minimum_heldout_bugs_per_family": 3,
+    "minimum_null_tasks": 10,
+    "minimum_hard_negative_fraction": 0.5,
+    "temporal_source_before_target_required": true,
+    "role_blinded_assignment_required": true,
+    "exact_instance_replay_forbidden": true
+  },
+  "retrieval_rule": {
+    "project_scope_exact": true,
+    "recurrence_key_exact": true,
+    "exactly_one_eligible_brp": true,
+    "temporal_proof_required": true,
+    "promotion_provenance_required": true,
+    "disjointness_required": true,
+    "approximate_fallback": false
+  },
+  "arms": {
+    "raw": "writeback_disabled",
+    "recurrence": "exact_trace_key_lookup_and_pre_generation_prefer_injection",
+    "attempts_per_arm": 5,
+    "isolated_checkouts": true,
+    "randomized_order": true,
+    "same_model_hash": true,
+    "same_output_cap": true,
+    "output_headroom_reserved_before_input": true,
+    "injection_consumes_input_budget_only": true
+  },
+  "primary_decision_rule": {
+    "minimum_brps_reaching_n_star": 2,
+    "n_star": 3,
+    "minimum_route_attributable_capability_lifts": 1,
+    "maximum_route_regressions": 0,
+    "maximum_null_injections": 0,
+    "maximum_exact_instance_replays": 0,
+    "maximum_disjointness_violations": 0,
+    "maximum_leakage_violations": 0,
+    "maximum_project_scope_violations": 0,
+    "maximum_counted_key_collisions": 0,
+    "complete_provenance_required": true
+  },
+  "failure_taxonomy": [
+    "entry_gate_failed",
+    "insufficient_exact_recurrence",
+    "recurrence_key_unassignable",
+    "recurrence_key_collision_abstain",
+    "temporal_lineage_failed",
+    "exact_instance_replay",
+    "project_scope_mismatch",
+    "hidden_evidence_leakage",
+    "null_key_collision",
+    "route_regression",
+    "injection_budget_regression",
+    "no_validated_reuse",
+    "no_capability_lift",
+    "source_promotion_invalid"
+  ],
+  "bind_at_seal": [
+    "census_seal_result_and_selected_repository",
+    "repository_identity_and_lineage",
+    "project_scope_id",
+    "model_endpoint_and_model_sha256",
+    "context_temperature_and_output_cap",
+    "creator_prompt_and_output_contract_hashes",
+    "trace_compiler_and_normalization_hashes",
+    "all_corpus_and_brp_manifest_hashes",
+    "focused_full_suite_and_heldout_gates",
+    "brp_truncation_policy",
+    "randomization_seed",
+    "candidate_compilation_source",
+    "operator_predictions",
+    "planned_start_time"
+  ]
+}

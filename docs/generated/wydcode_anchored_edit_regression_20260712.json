@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "receipt_type": "anchored_edit_output_contract_regression",
+  "date_local": "2026-07-12",
+  "classification": "anchored_edit_contract_eliminated_observed_length_death",
+  "implementation": {
+    "commit": "3c1b5e3b3e4148ff56af59f66c2228b6ae850460",
+    "prompt_layout": "stable_prefix_v2_anchored_large_file",
+    "selection_policy": "anchored edits when estimated replacement output is at least 75 percent of the reserved output budget",
+    "anchor_policy": "exact unique nonoverlapping declared-path anchors or fail closed",
+    "unit_and_full_suite": "27 passed",
+    "package_dry_run": "35 files, 91.7 kB packed, 401.7 kB unpacked"
+  },
+  "paired_artifacts": {
+    "before_receipt": "docs/generated/second_behavior_gene_mint_run_20260712.json",
+    "before_baseline_commit": "49adc1ad3134395030a1447e007865c73210a990",
+    "after_feature_commit": "3c1b5e3b3e4148ff56af59f66c2228b6ae850460",
+    "same_model": "ornith-1.0-35b-Q6_K.gguf",
+    "same_target": "socra_harness/tui/app.py::read_chat",
+    "same_target_lines": 1110,
+    "same_goal": true,
+    "same_context_budget_tokens": 32768,
+    "same_max_output_tokens": 8192,
+    "same_recurrence_key_sha256": "6daa64949d6beaad5fb3fa5478dabfbb31492ff2c36d01f3e08ea987701e58eb",
+    "same_heldout_probe_sha256": "1f185c8c2aa709eea3f9cb8efdae8b101df909be09371ff1071c76925923af54",
+    "changed_variable": "creator output delivery contract"
+  },
+  "before": {
+    "output_contract": "single_file_full_replacement",
+    "finish_reason": "length",
+    "prompt_tokens": 13343,
+    "completion_tokens": 8192,
+    "creator_call_ms": 244754,
+    "content_chars": 29284,
+    "result": "truncated full-file rewrite with SyntaxError at line 764",
+    "full_suite": "failed",
+    "heldout_probe": "not run after visible gate failure",
+    "promoted": false
+  },
+  "after": {
+    "output_contract": "anchored_edits",
+    "contract_selection": {
+      "estimated_full_replacement_tokens": 11209,
+      "anchored_edit_threshold_tokens": 6144
+    },
+    "finish_reason": "stop",
+    "prompt_tokens": 13478,
+    "completion_tokens": 680,
+    "creator_call_ms": 33664,
+    "content_chars": 1409,
+    "edit_count": 1,
+    "before_anchor_bytes": 451,
+    "after_anchor_bytes": 488,
+    "anchored_payload_sha256": "665b8a1943a4ea2db839e89b064f8fd620a79868bc3248a7df828125aff41290",
+    "dry_run_diff_sha256": "cca9276ee03c972d910f13508b8f83af63056c94bd47d74486cdbfc030357204",
+    "full_suite_staged": "27 passed",
+    "heldout_probe_staged": "passed",
+    "human_review": "accepted exact two-line boundary guard",
+    "promoted_in_isolated_checkout": true,
+    "full_suite_promoted": "27 passed",
+    "heldout_probe_promoted": "passed"
+  },
+  "retrieval": {
+    "status": "exact_recurrence_miss",
+    "fired": false,
+    "injected_tokens": 0,
+    "capability_lift_claim": false
+  },
+  "trace_after": {
+    "event_count": 21,
+    "validated_promotions": 6,
+    "rejected_attempts": 15,
+    "retrieval_ready_genes": 2,
+    "retrieval_backed_promotions": 0,
+    "indexed_event_count": 21,
+    "pending_index_count": 0,
+    "central_event_id": "trace-00000021",
+    "chain_head_sha256": "c86c99596079b26abdd1d344b68fe4daccdcb234ed4c7aba8708da466431c680",
+    "new_gene_state": "probationary",
+    "new_gene_validated_reuse_count": 0
+  },
+  "index_note": {
+    "initial_status": "one pending event because the source-checkout verification lacked its npm mumpix dependency",
+    "repair": "synced with published mumpix@1.1.3 installed in an isolated temporary dependency directory",
+    "final_status": "21 of 21 indexed, zero pending"
+  },
+  "slot_cleanup": {
+    "released": true,
+    "kv_zeroed": true,
+    "n_erased": 14157,
+    "pool_wal_sha256": "2baca59654e8bf5332aa61d1c62c7ce04f1725108f7b53272dd47a84bb5f20c7",
+    "pool_stopped": true,
+    "model_server_stopped": true,
+    "listening_ports_after_cleanup": []
+  },
+  "evidence_boundary": [
+    "This paired regression shows that the anchored-edit contract eliminated the observed full-rewrite length death on this target.",
+    "It does not establish that every large-file task will produce valid anchors or a correct patch.",
+    "No retrieval fired, so this is delivery-contract and acquisition evidence, not reuse or learning evidence.",
+    "The model output was promoted only in an isolated verification checkout; the canonical source implementation was authored and committed separately."
+  ]
+}

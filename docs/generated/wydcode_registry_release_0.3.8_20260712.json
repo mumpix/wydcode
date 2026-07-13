@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "receipt_scope": "npm_registry_release_verification",
+  "date_local": "2026-07-12",
+  "package": "wydcode",
+  "version": "0.3.8",
+  "tag": "v0.3.8",
+  "source_commit": "b7e0423a928ddb9d609fde7f41f0ba5e0a94a0f2",
+  "tarball_sha256": "f0e962c8f93b9fce9bd07cfb9108a1fc49bedfb7a69657298b3921e19a8f9628",
+  "expected_npm_shasum": "753683f15be7a01936482fad1b34a2233d60fe38",
+  "registry_npm_shasum": "753683f15be7a01936482fad1b34a2233d60fe38",
+  "registry_tarball": "https://registry.npmjs.org/wydcode/-/wydcode-0.3.8.tgz",
+  "tag_registry_match": true,
+  "latest": "0.3.8",
+  "files": 35,
+  "packed_bytes": 81798,
+  "unpacked_bytes": 354952,
+  "license": "BUSL-1.1"
+}

@@ -1,0 +1,9 @@
+{
+  "receipt_type": "public_redaction_provenance",
+  "derivative_of": "docs/preregistrations/wydcode_capable_seed_edge_reuse_v1.md",
+  "original_sha256": "cf203e3096d312edfb0e6bf1b9d1fa408eea3f3d654d1e6efe40010e5e7a8114",
+  "policy": "REDACTIONS.md",
+  "substitutions": [
+    "operator_identifier"
+  ]
+}

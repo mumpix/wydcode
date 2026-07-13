@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "receipt_scope": "random_external_repo_dogfood",
+  "date_local": "2026-07-11",
+  "status": "completed_no_promotion",
+  "selection": {
+    "source": "GitHub open issues labeled bug",
+    "random_seed": 276973498,
+    "candidate_count": 100,
+    "walk_result": "first qualifying reproducible JavaScript_or_TypeScript repository",
+    "walk_sha256": "c5874b6a01e7450ab61ba2746aae733a242c47fad94f1b40590464effe0c4f53",
+    "repository": "devalok-design/shilp-sutra",
+    "issue": 133,
+    "issue_url": "https://github.com/devalok-design/shilp-sutra/issues/133",
+    "target_commit": "a2190ca2766786f7c42f51ac64e15afbe56fdcc1"
+  },
+  "bug": {
+    "title": "PageHeader actions slot does not wrap on mobile",
+    "source_file": "packages/core/src/composed/page-header.tsx",
+    "baseline_source_sha256": "23d9e39e1cd6388961af57e7290dccf3a04992b0965e6218894eeb8bdb069dd2",
+    "source_confirmation": "The title/actions row lacked flex-wrap and the action slot used shrink-0.",
+    "issue_provenance_caveat": "The upstream issue was AI-filed and explicitly unvetted; this run treats it as a reproducible hypothesis, not maintainer-confirmed truth."
+  },
+  "baseline": {
+    "package_manager": "pnpm@10.0.0",
+    "locked_install": "passed",
+    "focused_test": "packages/core/src/composed/page-header.test.tsx",
+    "focused_test_result": "13 passed",
+    "heldout_probe_sha256": "dd2f45fd6343008a6df315ed2d35dbe6b919a1fa03f0408d0eae1dfd649565bc",
+    "heldout_probe_baseline": "failed_as_required",
+    "evidence_scope": "The baseline-red probe confirms the non-wrapping class contract in source. Browser-rendered pixel overflow was not independently measured."
+  },
+  "runtime": {
+    "wydcode_version": "0.3.5",
+    "model": "ornith-1.0-35b-Q6_K.gguf",
+    "model_file_bytes": 28514152288,
+    "endpoint": "local_loopback_no_hosted_fallback",
+    "finish_reason": "stop",
+    "prompt_tokens": 1591,
+    "completion_tokens": 1272,
+    "creator_call_ms": 28342
+  },
+  "scope": {
+    "inferred_arm": "failed_closed_ambiguous",
+    "declared_arm": "packages/core/src/composed/page-header.tsx",
+    "model_calls_in_inferred_arm": 0,
+    "model_calls_in_declared_arm": 1
+  },
+  "patch": {
+    "staged_source_sha256": "7cb2d19bbdeb8c9e71b68529f9e4a820f4a5b79a265d7fb9c16318255f94fd40",
+    "summary": "Added flex-wrap to the parent row, removed shrink-0 from actions, but did not add flex-wrap to the action cluster.",
+    "focused_tests": "13 passed",
+    "focused_lint": "passed",
+    "heldout_mobile_probe": "failed_actions_do_not_wrap",
+    "classification": "bad_fix_gate_red",
+    "promoted": false,
+    "real_tree_modified": false
+  },
+  "product_findings": [
+    {
+      "id": "npx_versioned_command_resolution",
+      "severity": "P1_distribution_blocker",
+      "trust_boundary": false,
+      "blocks_next_0_3_x": true,
+      "finding": "On npm 11.12.1, npx --yes wydcode@0.3.5 installed the package but reported wydcode: command not found; a clean npm install created a valid executable and ran successfully."
+    },
+    {
+      "id": "scope_failure_orphan_directory",
+      "severity": "P2_papercut",
+      "trust_boundary": false,
+      "blocks_next_0_3_x": false,
+      "finding": "Fail-closed scope inference created an empty job directory before returning the scope error."
+    },
+    {
+      "id": "pnpm_tsx_static_gate_false_reject",
+      "severity": "P1_trust_boundary_false_reject",
+      "trust_boundary": true,
+      "blocks_next_0_3_x": true,
+      "finding": "The TSX static gate assumed node_modules/@babel/parser at repository root and rejected a valid pnpm workspace before repository tests."
+    },
+    {
+      "id": "trace_sync_index_failure_accounting",
+      "severity": "P1_evidence_integrity",
+      "trust_boundary": true,
+      "blocks_next_0_3_x": true,
+      "finding": "Trace sync reported zero failures while its derived Mumpix index was absent; index failures are not included in sync's failed count."
+    }
+  ],
+  "trace": {
+    "event_count": 1,
+    "validated_promotions": 0,
+    "rejected_attempts": 1,
+    "project_count": 1,
+    "chain_head_sha256": "64e8c289a409610276cc959a44a6331dcb686f9d9942d73a5657052ff36fe862",
+    "mumpix_index": "present_after_normal_context_sync",
+    "privacy": "No source or patch contents stored in the central trace."
+  },
+  "cleanup": {
+    "ornith_ports_closed": true,
+    "target_tracked_tree_clean": true,
+    "promotion_events": 0
+  }
+}

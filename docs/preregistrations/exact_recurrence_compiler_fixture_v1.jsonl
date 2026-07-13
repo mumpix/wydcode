@@ -1,0 +1,2 @@
+{"card_id":"assignable-1","repository_identity":"https://github.com/Owner/Repo.git","owning_path":"src\\parser.ts:42:7","owning_symbol_or_api":"Parser.parse","invariant":{"error_or_assertion_class":" AssertionError ","operation":" preserve sibling fields ","expected_relation":" partial update retains unspecified values "}}
+{"card_id":"unassignable-1","repository_identity":"github.com/owner/repo","owning_path":"../secret.ts","owning_symbol_or_api":"parse","invariant":{"error_or_assertion_class":"AssertionError","operation":"parse","expected_relation":"returns value"}}

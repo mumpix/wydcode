@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "receipt_scope": "owned_repo_small_file_dogfood",
+  "date_local": "2026-07-12",
+  "status": "completed_human_rejected_no_promotion",
+  "target": {
+    "repository": "wydcode canonical private repository",
+    "checkout": "0f9855b",
+    "bug_source": "Run-three monorepo cold-contact finding",
+    "task": "Detect package manager, finite test command, and repo-relative working directory when init starts in a nested JavaScript workspace.",
+    "declared_file": "socra_harness/init.py",
+    "target_file_bytes_before": 7600,
+    "selection_reason": "Owned-repo real bug with a small target file; intentionally tests acquisition below the known large-file length-death wall."
+  },
+  "probe": {
+    "sha256": "08c86c047a621872fa1c61f7a583e5d3ac2bc20c7abb14e64bf38e3c1b24f8b3",
+    "baseline_exit_code": 1,
+    "baseline_failure": "project.package_manager and project.test_command were null for apps/web",
+    "staged_exit_code": 1,
+    "staged_failure": "Detection improved to npm and npm run test:run, but project.working_directory remained absent; an absolute path was written at the top level instead."
+  },
+  "baseline": {
+    "focused_regression_tests": "10 passed",
+    "tracked_tree_clean": true
+  },
+  "runtime": {
+    "wydcode_version": "0.3.8",
+    "wydcode_registry_shasum": "753683f15be7a01936482fad1b34a2233d60fe38",
+    "model": "ornith-1.0-35b-Q6_K.gguf",
+    "endpoint": "AXIOM lease-bound local inference pool",
+    "physical_slot_id": 0,
+    "slot_context_tokens": 32768,
+    "hosted_fallback": false,
+    "finish_reason": "stop",
+    "prompt_tokens": 2841,
+    "completion_tokens": 2161,
+    "creator_call_ms": 49241,
+    "creator_response_sha256": "fa86d1bc39d91206e6f1d2f9b8964cb4de0316ba37e5f83ac608408ffb7158f2",
+    "pool_wal_sha256": "2b58f6f599158c048b2735f199c22a25652f8ad6d9623111b34a0bc2f70b9a1b"
+  },
+  "scoring": {
+    "visible_regression_tests": "10 passed",
+    "held_out_probe": "failed",
+    "human_review": "rejected",
+    "classification": "human_rejects_diff",
+    "fix_quality_subtype": "partial_contract_fix",
+    "finding": "The patch repaired package-manager and finite-command detection for the simple fixture but stored workspace identity in the wrong schema/location and selected a workspace-declaring ancestor rather than the initialized package.",
+    "dry_run_diff_sha256": "8e46614453271f914ce752338da9579dc62fe7c40e8dbc6a6c0c5b58447394e6",
+    "promotion_bundle_sha256": "18224b8ff39881880f5942e74d0829a82b4f03db2af127af23293733556c3fce",
+    "rejection_sha256": "d4e6cc72fc591e1ca59ee3ffef18bf83527a70df2dfdeb4452af15b711caaaa1",
+    "approved": false,
+    "promoted": false,
+    "real_tree_modified": false
+  },
+  "trace": {
+    "job_events_sha256": "9f3c7af0afd3d9c83010b8f2aea73a9743b2e27d0963369cc839d731bf4561a3",
+    "central_event_id": "trace-00000004",
+    "central_event_sha256": "0ee9a4acd183184a3b45b9f421facba5e96b1238bc15f57d44695152b0975106",
+    "global_event_count_after": 4,
+    "global_rejected_attempts_after": 4,
+    "global_validated_promotions_after": 0,
+    "pending_index_count": 0,
+    "index_complete": true
+  },
+  "interpretation": {
+    "length_death_avoided": true,
+    "small_file_produced_reviewable_patch": true,
+    "validated_gene_minted": false,
+    "lesson": "Narrowing target size converts truncation into a reviewable attempt, but does not by itself raise semantic correctness above the gate."
+  },
+  "cleanup": {
+    "lease_released": true,
+    "physical_slot_cache_cleared": true,
+    "pool_stopped": true,
+    "model_stopped": true,
+    "ports_closed": [12639, 12642, 12644],
+    "target_tracked_tree_clean": true
+  }
+}

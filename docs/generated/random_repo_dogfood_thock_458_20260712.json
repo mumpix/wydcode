@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "receipt_scope": "random_external_repo_dogfood",
+  "date_local": "2026-07-12",
+  "status": "completed_human_rejected_no_promotion",
+  "selection": {
+    "rule": "Recent open GitHub issues labeled bug; explicit reproduction text; deterministic cyclic walk from seed modulo qualifying results; TypeScript or JavaScript repository with runnable tests; no skipping for difficulty.",
+    "random_seed": 1783881066,
+    "search_result_count": 100,
+    "qualifying_reproduction_count": 29,
+    "selected_qualifying_offset": 6,
+    "search_payload_sha256": "f90787de7059a5e0393f6fc239033e9120a316798b66485ba0cf0621c8aa6a6a",
+    "repository": "daretodave/thock",
+    "issue": 458,
+    "issue_url": "https://github.com/daretodave/thock/issues/458",
+    "target_commit": "95bdbf95a68af514a4cb6c6b87a48e11dd986da8",
+    "caveat": "The issue was filed by the repository's autonomous audit loop and was not maintainer-confirmed. The held-out rerender probe independently reproduced the reported behavior."
+  },
+  "baseline": {
+    "package_manager": "pnpm@9.12.3",
+    "locked_install": "passed",
+    "visible_selector_tests": "10 passed",
+    "heldout_probe_sha256": "3bd558f3aad9f128c0fd70e9b072fa5169de6864ee128a34514151d7147b8c38",
+    "heldout_probe_location": "disposable_scoring_overlay_only",
+    "heldout_probe_baseline": "2 failed of 2 as required",
+    "failure_shape": "Both controlled selectors retained their original values after initialA and initialB changed during rerender."
+  },
+  "runtime": {
+    "wydcode_version": "0.3.7",
+    "wydcode_registry_shasum": "53fc1bb2d0e2ef456ba56531293cd82243d91d0d",
+    "model": "ornith-1.0-35b-Q6_K.gguf",
+    "model_sha256": "9f902f99f54de331bfcfb874c168dbe39e9fbdb81eb8f77828ba8a64d95bd097",
+    "endpoint": "AXIOM lease-bound local inference pool",
+    "physical_slot_id": 0,
+    "hosted_fallback": false,
+    "finish_reason": "stop",
+    "prompt_tokens": 2752,
+    "completion_tokens": 1917,
+    "creator_call_ms": 44399,
+    "pool_wal_sha256": "0ca42e21278135e6c39ca328e0707ff1ca535ff407ffe0efa90b1f460ab39be2"
+  },
+  "task": {
+    "declared_files": [
+      "apps/web/src/components/compare/SwitchCompareSelector.tsx",
+      "apps/web/src/components/compare/BoardCompareSelector.tsx"
+    ],
+    "output_files": [
+      "apps/web/src/components/compare/BoardCompareSelector.tsx"
+    ],
+    "creator_response_sha256": "a11cb66f3dcc874caccbacb0e8869d92e34a307954bab0d0c542e6131c3103c2",
+    "staged_board_sha256": "04c0f8ce1b6dc0455218cfb6364ecbff3292f1191349674847a97be1c0a632dd",
+    "model_output_finding": "The staged board fix was locally correct, but the switch file was omitted while the notes claimed both files were fixed. The staged file also omitted its trailing newline."
+  },
+  "scoring": {
+    "visible_selector_tests": "10 passed of 10",
+    "heldout_probe": "1 passed of 2",
+    "heldout_board_case": "passed",
+    "heldout_switch_case": "failed_stale_values",
+    "classification": "human_rejects_diff",
+    "fix_quality_subtype": "incomplete_multi_file_fix",
+    "dry_run_diff_sha256": "ace7d6a924517005010269c03b87da4afc93583d24ce2f580eaca2d3d803105f",
+    "promotion_bundle_sha256": "8c0a6757572dfbac4d81da6e9c739aa4eddb6f9b0c67885109b990786aff6fb4",
+    "review_presented": true,
+    "approved": false,
+    "promoted": false,
+    "real_tree_modified": false
+  },
+  "automatic_gate": {
+    "outcome": "infrastructure_unavailable_misclassified_as_runner_command_failed",
+    "configured_command": "pnpm --filter @thock/web exec vitest run src/components/compare/__tests__/SwitchCompareSelector.test.tsx src/components/compare/__tests__/BoardCompareSelector.test.tsx",
+    "cause": "The milestone overlay invoked host pnpm 11 dependency installation even though dependency_prep was none; pnpm then refused ignored build scripts before tests ran.",
+    "interpretation": "This automatic red is not evidence against the patch. Patch quality was scored separately in the prepared overlay."
+  },
+  "product_findings": [
+    {
+      "id": "finite_test_command_detection",
+      "severity": "P1_unattended_gate_configuration",
+      "finding": "Init selected pnpm test even though the repository provides finite test:run and web test is watch-oriented. The operator pinned a finite focused command before the model call."
+    },
+    {
+      "id": "milestone_dependency_environment_unavailable",
+      "severity": "P1_trust_boundary_false_reject",
+      "finding": "The milestone runner classified dependency preparation failure as runner_command_failed despite dependency_prep none; unavailable infrastructure and a red test remain conflated in this path."
+    },
+    {
+      "id": "human_rejection_trace_gap",
+      "severity": "P1_evidence_integrity",
+      "finding": "Wydcode has no explicit reject transition. A task that passes static review, is presented, and is then human-rejected cannot be exported by trace sync, which currently handles task_failed and promotion_applied only. No synthetic task_failed event was inserted."
+    }
+  ],
+  "trace": {
+    "job_events_sha256": "f230f6aa5cf2f9b8c3c10cdf7e8a16203de8b6bf3c2e2dcedd6d627a32ff1a0e",
+    "central_event_count_before": 1,
+    "central_event_count_after": 1,
+    "central_rejected_attempts_after": 1,
+    "pending_index_count": 0,
+    "index_complete": true,
+    "new_event_exported": false,
+    "reason": "human_rejection_trace_gap"
+  },
+  "cleanup": {
+    "lease_released": true,
+    "all_four_slot_caches_cleared": true,
+    "pool_stopped": true,
+    "model_stopped": true,
+    "ports_closed": [12539, 12542, 12544],
+    "target_tracked_tree_clean": true
+  }
+}

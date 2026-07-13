@@ -1,0 +1,38 @@
+--- a/src/plugin/updateLocale/index.js
++++ b/src/plugin/updateLocale/index.js
+@@ -3,11 +3,28 @@
+     const localeList = dayjs.Ls
+     const localeConfig = localeList[locale]
+     if (!localeConfig) return
+-    const customConfigKeys = customConfig ? Object.keys(customConfig) : []
+-    customConfigKeys.forEach((c) => {
+-      localeConfig[c] = customConfig[c]
+-    })
+-    return localeConfig // eslint-disable-line consistent-return
++
++    const updateConfig = (target, source) => {
++      for (const key in source) {
++        if (Object.prototype.hasOwnProperty.call(source, key)) {
++          const sourceValue = source[key]
++          const targetValue = target[key]
++
++          if (typeof sourceValue === 'object' && sourceValue !== null && !Array.isArray(sourceValue) && typeof targetValue === 'object' && targetValue !== null && !Array.isArray(targetValue)) {
++            // Shallow merge objects
++            updateConfig(targetValue, sourceValue)
++          } else {
++            // Replace arrays and non-object values
++            target[key] = sourceValue
++          }
++        }
++      }
++    }
++
++    if (customConfig) {
++      updateConfig(localeConfig, customConfig)
++    }
++
++    return localeConfig
+   }
+-}
+-
++}

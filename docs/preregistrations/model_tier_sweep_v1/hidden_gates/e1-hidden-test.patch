@@ -1,0 +1,23 @@
+commit 061aa7ed6c31696974665fc9b11a74d30841ebed
+Author: iamkun <kunhello@outlook.com>
+Date:   Sat Jul 15 10:51:03 2023 +0800
+
+    fix: duration plugin getter get result  0 instead of undefined (#2369)
+
+diff --git a/test/plugin/duration.test.js b/test/plugin/duration.test.js
+index 7c6c699..f2c4415 100644
+--- a/test/plugin/duration.test.js
++++ b/test/plugin/duration.test.js
+@@ -186,6 +186,12 @@ describe('Add', () => {
+   expect(a.add({ days: 5 }).days()).toBe(6)
+ })
+ 
++describe('Add to a dayjs()', () => {
++  const a = dayjs()
++  const b = dayjs.duration({ hours: 7, minutes: 10 })
++  expect(a.add(b)).toEqual(a.add(7, 'hours').add(10, 'minutes'))
++})
++
+ test('Add duration', () => {
+   const a = dayjs('2020-10-01')
+   const days = dayjs.duration(2, 'days')

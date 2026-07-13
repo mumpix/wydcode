@@ -1,0 +1,24 @@
+[Unit]
+Description=Wydcode blind evaluation API
+After=network.target
+
+[Service]
+Type=simple
+User=wydcode-eval
+Group=wydcode-eval
+WorkingDirectory=/opt/wydcode-eval
+EnvironmentFile=/etc/wydcode-eval.env
+ExecStart=/usr/bin/python3 /opt/wydcode-eval/server.py --host 127.0.0.1 --port 8091 --database /var/lib/wydcode-eval/eval.sqlite3 --catalog /opt/wydcode-eval/data/multilingual-js-ts.json
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/wydcode-eval
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+LockPersonality=true
+MemoryDenyWriteExecute=true
+
+[Install]
+WantedBy=multi-user.target

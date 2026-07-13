@@ -1,0 +1,67 @@
+{
+  "artifact_modified": false,
+  "artifact_sha256": "07b3aa781c4f55740e3ceede1e90dcffd0102323b6dfca3cfcb0e7cc37cd6f81",
+  "cell_id": "j1--ornith-35b-q6",
+  "correction": {
+    "BABEL_ENV": "test",
+    "hidden_jest_cache": "disabled"
+  },
+  "gates": {
+    "full": {
+      "not_run": true
+    },
+    "hidden": {
+      "command": [
+        "node",
+        "<workspace>/wydcode/docs/preregistrations/model_tier_sweep_v1/hidden_gates/j1-hidden-assertion.cjs"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "",
+      "wall_ms": 23
+    },
+    "hidden_apply": {
+      "kind": "frozen_assertion",
+      "returncode": 0
+    },
+    "probe": {
+      "command": [
+        "node",
+        "<workspace>/wydcode/docs/preregistrations/model_tier_sweep_v1/probes/j1-json5-astral-identifier.cjs"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "",
+      "wall_ms": 22
+    },
+    "visible": {
+      "command": [
+        "npm",
+        "run",
+        "test"
+      ],
+      "returncode": 1,
+      "stderr": "ERROR: \"lint-report\" exited with 1.\n",
+      "stdout": "\n> json5@2.2.3 test\n> run-s lint-report tap\n\n\n> json5@2.2.3 lint-report\n> eslint .\n\n\n<temporary>/rescore-17-xporx804/scoring-overlay/lib/stringify.js\n  261:2  error  Newline required at end of file but not found  eol-last\n\n\u2716 1 problem (1 error, 0 warnings)\n  1 error and 0 warnings potentially fixable with the `--fix` option.\n\n",
+      "wall_ms": 443
+    }
+  },
+  "model": "ornith-35b-q6",
+  "model_called": false,
+  "original_classification": "bad_fix_gate_red",
+  "original_result_sha256": "216261938274c046691f3dd6b0e0422062d3ceb50cccfe88a162e1d4b8781ba0",
+  "receipt_type": "append_only_gate_rescore",
+  "rescored_classification": "bad_fix_gate_red",
+  "schema_version": 3,
+  "sequence": 17,
+  "task": "J1",
+  "_public_redaction": {
+    "derivative_of": "docs/stress_tests/generated/model_tier_sweep_v1_rescore_v3/cells/17-j1--ornith-35b-q6/rescore-result.json",
+    "original_sha256": "c59f9daaa0968105538bcd226070a16b760560d6141dc1043a53e695e2b851e6",
+    "policy": "REDACTIONS.md",
+    "substitutions": [
+      "canonical_builder_path",
+      "temporary_directory"
+    ]
+  }
+}

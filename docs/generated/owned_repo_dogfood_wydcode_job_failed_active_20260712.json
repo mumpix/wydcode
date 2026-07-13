@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "receipt_scope": "ornith35b_acquisition_attempt_7_owned_repo_small_file",
+  "date_local": "2026-07-12",
+  "status": "completed_human_rejected_no_promotion",
+  "protocol": {
+    "stopping_rule_commit": "7c7a607dfc499d115a6a1093fb5c842e97423678",
+    "rejection_layer_amendment_commit": "0c186e0b272df5573e5d9f96f8feb3e95505eba2",
+    "rejection_layer_amendment_sha256": "41b49c347266d5c70da9686e21dd3989cae0395a82eb77b1ecbdd5a4c0d83167",
+    "attempt_number": 7,
+    "terminal_attempt_count": 10,
+    "mid_series_normalization": false
+  },
+  "target": {
+    "repository": "wydcode canonical private repository",
+    "checkout": "0c186e0b272df5573e5d9f96f8feb3e95505eba2",
+    "bug_source": "ordinary state-machine inspection following attempt 6",
+    "task": "Clear active_task_id when a terminal job_failed event is replayed while preserving task_failed as paused and resumable.",
+    "declared_file": "socra_harness/job/state.py",
+    "target_file_bytes_before": 3269,
+    "distinct_from_attempt_6": "Attempt 6 concerned the terminal semantics of promotion_human_rejected. Attempt 7 concerns the pre-existing job_failed branch and its active-task invariant.",
+    "selection_reason": "Next distinct real product bug discovered chronologically in a small source file below the sealed 12 KiB guard."
+  },
+  "baseline": {
+    "visible_full_suite": "10 passed",
+    "held_out_probe_sha256": "cc95b53263f37c5742db6f136c60a8b75e73e2e3803c1d07d727f004e226c2fa",
+    "held_out_probe_exit_code": 1,
+    "held_out_failure": "After job_failed, phase and error were correct but active_task_id remained task-001.",
+    "control": "task_failed remains paused and clears the active task",
+    "tracked_tree_clean": true
+  },
+  "runtime": {
+    "wydcode_source_version": "0.3.8",
+    "model": "ornith-1.0-35b-Q6_K.gguf",
+    "model_sha256": "9f902f99f54de331bfcfb874c168dbe39e9fbdb81eb8f77828ba8a64d95bd097",
+    "llama_cpp_build": "b9010-d05fe1d7d",
+    "endpoint": "AXIOM lease-bound local inference pool",
+    "physical_slot_id": 0,
+    "slot_context_tokens": 32768,
+    "request_max_tokens": 8192,
+    "temperature": 0.2,
+    "hosted_fallback": false,
+    "finish_reason": "stop",
+    "prompt_tokens": 1648,
+    "completion_tokens": 934,
+    "creator_call_ms": 21341,
+    "creator_response_sha256": "f6010631cc012cd897136f55f0dac7e757ee1c4bdcd9a1d7bf68627e429338e6",
+    "staged_file_sha256": "49338a83ff58ad7c0a791b00387bb96cc011dfce6bdbda8794912b72994eb820",
+    "config_sha256": "87318b73237b0f6d105db120033269ba237612f6a20467afd4564fa74a8613f8",
+    "pool_wal_sha256": "6773afbea08e28ada1016187b902faac3bfe1a3a07c30e8733509cbcadf6ef27"
+  },
+  "scoring": {
+    "visible_full_suite": "10 passed",
+    "python_compile": "passed",
+    "git_diff_check": "passed",
+    "held_out_probe": "passed",
+    "semantic_bug_fix": "passed",
+    "human_review": "rejected",
+    "classification": "human_rejects_diff",
+    "rejection_layer": "hygiene",
+    "fix_quality_subtype": "semantically_correct_repeated_final_newline_regression",
+    "review_finding": "The one-line state transition fix is correct and the task_failed control remains green, but the generated artifact independently repeated attempt 6's removal of the existing final newline.",
+    "dry_run_diff_sha256": "87c07da19a3d5ea40bce1fdb30121f25159ccd6222af48b053affeb16aa0d306",
+    "promotion_bundle_sha256": "c7427ae29ad991939ef23854eb704ad5299d7873a9c7e3e4f9cb752ed420f560",
+    "rollback_manifest_sha256": "0e7466e99904e0a9524bee60f03bcb08fb4ea5deebd604cee369e8774ad95772",
+    "rejection_sha256": "b4e349f1c4f6b45e601e53f7b800e6862d877de46e4c2af189ff0e2398bef34b",
+    "approved": false,
+    "promoted": false,
+    "manual_repair": false,
+    "real_tree_modified": false
+  },
+  "acquisition_count_after": {
+    "operational": {
+      "validated_promotions": 0,
+      "attempts": 7
+    },
+    "semantic_fair_shot": {
+      "validated_promotions": 0,
+      "attempts": 6,
+      "semantic_gate_passes_before_human_review": 2
+    },
+    "rejection_layers": {
+      "capability": 5,
+      "hygiene": 2,
+      "infrastructure": 0
+    },
+    "stopping_rule_terminal": false,
+    "next_attempt": 8,
+    "interpretation": "Two consecutive small-file attempts produced correct logic and failed only the same final-newline convention. Acquisition remains 0 validated, but the current boundary includes a stable normalization-safe hygiene defect rather than seven capability failures."
+  },
+  "trace": {
+    "job_events_sha256": "7e2d2fa781c8b4c9a494b9ada8b1b81f3016c84e43af6ef0cbb07c6ef24fbf20",
+    "central_event_id": "trace-00000007",
+    "central_event_sha256": "b9bdc5f3f1b5e7376aef41b70c4aef9c939aa84780aaf3c0bcf5a7e59761ea19",
+    "global_event_count_after": 7,
+    "global_rejected_attempts_after": 7,
+    "global_validated_promotions_after": 0,
+    "indexed_event_count": 7,
+    "pending_index_count": 0,
+    "index_complete": true
+  },
+  "product_finding": {
+    "id": "single_file_raw_output_final_newline_loss",
+    "severity": "P1_acquisition_hygiene",
+    "evidence_count": 2,
+    "finding": "Two independent Ornith calls on distinct bugs produced semantically correct full-file artifacts that removed the same source file final newline. A post-series deterministic preservation rule can remove this acquisition blocker without target-specific semantic repair."
+  },
+  "cleanup": {
+    "lease_released": true,
+    "physical_slot_cache_cleared": true,
+    "pool_stopped": true,
+    "model_stopped": true,
+    "ports_closed": [12839, 12842, 12844],
+    "target_tracked_tree_clean": true
+  }
+}

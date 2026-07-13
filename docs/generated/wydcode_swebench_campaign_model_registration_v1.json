@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "type": "wydcode_swebench_campaign_model_registration",
+  "recorded_at": "2026-07-11T21:51:51Z",
+  "campaign_id": "cmp_5b7e932b1e2541ccab9dcad19e3994ba",
+  "campaign_status": "registration",
+  "registered_models": 2,
+  "required_models": 3,
+  "sealed": false,
+  "completed_cells": 0,
+  "models": [
+    {
+      "locality": "local",
+      "display_name": "Ornith 35B Q6",
+      "model_id": "ornith-1.0-35b-Q6_K.gguf",
+      "provider": "local-llama.cpp-via-AXIOM-pool",
+      "artifact_sha256": "b3da60c3643af02e7979eb47267c3046dc3f6e3a5c88b6790db12208c051116c",
+      "artifact_bytes": 28514152288
+    },
+    {
+      "locality": "local",
+      "display_name": "Devstral Small 2 24B Q4",
+      "model_id": "Devstral-Small-2-24B-Instruct-2512-Q4_K_S.gguf",
+      "provider": "local-llama.cpp-via-AXIOM-pool",
+      "artifact_sha256": "3a23a8cdce2b76b5f1338e5090be2068b3a9a1b62b8ad5277975f3e345220901",
+      "artifact_bytes": 13549816992
+    }
+  ],
+  "unfilled_slot": {
+    "required_locality": "frontier_hosted",
+    "status": "blocked_no_hosted_provider_credential_configured",
+    "substitution_policy": "do not relabel a local endpoint as a hosted frontier model"
+  },
+  "private_participant_receipts": {
+    "ornith_sha256": "9f902f99f54de331bfcfb874c168dbe39e9fbdb81eb8f77828ba8a64d95bd097",
+    "devstral_sha256": "eadb50cc62e5579de5b1cd5f07308f600d563ff26090e9850c4d36a8c23d3b0a",
+    "tokens_in_receipt": false
+  },
+  "gate_state": "predictor slate remains locked; task access remains locked; worker has no cells to evaluate"
+}

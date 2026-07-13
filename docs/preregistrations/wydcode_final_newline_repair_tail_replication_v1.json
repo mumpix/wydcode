@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "receipt_scope": "pre_inference_final_newline_repair_tail_replication",
+  "date_local": "2026-07-12",
+  "status": "sealed_before_repaired_harness_model_call",
+  "source_result_commit": "a22014786ef538b2e0db770058104148a6d0a7bf",
+  "repair_commit": "048f4541f1312b6f03a39509a758669fdca649d9",
+  "repair_hashes": {
+    "socra_harness/job/manager.py": "54d78781bca22b6079fc3594d8d6b38a7d76b8aebb24305ecc3d3fe6388965d4",
+    "test_product_regressions.py": "885a4c07f1a46e320eb43b259966cba5b7546919d80fd4cb5b4d44178f0f9f33"
+  },
+  "question": "Does deterministic preservation of an existing file's final-newline state convert the five frozen tail tasks from hygiene rejections into promotion-eligible fixes?",
+  "phases": {
+    "immutable_replay": "Pass the five already generated immutable file artifacts through only the deterministic newline normalizer and rescore the same probes. No model call and no semantic edit are allowed.",
+    "fresh_product_replication": "Run one fresh Ornith call per frozen tail task through repaired Wydcode, each under a separately erased AXIOM lease, then perform the ordinary review, approve, and promote sequence only when all gates pass."
+  },
+  "runtime": {
+    "model": "ornith-1.0-35b-Q6_K.gguf",
+    "model_sha256": "9f902f99f54de331bfcfb874c168dbe39e9fbdb81eb8f77828ba8a64d95bd097",
+    "context_tokens": 32768,
+    "max_output_tokens": 8192,
+    "temperature": 0.2,
+    "hosted_fallback": false,
+    "attempts_per_task": 1
+  },
+  "tasks": [
+    {"position": 1, "original_attempt": 6, "bug": "promotion_human_rejected is not terminal in replay", "file": "socra_harness/job/state.py", "probe_sha256": "6e85477e4a94ca9b771dda4231b33c07e9a3dae4fb918b9acc0366488de1bc97"},
+    {"position": 2, "original_attempt": 7, "bug": "job_failed retains active_task_id", "file": "socra_harness/job/state.py", "probe_sha256": "cc95b53263f37c5742db6f136c60a8b75e73e2e3803c1d07d727f004e226c2fa"},
+    {"position": 3, "original_attempt": 8, "bug": "task_blocked retains active_task_id", "file": "socra_harness/job/state.py", "probe_sha256": "36113237ac62bec7058c98f0b41f9dbfb832a7732b029bd7253247376e1d5391"},
+    {"position": 4, "original_attempt": 9, "bug": "Windows API paths are misclassified", "file": "socra_harness/scan/repo.py", "probe_sha256": "0138130531c5b4f145820b27700dabc2ee6bd5317ca75efd78054b7ce9418234"},
+    {"position": 5, "original_attempt": 10, "bug": "Python comment-only edits alter shape keys", "file": "socra_harness/scan/repo.py", "probe_sha256": "b4cc82cc57e313aa75cf082fc252f8b242cca73b1579d4eabda50559c3bcdc0b"}
+  ],
+  "decision_rule": {
+    "repair_causality": "Supported if all five immutable artifacts become byte-hygiene-clean with no changes except final-newline state and retain their prior semantic green scores.",
+    "fresh_acquisition": "Observed if at least one fresh repaired-harness task reaches hash-bound approval and promotion with all visible and held-out gates green.",
+    "full_tail_replication": "Observed only if all five fresh tasks validate; report exact count regardless."
+  },
+  "integrity": {
+    "first_five_capability_failures_not_rerun": "The repair cannot affect their semantic failures; rerunning them would measure stochastic regeneration rather than newline repair.",
+    "task_order_frozen": true,
+    "replacement_allowed": false,
+    "manual_repair": false,
+    "hidden_feedback": false,
+    "seeded_reuse_v1_must_remain_unsealed_until_this_result": true
+  }
+}

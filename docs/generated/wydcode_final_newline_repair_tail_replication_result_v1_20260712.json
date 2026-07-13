@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "receipt_scope": "final_newline_repair_tail_replication_result",
+  "date_local": "2026-07-12",
+  "status": "completed",
+  "protocol": {
+    "seal_commit": "68ffcd88556d163f8f0196637af47f6204c7d9dc",
+    "seal_sha256": "6575e32e5674a6e2ad55f0cf76f1633280c0525e8dfff64d3a4d12c98658d8af",
+    "repair_commit": "048f4541f1312b6f03a39509a758669fdca649d9",
+    "source_result_commit": "a22014786ef538b2e0db770058104148a6d0a7bf",
+    "task_count": 5,
+    "replacement_tasks": 0,
+    "hosted_fallback": false
+  },
+  "repair": {
+    "policy": "preserve_existing_file_final_newline_state",
+    "semantic_repair": false,
+    "unit_tests": "11 passed",
+    "new_file_policy": "unchanged",
+    "existing_newline_present_policy": "append one newline only when generated content removed it",
+    "existing_newline_absent_policy": "remove generated trailing CR/LF to preserve the prior state"
+  },
+  "immutable_replay": {
+    "artifacts": 5,
+    "artifacts_changed_by_exactly_one_final_newline": 5,
+    "full_suites_green": 5,
+    "held_out_probes_green": 5,
+    "semantic_content_changes": 0,
+    "decision": "repair_causality_supported"
+  },
+  "fresh_replication": {
+    "model_calls": 5,
+    "finish_reason_stop": 5,
+    "hygiene_normalization_events": 5,
+    "newline_clean_artifacts": 5,
+    "validated_promotions": 4,
+    "human_rejections": 1,
+    "infrastructure_failures": 0,
+    "result": "fresh_acquisition_observed_4_of_5",
+    "full_tail_replication": false
+  },
+  "tasks": [
+    {
+      "position": 1,
+      "bug": "promotion_human_rejected terminal replay",
+      "outcome": "validated_promotion",
+      "creator_response_sha256": "12d5c66877194440ebae6212af7ed401b7e2a2587b10ec8d651e198c2b28cbc4",
+      "staged_file_sha256": "b9a2b20992c010d9fb9ba706fe81d019fa702017dada1d625c2cd0fee99c5b28",
+      "promotion_receipt_sha256": "9203343c54d9a70562b3da5a97182f26453b8e75cea0f5ec409edc070bc608c2",
+      "events_sha256": "46437b067aa8e6c0e3afb8ff15083b19fab7f313d165227358376434dc145b1e",
+      "central_trace_sha256": "6e005077e01af11ea748fe8c90e88aa34e33f3606c005dd3fb70678dadc8a22f"
+    },
+    {
+      "position": 2,
+      "bug": "job_failed active task invariant",
+      "outcome": "validated_promotion",
+      "creator_response_sha256": "e76f189d79cc8b904e326fbb3d3b3e89b057b784573ef1265ab22def0446814e",
+      "staged_file_sha256": "31e33a26e6278637c96f56a402681e3fb1c9b4522a44342052c6d803d2a079f0",
+      "promotion_receipt_sha256": "0b7809d8189b85c0d6da3424b116286c63d77df6a2495792f23000b8f5fe9346",
+      "events_sha256": "ea16294c004e00bde93ba8490b24c755cf8e60668d5f6aaa84e81be03a95d162",
+      "central_trace_sha256": "4c32334fce2b40b3f3784c51adbe144a2ba8eccc2accd19cadc0fb9e461ccca2"
+    },
+    {
+      "position": 3,
+      "bug": "task_blocked active task invariant",
+      "outcome": "validated_promotion",
+      "creator_response_sha256": "5f2e2a4ba250e797263a6cf582cdb1320c9c254aa60b65f48f8c5ab5ec3109ad",
+      "staged_file_sha256": "d592a6ffa294ce03ecdfaca5ecf958c0fbf69fe16eb5684de3351953d67845e8",
+      "promotion_receipt_sha256": "93f5b67f011db04714ebd65a19b4f2ef88ffca02cb4f17fe71d1bf2e444c4ee1",
+      "events_sha256": "d2e3699bc7c0fffd18b8a57c6c8c6ebba477be5b29b7b8b49a31d5683a5d81d8",
+      "central_trace_sha256": "ca67af3ec0b366c7b814f88064ffdd3282d08bbf7f08e15a9f6c1ad2e2392840"
+    },
+    {
+      "position": 4,
+      "bug": "Windows API path components",
+      "outcome": "human_rejects_diff",
+      "failure_layer": "capability",
+      "failure": "The patch made API component matching case-sensitive and regressed uppercase API directories.",
+      "frozen_probe": "passed",
+      "supplemental_human_review_probe": "uppercase API path failed",
+      "creator_response_sha256": "bd8799e73968d09cca6bcb21d00021d6af241a4f85b931c695412bb50982594a",
+      "staged_file_sha256": "f5c953cd12838f0e922ff7980afbef855412dbb058f812e22cf9d9e4c998d029",
+      "rejection_sha256": "4b61e1b3a07678935b0400e8171800666fe627d42a9c8708f266572a3aab9c04",
+      "events_sha256": "a016ef9bc3f633a10e47f3f07c40094c83c7c052ae0ef9d2c65f07269fb6e3e1",
+      "central_trace_sha256": "0af3ea4bffc5c7c0e5a4f8d2ace95ccf6f9657d98b6d6b9260437755ee57d5a1"
+    },
+    {
+      "position": 5,
+      "bug": "Python comment-only shape-key stability",
+      "outcome": "validated_promotion",
+      "creator_response_sha256": "f76484bdb5321c8b2c4c1a5aa2b1b49d30d79fe730db8e28b214f94ca9cd4396",
+      "staged_file_sha256": "730d36cad15789c530e48d416ac9861deed015045b5699a8a4261475b75a3093",
+      "promotion_receipt_sha256": "cd8c286e0b02383912754ffa757b2a529c318680ad9e9381de5373b43e16de77",
+      "events_sha256": "25f0f77f5cf0e730d94dfce23161431dfe6e47711d40e35dffd8b3de6b0f07cc",
+      "central_trace_sha256": "d45243397fd05ab7b14d3f28161e5eee494720eb09e01812690b3ba7e22603dc"
+    }
+  ],
+  "trace_after": {
+    "event_count": 15,
+    "validated_promotions": 4,
+    "rejected_attempts": 11,
+    "indexed_event_count": 15,
+    "pending_index_count": 0,
+    "chain_head_sha256": "d45243397fd05ab7b14d3f28161e5eee494720eb09e01812690b3ba7e22603dc"
+  },
+  "interpretation": {
+    "finding": "The original 0/10 operational result was materially confounded by a deterministic output-hygiene defect. With only that seam repaired, fresh acquisition was 4/5 on the frozen small-file tail, while review still rejected a genuine semantic regression.",
+    "scope": "Five known small-file product bugs across two modules in one owned repository; not an IID general capability estimate.",
+    "gene_boundary": "The four promotions are validated experimental seed traces, not trusted genes. Existing n*=3 recurrence and real-use corpus admission rules remain unchanged.",
+    "seeded_reuse_consequence": "A capable external seeder is not required to bootstrap Ornith on this repaired small-file regime. The drafted rescue experiment must not seal on its original premise."
+  },
+  "cleanup": {
+    "five_separate_leases": true,
+    "physical_slot_erased_between_tasks": true,
+    "all_leases_released": true,
+    "pool_stopped": true,
+    "model_stopped": true,
+    "ports_closed": [13039, 13042, 13044],
+    "pool_wal_sha256": "de17f62aa1702df02e939c7c6093305840086946e68f1f68e3627224fef98c71"
+  }
+}

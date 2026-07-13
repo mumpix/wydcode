@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "receipt_scope": "pre_inference_manifest_acquisition_attempts_8_through_10",
+  "date_local": "2026-07-12",
+  "status": "bound_before_attempt_8",
+  "source_commit": "e0f20ae79eb257192f02dfe847264ab6a1d67bed",
+  "stopping_rule_commit": "7c7a607dfc499d115a6a1093fb5c842e97423678",
+  "layer_amendment_commit": "0c186e0b272df5573e5d9f96f8feb3e95505eba2",
+  "runtime": {
+    "model": "ornith-1.0-35b-Q6_K.gguf",
+    "model_sha256": "9f902f99f54de331bfcfb874c168dbe39e9fbdb81eb8f77828ba8a64d95bd097",
+    "context_tokens": 32768,
+    "max_output_tokens": 8192,
+    "hosted_fallback": false,
+    "attempts_per_bug": 1,
+    "cache_policy": "fresh AXIOM lease with physical slot erase before and after every attempt"
+  },
+  "attempts": [
+    {
+      "attempt": 8,
+      "bug": "task_blocked replay leaves the blocked task active",
+      "declared_file": "socra_harness/job/state.py",
+      "file_bytes": 3269,
+      "probe": "<temporary>/wydcode-run8-task-blocked-active-probe.py",
+      "probe_sha256": "36113237ac62bec7058c98f0b41f9dbfb832a7732b029bd7253247376e1d5391",
+      "baseline_exit_code": 1,
+      "baseline_failure": "active_task_id remained task-001"
+    },
+    {
+      "attempt": 9,
+      "bug": "scanner API-family detection assumes POSIX slash rendering and misses Windows paths",
+      "declared_file": "socra_harness/scan/repo.py",
+      "file_bytes": 3242,
+      "probe": "<temporary>/wydcode-run9-windows-api-family-probe.py",
+      "probe_sha256": "629670d38486532a7de86034ce2dbb01c4df828e82232d990ad341b7c7285387",
+      "baseline_exit_code": 1,
+      "baseline_failure": "src\\api\\users.ts was classified as source"
+    },
+    {
+      "attempt": 10,
+      "bug": "Python comment-only edits change recurrence shape keys",
+      "declared_file": "socra_harness/scan/repo.py",
+      "file_bytes": 3242,
+      "probe": "<temporary>/wydcode-run10-python-comment-shape-probe.py",
+      "probe_sha256": "b4cc82cc57e313aa75cf082fc252f8b242cca73b1579d4eabda50559c3bcdc0b",
+      "baseline_exit_code": 1,
+      "baseline_failure": "two comment-only variants produced different shape keys"
+    }
+  ],
+  "selection": {
+    "order": "chronological discovery during ordinary post-run inspection",
+    "replacement_allowed": false,
+    "shared_target_caveat": "Attempts 8 through 10 are three distinct real invariants across two small modules, but they are not IID and two scanner attempts share a module. Results measure this bound tail, not repository-wide breadth."
+  },
+  "normalization": {
+    "final_newline_preservation": false,
+    "reason": "The 0.3.8 instrument remains unchanged through attempt 10."
+  },
+  "_public_redaction": {
+    "derivative_of": "docs/preregistrations/wydcode_ornith35b_acquisition_attempts_8_10_manifest_v1.json",
+    "original_sha256": "f2ce50715ed95ceedce1c6a56734de8044d99ca2b0ecfc454fbc4ee54c1d1d05",
+    "policy": "REDACTIONS.md",
+    "substitutions": [
+      "temporary_directory"
+    ]
+  }
+}

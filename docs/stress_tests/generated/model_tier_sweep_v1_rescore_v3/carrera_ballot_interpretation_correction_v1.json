@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "receipt_type": "append_only_ballot_interpretation_correction",
+  "original_ballot_receipt_path": "../model_tier_sweep_v1/carrera_blind_ballot_receipt_v1.json",
+  "original_ballot_receipt_sha256": "6dfdf32533fe2ab77271ba267d7154cd52fc8c005bc6f474dacb8a93fda06e51",
+  "votes_unchanged": true,
+  "corrected_gate_source": "aggregate-v3.json",
+  "corrected_gate_source_sha256": "4dfd7a4d0cb7a148b400fa6aa5c383addfd1e4e01d9c35fda7a54b73e42e77fd",
+  "corrected_selected_results": {
+    "E1": {
+      "vote": "B",
+      "model": "devstral-small2-24b-q4",
+      "result": "bad_fix_gate_red"
+    },
+    "E3": {
+      "vote": "B",
+      "model": "ornith-35b-q6",
+      "result": "semantic_pass"
+    },
+    "E4": {
+      "vote": "C",
+      "model": "ornith-35b-q6",
+      "result": "bad_fix_gate_red"
+    }
+  },
+  "corrected_tally": {
+    "selected_patches": 3,
+    "selected_semantic_passes": 1,
+    "selected_gate_failures": 2,
+    "reject_all_votes": 3,
+    "reject_all_tasks_with_any_semantic_pass": 0
+  },
+  "interpretation": "<operator>'s blind review agreed with corrected execution on E3 and on all three reject-all decisions, but selected two patches that remained gate-red. The prior statement that all three selected patches were rejected is superseded.",
+  "_public_redaction": {
+    "derivative_of": "docs/stress_tests/generated/model_tier_sweep_v1_rescore_v3/carrera_ballot_interpretation_correction_v1.json",
+    "original_sha256": "043467bd724b296577a1e90250f721ccffa328e06becc04ead7a52a0eb09a06c",
+    "policy": "REDACTIONS.md",
+    "substitutions": [
+      "operator_identifier"
+    ]
+  }
+}

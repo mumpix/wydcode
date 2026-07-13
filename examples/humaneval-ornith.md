@@ -1,11 +1,15 @@
-# Example: Ornith HumanEval with Socra Harness
+# Example: Ornith HumanEval with wydcode
 
 ```bash
-socra-harness eval humaneval \
+MODEL_PATH="$HOME/models/ornith-1.0-35b-Q6_K.gguf"
+LLAMA_CLI="$HOME/src/llama.cpp/build/bin/llama-cli"
+TASKS_PATH="$HOME/benchmarks/humaneval-openai-full-164.jsonl"
+
+wydcode eval humaneval \
   --name ornith \
-  --model <models>/ornith-1.0-35b-Q6_K.gguf \
-  --llama-cli <workspace>/axiom-llama-cpp/build-desktop/bin/llama-cli \
-  --tasks <workspace>/mumpixDB/benchmarks/frontier-coding/fixtures/humaneval-openai-full-164.jsonl \
+  --model "$MODEL_PATH" \
+  --llama-cli "$LLAMA_CLI" \
+  --tasks "$TASKS_PATH" \
   --mode socra \
   --gpu-layers 999 \
   --no-cpu-fallback
@@ -21,5 +25,5 @@ Known local result from the corrected harness:
 Open the terminal UI in another shell:
 
 ```bash
-socra-harness tui --state-dir .socra
+wydcode tui --state-dir .socra
 ```

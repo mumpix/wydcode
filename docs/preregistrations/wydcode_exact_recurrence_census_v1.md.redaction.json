@@ -1,0 +1,9 @@
+{
+  "receipt_type": "public_redaction_provenance",
+  "derivative_of": "docs/preregistrations/wydcode_exact_recurrence_census_v1.md",
+  "original_sha256": "8ace86e854b3ecf7685d6fc060145b96ef65ee92510115e14e7ebccb45c86664",
+  "policy": "REDACTIONS.md",
+  "substitutions": [
+    "operator_identifier"
+  ]
+}

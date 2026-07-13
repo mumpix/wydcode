@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "receipt_scope": "npm_registry_release_verification",
+  "timestamp_utc": "2026-07-12T21:59:04Z",
+  "package": "wydcode",
+  "version": "0.3.9",
+  "tag": "v0.3.9",
+  "tag_object": "75650f4c8a131ad4d42a2588f6f1c72a7f830dbc",
+  "source_commit": "83030a0ba0502b178f18d4a6aeba9cbf5345d73c",
+  "tarball_sha256": "08d78de3802dc1d9497298c009fca1cc6fecd3b937a7a6f5d4803af5d1432975",
+  "expected_npm_shasum": "9a29dec45cf95fcd11e46c4379f2aa54957f9dbd",
+  "registry_npm_shasum": "9a29dec45cf95fcd11e46c4379f2aa54957f9dbd",
+  "registry_integrity": "sha512-fMt3Miw279oSliwuWSG+DjxswACqD8LefIc642Gih9NU+BYHvt8RZbrGato/dnBhNTcXGY9sbJppHfX6MXxe2A==",
+  "registry_tarball": "https://registry.npmjs.org/wydcode/-/wydcode-0.3.9.tgz",
+  "tag_registry_byte_match": true,
+  "latest": "0.3.9",
+  "files": 35,
+  "packed_bytes": 82381,
+  "unpacked_bytes": 357615,
+  "license": "BUSL-1.1",
+  "verification": {
+    "unit_tests": "12/12 passed",
+    "external_tarball_install": "passed",
+    "external_repo_init": "passed; config written to caller repo and not node_modules",
+    "packed_newline_normalizer": "passed",
+    "builder_path_leak_scan": "zero matches",
+    "registry_redownload_cmp": "byte-identical"
+  },
+  "prepublication_findings": [
+    {
+      "finding": "relative output directory was interpreted by npm as a GitHub package shorthand",
+      "resolution": "build script resolves output directories against the canonical repository root before npm pack",
+      "published_artifact_affected": false
+    },
+    {
+      "finding": "regex-based version renderer initially lacked its re import",
+      "resolution": "import restored and arbitrary-prior-version regression test added",
+      "published_artifact_affected": false
+    }
+  ],
+  "evidence_boundary": {
+    "validated_experimental_seeds": 4,
+    "real_repository_retrieval_events": 0,
+    "real_repository_validated_reuse_events": 0,
+    "claim": "0.3.9 enables validated trace acquisition by preserving existing final-newline state; it does not yet demonstrate retrieval or reuse"
+  }
+}

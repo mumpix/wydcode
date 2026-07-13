@@ -1,0 +1,9 @@
+{
+  "receipt_type": "public_redaction_provenance",
+  "derivative_of": "docs/preregistrations/wydcode_swebench_blind_model_campaign_v1.md",
+  "original_sha256": "0f21649aa800c3d4454afb3082de137972762829d64194989c67de1877e0159e",
+  "policy": "REDACTIONS.md",
+  "substitutions": [
+    "operator_identifier"
+  ]
+}

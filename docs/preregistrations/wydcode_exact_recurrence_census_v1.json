@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "protocol_id": "wydcode_exact_recurrence_census_v1",
+  "status": "complete_historical_evidence_insufficient",
+  "result": {
+    "file": "wydcode_exact_recurrence_census_v1_result.json",
+    "repositories_scanned": 12,
+    "issues_admitted": 3006,
+    "assignable_cards": 0,
+    "selected_repository": null,
+    "writeback_v1_may_seal": false
+  },
+  "purpose": "measure_exact_recurrence_base_rate_before_writeback_corpus_selection",
+  "forbidden_actions": [
+    "mint_brp",
+    "creator_call",
+    "context_injection",
+    "paired_arm_execution",
+    "solution_diff_inspection",
+    "post_result_key_loosening"
+  ],
+  "exact_key_fields": [
+    "canonical_repository_identity",
+    "repository_relative_owning_production_path",
+    "owning_production_symbol_or_exported_api",
+    "normalized_violated_invariant_signature"
+  ],
+  "compiler_repetitions": 3,
+  "minimum_instances_per_eligible_key": 4,
+  "minimum_eligible_keys_per_repository": 4,
+  "minimum_potential_null_tasks": 10,
+  "minimum_potential_hard_negatives": 5,
+  "repository_selection": "first_eligible_in_frozen_manifest_order",
+  "no_eligible_repository_outcome": "insufficient_exact_recurrence",
+  "binding": {
+    "file": "wydcode_exact_recurrence_census_v1_binding.json",
+    "seal_commit": "git_commit_containing_binding",
+    "candidate_manifest_sha256": "fb431c7939c25dca73d47c5844b74d198971a4ef438811b8e8b5b7d2f6c8cfdf",
+    "maximum_repositories_to_scan": 12,
+    "history_window": [
+      "2021-01-01T00:00:00Z",
+      "2025-12-31T23:59:59Z"
+    ],
+    "trace_key_compiler_sha256": "5ef7b96b6383b81f2749a2e1750a4f19cf36eb522fa544d767af38c23ddc7d4c",
+    "normalization_grammar_sha256": "e036b949e1a4eccf6ff7b13bff8721621c6aa2ef5af4e8f2c78d79cd8d6af409",
+    "card_normalizer_sha256": "5ef7b96b6383b81f2749a2e1750a4f19cf36eb522fa544d767af38c23ddc7d4c",
+    "operator": "Codex local agent",
+    "seal_authority_and_role_custodian": "<operator>",
+    "planned_start_not_before": "2026-07-10T22:45:00-07:00"
+  },
+  "outcomes": [
+    "eligible_corpus_found",
+    "insufficient_exact_recurrence",
+    "candidate_manifest_invalid",
+    "historical_evidence_insufficient",
+    "compiler_nondeterministic",
+    "schema_or_compiler_drift"
+  ],
+  "_public_redaction": {
+    "derivative_of": "docs/preregistrations/wydcode_exact_recurrence_census_v1.json",
+    "original_sha256": "abb1a1fbbf4381385c9ecf3669509f683979e9e6ccd5a3d8d1ff275140458768",
+    "policy": "REDACTIONS.md",
+    "substitutions": [
+      "operator_identifier"
+    ]
+  }
+}

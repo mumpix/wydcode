@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "receipt_type": "wydcode_public_source_release",
+  "date": "2026-07-12",
+  "version": "0.4.1",
+  "status": "merged_audited_and_tagged",
+  "private_canonical_source": {
+    "commit": "3e434032a88664ac32e74578281e1362aff06c38",
+    "tag": "v0.4.1"
+  },
+  "public_derivative": {
+    "repository": "https://github.com/mumpix/wydcode",
+    "pull_request": "https://github.com/mumpix/wydcode/pull/1",
+    "merge_commit": "e388aa994f62836a2e4447760bc3e70566bcf619",
+    "tag": "v0.4.1",
+    "tag_commit": "e388aa994f62836a2e4447760bc3e70566bcf619",
+    "merge_strategy": "squash",
+    "tracked_files_audited": 126
+  },
+  "verification": {
+    "required_github_audit_check": "passed",
+    "public_release_scanner": "passed",
+    "public_python_tests": "22 passed",
+    "current_tree_private_path_findings": 0,
+    "npm_artifact_version": "0.4.1",
+    "npm_artifact_byte_verified": true
+  },
+  "curation": {
+    "included": [
+      "product and runtime source",
+      "focused regression tests",
+      "exact-key compiler and zero-limit probe",
+      "behavior-card examples",
+      "small-file gene-mint preregistration",
+      "index repair, read-half, first-gene, and registry receipts"
+    ],
+    "excluded": [
+      "private model reveal keys",
+      "hidden benchmark gates and answer keys",
+      "benchmark cell outputs",
+      "private evaluation services and model-tier runners",
+      "private naming and launch deliberations"
+    ]
+  },
+  "historical_caveat": {
+    "scope": "pre-existing public commits before 0.4.1",
+    "finding": "older diffs contain builder and temporary fixture path strings that are absent from the current tree",
+    "secret_or_source_ip_exposed": false,
+    "changed_by_this_release": false,
+    "future_action": "treat any full-history rewrite as a separate, explicitly authorized repository migration"
+  },
+  "evidence_boundary": {
+    "retrieval_ready_genes": 1,
+    "retrieval_fires": 0,
+    "validated_reuses": 0,
+    "learning_claimed": false
+  }
+}

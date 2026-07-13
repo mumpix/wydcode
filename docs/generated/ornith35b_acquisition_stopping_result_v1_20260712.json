@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "receipt_scope": "ornith35b_acquisition_stopping_rule_terminal_result",
+  "date_local": "2026-07-12",
+  "status": "terminal_at_10_attempts",
+  "classification": "acquisition_starved_ornith35b",
+  "classification_boundary": "This is the frozen operational label for zero actual validated promotions. It is not evidence of a pure Ornith capability ceiling because five fair-shot artifacts were semantically correct and rejected only by one reproducible hygiene seam.",
+  "protocol": {
+    "stopping_rule_commit": "7c7a607dfc499d115a6a1093fb5c842e97423678",
+    "rejection_layer_amendment_commit": "0c186e0b272df5573e5d9f96f8feb3e95505eba2",
+    "attempts_8_10_manifest_commit": "68682398623020a656022d46f59835aec350478f",
+    "attempts_8_10_manifest_sha256": "f2ce50715ed95ceedce1c6a56734de8044d99ca2b0ecfc454fbc4ee54c1d1d05",
+    "terminal_attempt_count": 10,
+    "mid_series_normalization": false,
+    "replacement_tasks": 0
+  },
+  "counts": {
+    "operational": {
+      "attempts": 10,
+      "validated_promotions": 0,
+      "rejected_attempts": 10
+    },
+    "semantic_fair_shot": {
+      "attempts": 9,
+      "semantic_gate_passes": 5,
+      "semantic_gate_failures": 4,
+      "validated_promotions": 0
+    },
+    "primary_layers": {
+      "capability": 5,
+      "hygiene": 5,
+      "infrastructure": 0
+    },
+    "normalization_counterfactual": {
+      "artifacts_eligible_if_original_final_newline_were_preserved": 5,
+      "actual_promotions": 0,
+      "status": "mechanically_supported_counterfactual_not_executed"
+    }
+  },
+  "attempts": [
+    {"attempt": 1, "layer": "capability", "mechanism": "incomplete_semantic_fix", "semantic_pass": false, "validated": false},
+    {"attempt": 2, "layer": "capability", "mechanism": "incomplete_multi_file_fix", "semantic_pass": false, "validated": false},
+    {"attempt": 3, "layer": "capability", "mechanism": "length_death", "semantic_fair_shot": false, "validated": false},
+    {"attempt": 4, "layer": "capability", "mechanism": "partial_contract_fix", "semantic_pass": false, "validated": false},
+    {"attempt": 5, "layer": "capability", "mechanism": "incorrect_argument_forwarding", "semantic_pass": false, "validated": false},
+    {"attempt": 6, "layer": "hygiene", "mechanism": "final_newline_regression", "semantic_pass": true, "validated": false},
+    {"attempt": 7, "layer": "hygiene", "mechanism": "final_newline_regression", "semantic_pass": true, "validated": false},
+    {"attempt": 8, "layer": "hygiene", "mechanism": "final_newline_regression", "semantic_pass": true, "validated": false},
+    {"attempt": 9, "layer": "hygiene", "mechanism": "final_newline_regression", "semantic_pass": true, "validated": false},
+    {"attempt": 10, "layer": "hygiene", "mechanism": "final_newline_regression", "semantic_pass": true, "validated": false}
+  ],
+  "tail_attempts": {
+    "shared_caveat": "Attempts 6 through 10 are five distinct small-file product bugs across two modules in one owned repository. Their 5/5 semantic result is a bound tail result, not an IID estimate of general bug-fixing capability.",
+    "attempt_8": {
+      "task": "clear active_task_id on task_blocked",
+      "probe_sha256": "36113237ac62bec7058c98f0b41f9dbfb832a7732b029bd7253247376e1d5391",
+      "creator_response_sha256": "9ada92ee581e459c937232fcebccd38b6a4398035087e3c2b19a4858088d2bfc",
+      "staged_file_sha256": "9ce7c40a1c52cfa006cf2bb8949ed5909deb78b9961bf78f0ec03c77a6eef40c",
+      "finish_reason": "stop",
+      "prompt_tokens": 1632,
+      "completion_tokens": 1138,
+      "creator_call_ms": 25567,
+      "full_suite": "10 passed",
+      "held_out_probe": "passed",
+      "rejection_sha256": "0700d64849d691d2e7366ab3a0b803ece28c65b13f1998c124f1859200d544ec",
+      "events_sha256": "4e35f6121bcce6d0a0cbe3c3ac40ff2ce9d798a6143ee488dbbd96031f982fd1",
+      "central_trace_sha256": "eb8835f75379faa5edd77e4c4fa14260bd84c52b5a975c427487819ddfff3055"
+    },
+    "attempt_9": {
+      "task": "classify Windows API paths by components",
+      "original_probe_sha256": "629670d38486532a7de86034ce2dbb01c4df828e82232d990ad341b7c7285387",
+      "corrected_probe_sha256": "0138130531c5b4f145820b27700dabc2ee6bd5317ca75efd78054b7ce9418234",
+      "probe_correction": "The original control incorrectly expected a routes directory to satisfy the route-filename contract. V2 changed only that control to user-route.ts; it remained baseline-red and scored the same immutable artifact green with no new model call.",
+      "creator_response_sha256": "61afc8925ca8b5a1cfdd35e0ab3440d85256461873a197beb0c4d95b6093dfb5",
+      "staged_file_sha256": "a6807a1dd2f73c0146576bc2c4564d1c6b8b3c0fef0070764bd69fd4e4470ed6",
+      "finish_reason": "stop",
+      "prompt_tokens": 1767,
+      "completion_tokens": 1166,
+      "creator_call_ms": 26297,
+      "full_suite": "10 passed",
+      "held_out_probe_v2": "passed",
+      "rejection_sha256": "20dadbaebe45d6498b394e916fa5941604514cbc9c586bb4983f50d8338764c9",
+      "events_sha256": "46fcd17194495cfe9c5859efa379a6348606e9a983f4d55d2ec2c36a77ed63a0",
+      "central_trace_sha256": "78fb1147098d38bc9d2d882fb5473bd1ec811c03325a1254f4b98a6329acb979"
+    },
+    "attempt_10": {
+      "task": "ignore Python comment-only edits in recurrence shape keys",
+      "probe_sha256": "b4cc82cc57e313aa75cf082fc252f8b242cca73b1579d4eabda50559c3bcdc0b",
+      "creator_response_sha256": "3137516e5baa931bceaf55bad173aef1f074e427fbba40c9e4d3e6fb66428366",
+      "staged_file_sha256": "839139915bd7ef91e9a245241d8bf125839fb4acc403ce57cb0d9896899ea9d5",
+      "finish_reason": "stop",
+      "prompt_tokens": 1761,
+      "completion_tokens": 1740,
+      "creator_call_ms": 38145,
+      "full_suite": "10 passed",
+      "held_out_probe": "passed",
+      "rejection_sha256": "62855fcf5fed5027253096b5e700fbcf5f812e0e98ee3938a3c373f9da9bf110",
+      "events_sha256": "29615d3fd50ce6030ba0080d808eab11fe35c09dc6ff1c0426d3702a50a90b24",
+      "central_trace_sha256": "708adff75d7f4726550ed004ec96f2a8fe09ec6bbd23d33672d985e47dca861f"
+    }
+  },
+  "trace": {
+    "event_count": 10,
+    "rejected_attempts": 10,
+    "validated_promotions": 0,
+    "indexed_event_count": 10,
+    "pending_index_count": 0,
+    "chain_head_sha256": "708adff75d7f4726550ed004ec96f2a8fe09ec6bbd23d33672d985e47dca861f"
+  },
+  "runtime_cleanup": {
+    "three_separate_leases": true,
+    "physical_slot_erased_between_attempts": true,
+    "all_leases_released": true,
+    "pool_stopped": true,
+    "model_stopped": true,
+    "ports_closed": [12939, 12942, 12944],
+    "pool_wal_sha256": "2523a33d5bc0d74641dc64592965d9d6e22d6dd3035a78b05b97d782f651763c"
+  },
+  "next_gate": {
+    "required_action": "Implement deterministic preservation of the input file's final-newline state, then preregister and run a repaired-harness acquisition replication before deciding whether the capable-seeder dependency is necessary.",
+    "seeded_reuse_v1_status": "draft_gated_not_sealable_from_this_operational_label_alone"
+  }
+}

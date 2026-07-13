@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "grammar_id": "exact_recurrence_normalization_v1",
+  "repository_identity": {
+    "accepted_shape": "github.com/<owner>/<repo>",
+    "normalization": ["strip transport prefix", "strip .git suffix", "lowercase"]
+  },
+  "owning_path": {
+    "required": true,
+    "repository_relative": true,
+    "separator": "/",
+    "strip_line_and_column_suffix": true,
+    "reject_absolute_or_parent_escape": true
+  },
+  "owning_symbol_or_api": {
+    "required": true,
+    "cardinality": 1,
+    "case_sensitive": true,
+    "pattern": "^[A-Za-z_$][A-Za-z0-9_$.#:\\-/]*$"
+  },
+  "invariant": {
+    "structured_fields": [
+      "error_or_assertion_class",
+      "operation",
+      "expected_relation"
+    ],
+    "normalization": ["trim", "lowercase", "collapse ASCII whitespace"],
+    "semantic_inference": false,
+    "synonym_expansion": false
+  },
+  "failure_policy": "recurrence_key_unassignable",
+  "approximate_fallback": false
+}

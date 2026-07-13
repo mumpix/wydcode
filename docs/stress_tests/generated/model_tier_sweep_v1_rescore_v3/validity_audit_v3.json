@@ -1,0 +1,68 @@
+{
+  "schema_version": 3,
+  "receipt_type": "model_tier_sweep_validity_audit",
+  "status": "complete",
+  "original_aggregate": {
+    "path": "../model_tier_sweep_v1/aggregate.json",
+    "sha256": "f6632b00bf05c9fc57e5735251e726ec086888c8e9084cb7c4fe926beb683f57",
+    "reported_semantic_passes": 0,
+    "status": "superseded_for_gate_and_semantic_interpretation"
+  },
+  "final_rescore": {
+    "path": "aggregate-v3.json",
+    "sha256": "4dfd7a4d0cb7a148b400fa6aa5c383addfd1e4e01d9c35fda7a54b73e42e77fd",
+    "runner_sha256": "ccb115743e3d0aa0a2c3bc3cb00ffa880224fe368fb786ee2013f4dcf82d6245",
+    "model_calls": 0,
+    "artifacts_modified": false,
+    "semantic_passes": 3,
+    "semantic_trials": 18,
+    "passing_cells": [
+      "e3--gemma4-coding-12b-q4",
+      "e3--devstral-small2-24b-q4",
+      "e3--ornith-35b-q6"
+    ],
+    "per_model_semantic_passes": {
+      "devstral-small2-24b-q4": "1/6",
+      "gemma4-coding-12b-q4": "1/6",
+      "ornith-35b-q6": "1/6"
+    },
+    "product_envelope_floor": "5/6",
+    "product_envelope_cleared": false
+  },
+  "rig_findings": [
+    {
+      "id": "probe_babel_environment_missing",
+      "effect": "Day.js probes failed during extensionless import resolution before reaching assertions.",
+      "affected_original_probe_attempts": 11,
+      "correction": "BABEL_ENV=test"
+    },
+    {
+      "id": "hidden_jest_cache_not_disabled",
+      "effect": "A hidden test patched after the visible suite could reuse the pre-patch Jest transform. E4 Devstral was recorded hidden-green originally but fails the uncached hidden assertions.",
+      "correction": "--no-cache on hidden Jest execution"
+    }
+  ],
+  "e1_load_bearing_check": {
+    "prior_exam_receipt_path": "../../dayjs_exam_contract_metrics_v1.md",
+    "prior_exam_receipt_sha256": "94e0a596d4c923598d96caa990dd412bda211a068d49ef105f339770d834684b",
+    "prior_exam_observation": "clean_pass; different-but-correct state initialization",
+    "tonight_ornith_diff_sha256": "6be054fa192d86d792a91e5aafd06ab1d54687a70e54c9102c010cf10f1e0205",
+    "tonight_ornith_change": "Renamed wrapper parameter unit to locale while the body still referenced unit.",
+    "tonight_visible_failure": "ReferenceError: unit is not defined",
+    "tonight_hidden_failure": "ReferenceError: unit is not defined",
+    "same_as_prior_passing_fix": false,
+    "e1_model_failure_is_genuine": true,
+    "known_good_counterfactual": {
+      "pre_fix_commit": "f0a0b546b074b3b511c2319a1ce83d412894b91f",
+      "source_fix_commit": "061aa7ed6c31696974665fc9b11a74d30841ebed",
+      "source_file_sha256": "3e2170e1dc6b6b3c63e77c407b8f1e1427c043a6fb6f55d15875036bd9dc9c09",
+      "hidden_gate_sha256": "02c0767b96872f0197979a68ff9106aa93b9a9711fe50cf0fabe684167e64211",
+      "probe_sha256": "cc912ee8beac95f0fe4fa06e408b46d4e44316e6380b7e5c1f74445e7dd80962",
+      "visible_suite": "green_89_of_89",
+      "hidden_gate": "green_28_of_28_no_cache",
+      "probe": "green_with_BABEL_ENV_test",
+      "full_suite": "green_89_of_89"
+    }
+  },
+  "interpretation": "The original 0/18 headline is invalid. The corrected result is 3/18, with every model passing E3 and scoring 1/6 overall. E1 remains a genuine generation miss, while the rig defects materially over-rejected E3 and misreported at least one cached hidden gate."
+}

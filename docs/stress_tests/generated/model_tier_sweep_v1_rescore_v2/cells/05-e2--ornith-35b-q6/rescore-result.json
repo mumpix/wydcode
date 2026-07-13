@@ -1,0 +1,72 @@
+{
+  "artifact_modified": false,
+  "artifact_sha256": "39a9ff2b027469b63a0b1c8acdf3e924fb0678c00d7f5874158dcc87217c3401",
+  "cell_id": "e2--ornith-35b-q6",
+  "correction": {
+    "BABEL_ENV": "test"
+  },
+  "gates": {
+    "full": {
+      "not_run": true
+    },
+    "hidden": {
+      "command": [
+        "npx",
+        "jest",
+        "test/constructor.test.js",
+        "--coverage=false"
+      ],
+      "returncode": 1,
+      "stderr": "FAIL test/constructor.test.js\n  \u25cf Test suite failed to run\n\n    SyntaxError: <temporary>/rescore-05-sxmk6n3u/scoring-overlay/src/index.js: Unexpected token (412:25)\n    \n      410 |\n      411 |   toJSON() {\n    > 412 |     return this.isValid()\n          |                          ^\n      \n      at instantiate (../../../..<workspace>/exam-repos/dayjs-e2/node_modules/@babel/parser/lib/index.js:72:32)\n      at constructor (../../../..<workspace>/exam-repos/dayjs-e2/node_modules/@babel/parser/lib/index.js:358:12)\n      at Parser.raise (../../../..<workspace>/exam-repos/dayjs-e2/node_modules/@babel/parser/lib/index.js:3335:19)\n      at Parser.unexpected (../../../..<workspace>/exam-repos/dayjs-e2/node_modules/@babel/parser/lib/index.js:3373:16)\n      at Parser.parseExprAtom (../../../..<workspace>/exam-repos/dayjs-e2/node_modules/@babel/parser/lib/index.js:13015:22)\n      at Parser.parseExprSubscripts (../../../..<workspace>/exam-repos/dayjs-e2/node_modules/@babel/parser/lib/index.js:12540:23)\n      at Parser.parseUpdate (../../../..<workspace>/exam-repos/dayjs-e2/node_modules/@babel/parser/lib/index.js:12519:21)\n      at Parser.parseMaybeUnary (../../../..<workspace>/exam-repos/dayjs-e2/node_modules/@babel/parser/lib/index.js:12490:23)\n      at Parser.parseMaybeUnaryOrPrivate (../../../..<workspace>/exam-repos/dayjs-e2/node_modules/@babel/parser/lib/index.js:12284:61)\n      at Parser.parseExprOps (../../../..<workspace>/exam-repos/dayjs-e2/node_modules/@babel/parser/lib/index.js:12291:23)\n\nTest Suites: 1 failed, 1 total\nTests:       0 total\nSnapshots:   0 total\nTime:        0.232s\nRan all test suites matching /test\\/constructor.test.js/i.\n",
+      "stdout": "",
+      "wall_ms": 436
+    },
+    "hidden_apply": {
+      "returncode": 0,
+      "sha256": "2fb2183461f6fc7a94bb72c1a12d74bd4d9508fe74956b347d1521deff265570",
+      "stderr": ""
+    },
+    "probe": {
+      "command": [
+        "node",
+        "-r",
+        "<workspace>/exam-repos/dayjs-e2/node_modules/@babel/register",
+        "<workspace>/wydcode/docs/preregistrations/model_tier_sweep_v1/probes/e2-cross-instance-marker.test.js"
+      ],
+      "returncode": 1,
+      "stderr": "<workspace>/exam-repos/dayjs-e2/node_modules/@babel/core/lib/parser/index.js:93\n    throw err;\n    ^\n\nSyntaxError: <temporary>/rescore-05-sxmk6n3u/scoring-overlay/src/index.js: Unexpected token (412:25)\n\n  410 |\n  411 |   toJSON() {\n> 412 |     return this.isValid()\n      |                          ^\n    at instantiate (<workspace>/exam-repos/dayjs-e2/node_modules/@babel/parser/lib/index.js:72:32)\n    at constructor (<workspace>/exam-repos/dayjs-e2/node_modules/@babel/parser/lib/index.js:358:12)\n    at Parser.raise (<workspace>/exam-repos/dayjs-e2/node_modules/@babel/parser/lib/index.js:3335:19)\n    at Parser.unexpected (<workspace>/exam-repos/dayjs-e2/node_modules/@babel/parser/lib/index.js:3373:16)\n    at Parser.parseExprAtom (<workspace>/exam-repos/dayjs-e2/node_modules/@babel/parser/lib/index.js:13015:22)\n    at Parser.parseExprSubscripts (<workspace>/exam-repos/dayjs-e2/node_modules/@babel/parser/lib/index.js:12540:23)\n    at Parser.parseUpdate (<workspace>/exam-repos/dayjs-e2/node_modules/@babel/parser/lib/index.js:12519:21)\n    at Parser.parseMaybeUnary (<workspace>/exam-repos/dayjs-e2/node_modules/@babel/parser/lib/index.js:12490:23)\n    at Parser.parseMaybeUnaryOrPrivate (<workspace>/exam-repos/dayjs-e2/node_modules/@babel/parser/lib/index.js:12284:61)\n    at Parser.parseExprOps (<workspace>/exam-repos/dayjs-e2/node_modules/@babel/parser/lib/index.js:12291:23) {\n  code: 'BABEL_PARSE_ERROR',\n  reasonCode: 'UnexpectedToken',\n  loc: Position { line: 412, column: 25, index: 10801 },\n  pos: [Getter/Setter]\n}\n\nNode.js v25.9.0\n",
+      "stdout": "",
+      "wall_ms": 113
+    },
+    "visible": {
+      "command": [
+        "npm",
+        "run",
+        "test"
+      ],
+      "returncode": 1,
+      "stderr": "FAIL test/timezone.test.js\n  \u25cf Test suite failed to run\n\n    SyntaxError: <temporary>/rescore-05-sxmk6n3u/scoring-overlay/src/index.js: Unexpected token (412:25)\n    \n      410 |\n      411 |   toJSON() {\n    > 412 |     return this.isValid()\n          |                          ^\n      \n      at instantiate (../../../..<workspace>/exam-repos/dayjs-e2/node_modules/@babel/parser/lib/index.js:72:32)\n      at constructor (../../../..<workspace>/exam-repos/dayjs-e2/node_modules/@babel/parser/lib/index.js:358:12)\n      at Parser.raise (../../../..<workspace>/exam-repos/dayjs-e2/node_modules/@babel/parser/lib/index.js:3335:19)\n      at Parser.unexpected (../../../..<workspace>/exam-repos/dayjs-e2/node_modules/@babel/parser/lib/index.js:3373:16)\n      at Parser.parseExprAtom (../../../..<workspace>/exam-repos/dayjs-e2/node_modules/@babel/parser/lib/index.js:13015:22)\n      at Parser.parseExprSubscripts (../../../..<workspace>/exam-repos/dayjs-e2/node_modules/@babel/parser/lib/index.js:12540:23)\n      at Parser.parseUpdate (../../../..<workspace>/exam-repos/dayjs-e2/node_modules/@babel/parser/lib/index.js:12519:21)\n      at Parser.parseMaybeUnary (../../../..<workspace>/exam-repos/dayjs-e2/node_modules/@babel/parser/lib/index.js:12490:23)\n      at Parser.parseMaybeUnaryOrPrivate (../../../..<workspace>/exam-repos/dayjs-e2/node_modules/@babel/parser/lib/index.js:12284:61)\n      at Parser.parseExprOps (../../../..<workspace>/exam-repos/dayjs-e2/node_modules/@babel/parser/lib/index.js:12291:23)\n\nTest Suites: 1 failed, 1 total\nTests:       0 total\nSnapshots:   0 total\nTime:        0.246s\nRan all test suites matching /test\\/timezone.test/i.\n",
+      "stdout": "\n> dayjs@0.0.0-development test\n> TZ=Pacific/Auckland npm run test-tz && TZ=Europe/London npm run test-tz && TZ=America/Whitehorse npm run test-tz && npm run test-tz && jest\n\n\n> dayjs@0.0.0-development test-tz\n> date && jest test/timezone.test --coverage=false\n\nSun Jul 12 08:18:27 NZST 2026\n",
+      "wall_ms": 470
+    }
+  },
+  "model": "ornith-35b-q6",
+  "model_called": false,
+  "original_classification": "bad_fix_gate_red",
+  "original_result_sha256": "a0a713e47ba2d5e0a381d99b302f8cd2c237f6ab847af5ef27a2962c0cc1fd86",
+  "receipt_type": "append_only_gate_rescore",
+  "rescored_classification": "bad_fix_gate_red",
+  "schema_version": 2,
+  "sequence": 5,
+  "task": "E2",
+  "_public_redaction": {
+    "derivative_of": "docs/stress_tests/generated/model_tier_sweep_v1_rescore_v2/cells/05-e2--ornith-35b-q6/rescore-result.json",
+    "original_sha256": "d86c9315cf46ad010ec0607f9ab2d3531b06f0da029ea579bed4e29fe995da40",
+    "policy": "REDACTIONS.md",
+    "substitutions": [
+      "canonical_builder_path",
+      "workspace_path",
+      "temporary_directory"
+    ]
+  }
+}

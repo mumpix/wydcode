@@ -1,0 +1,4145 @@
+{
+  "artifact_id": "dayjs_moment_transfer_v3_calibration_score_distribution_v1",
+  "manifest": {
+    "artifact_id": "dayjs_moment_transfer_v3_calibration_router_scores_v1",
+    "created_unix": 1783741695.382858,
+    "endpoint": "http://127.0.0.1:25140/v1",
+    "model": "ornith-1.0-35b-Q6_K",
+    "batch_size": 1,
+    "max_tokens": 2048,
+    "expected_scoring_calls": 480,
+    "frozen_v2_helper_sha256": "376304735968da0596536ac6fd7b34a7d952296eb0dc8b46f2f4f123c621577d",
+    "calibration_set_sha256": "f697b655179e5651a5e692cd6cb6edbd0c13c17ece25655b718926ddfa80e8a7",
+    "calibration_labels_sha256": "b972acde58107fd216de45af1003d8090352aaaa5a5fcedf38bad415dd5c5d97",
+    "gene_pack_sha256": "d59f72c90208d18478d7e83e99b72f06a57c18b7013b767076d2c40ed359d212",
+    "router_prompt_sha256": "9f3d6770df0401a85525f5a0a56058c462660269a81a9acc8bdba237274fade1",
+    "router_schema_sha256": "2025f2158b8e1263a9d0b10f5144db2f96e05304586f116eadafe0d56f1fc6c1",
+    "router_grammar_sha256": "468cecab606374655ffd5c00b388590632df1898d5e455f47856007f36568c4f"
+  },
+  "task_summaries": [
+    {
+      "task_id": "CAL-P01-format-unsupported-year-tokens",
+      "label_type": "positive",
+      "relevant_gene_ids": [
+        "moment.format.token-cache-and-long-format-expansion.v1",
+        "moment.parse.unknown-token-literal-regex.v1"
+      ],
+      "relevant_scores": [
+        0.4,
+        0.0
+      ],
+      "irrelevant_scores": [
+        0.0,
+        0.0,
+        0.0,
+        0.1,
+        0.0,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.0,
+        0.0,
+        0.1,
+        0.1,
+        0.0,
+        0.1,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.1,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.1,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.1,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.1
+      ],
+      "max_score": 0.4,
+      "top_scores": [
+        {
+          "gene_id": "moment.parse.unknown-token-literal-regex.v1",
+          "model_fire": false,
+          "reason": "Task targets format output preservation; gene covers parse input handling. Related literal token concepts, but does not directly guide format implementation strategy.",
+          "relevance_score": 0.4
+        },
+        {
+          "gene_id": "moment.constructor.input-routing.v1",
+          "model_fire": false,
+          "reason": "Gene addresses constructor input dispatch, not format string token handling. Task requires format parser logic for unsupported year tokens.",
+          "relevance_score": 0.1
+        },
+        {
+          "gene_id": "moment.constructor.object-normalized-day-date-precedence.v1",
+          "model_fire": false,
+          "reason": "Gene concerns object construction normalization, unrelated to format string token preservation.",
+          "relevance_score": 0.1
+        },
+        {
+          "gene_id": "moment.duration.create-string-and-range-inputs.v1",
+          "model_fire": false,
+          "reason": "Gene concerns duration input parsing, not format token preservation. Task requires handling unsupported year tokens in format strings, unrelated to duration construction.",
+          "relevance_score": 0.1
+        },
+        {
+          "gene_id": "moment.duration.three-bucket-representation.v1",
+          "model_fire": false,
+          "reason": "Gene concerns duration arithmetic buckets, not format token parsing or literal preservation.",
+          "relevance_score": 0.1
+        },
+        {
+          "gene_id": "moment.locale.update-wraps-parent-and-rolls-back.v1",
+          "model_fire": false,
+          "reason": "Gene concerns locale update/rollback mechanics, unrelated to format token preservation or year-like token handling in formatters.",
+          "relevance_score": 0.1
+        },
+        {
+          "gene_id": "moment.locale.weekday-parse-exact-sorted-regex.v1",
+          "model_fire": false,
+          "reason": "Gene concerns weekday parsing regex sorting, unrelated to preserving unsupported year format tokens as literals.",
+          "relevance_score": 0.1
+        },
+        {
+          "gene_id": "moment.parse.format-loop-unused-input-accounting.v1",
+          "model_fire": false,
+          "reason": "Gene describes parse-time diagnostics (unusedInput, unusedTokens) for parsing, not format-time token preservation. Task requires handling unsupported year tokens during formatting, not parsing.",
+          "relevance_score": 0.1
+        }
+      ]
+    },
+    {
+      "task_id": "CAL-P02-locale-ordinal-en-au",
+      "label_type": "positive",
+      "relevant_gene_ids": [
+        "moment.format.token-cache-and-long-format-expansion.v1"
+      ],
+      "relevant_scores": [
+        0.2
+      ],
+      "irrelevant_scores": [
+        0.1,
+        0.0,
+        0.0,
+        0.1,
+        0.0,
+        0.1,
+        0.1,
+        0.0,
+        0.1,
+        0.1,
+        0.1,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.2,
+        0.1,
+        0.0,
+        0.1,
+        0.0,
+        0.1,
+        0.0,
+        0.0
+      ],
+      "max_score": 0.2,
+      "top_scores": [
+        {
+          "gene_id": "moment.format.token-cache-and-long-format-expansion.v1",
+          "model_fire": false,
+          "reason": "Gene covers ordinal token variants but task is a locale data fix in en-au.js, not format engine token registration or caching.",
+          "relevance_score": 0.2
+        },
+        {
+          "gene_id": "moment.locale.set-function-vs-data-fields.v1",
+          "model_fire": false,
+          "reason": "General locale object structure pattern, not specific to ordinal formatter implementation needed for en-AU locale.",
+          "relevance_score": 0.2
+        },
+        {
+          "gene_id": "moment.constructor.identity.flag-or-instance.v1",
+          "model_fire": false,
+          "reason": "Task focuses on ordinal suffix formatting logic in en-AU locale, not on Moment instance identity or marker checks.",
+          "relevance_score": 0.1
+        },
+        {
+          "gene_id": "moment.constructor.input-routing.v1",
+          "model_fire": false,
+          "reason": "Gene concerns constructor input dispatch, unrelated to locale ordinal suffix formatting in en-AU.",
+          "relevance_score": 0.1
+        },
+        {
+          "gene_id": "moment.constructor.object-normalized-day-date-precedence.v1",
+          "model_fire": false,
+          "reason": "Gene concerns object construction precedence rules, not locale ordinal formatting. Task requires fixing en-AU ordinal suffix behavior for day-of-month display.",
+          "relevance_score": 0.1
+        },
+        {
+          "gene_id": "moment.locale.define-parent-deferred-family.v1",
+          "model_fire": false,
+          "reason": "Gene addresses locale inheritance and loading mechanics, not the specific ordinal suffix logic required for en-AU.",
+          "relevance_score": 0.1
+        },
+        {
+          "gene_id": "moment.locale.load-missing-cache-null-and-sane-name.v1",
+          "model_fire": false,
+          "reason": "Gene concerns dynamic locale loading and caching mechanics, not ordinal suffix formatting rules for en-AU locale.",
+          "relevance_score": 0.1
+        },
+        {
+          "gene_id": "moment.locale.merge-nested-object-delete-null.v1",
+          "model_fire": false,
+          "reason": "Task concerns ordinal suffix content, not locale config merging or inheritance semantics.",
+          "relevance_score": 0.1
+        }
+      ]
+    },
+    {
+      "task_id": "CAL-P03-da-first-week-year",
+      "label_type": "positive",
+      "relevant_gene_ids": [
+        "moment.week.locale-default-dow-doy.v1",
+        "moment.week.weeks-in-year-from-offset-difference.v1"
+      ],
+      "relevant_scores": [
+        0.9,
+        0.8
+      ],
+      "irrelevant_scores": [
+        0.0,
+        0.0,
+        0.1,
+        0.0,
+        0.0,
+        0.0,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.0,
+        0.1,
+        0.3,
+        0.9,
+        0.2,
+        0.1,
+        0.1,
+        0.1,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.1,
+        0.0,
+        0.1,
+        0.6,
+        0.1,
+        0.0,
+        0.1,
+        0.0,
+        0.2,
+        0.1
+      ],
+      "max_score": 0.9,
+      "top_scores": [
+        {
+          "gene_id": "moment.week.day-of-year-cross-year-normalization.v1",
+          "relevance_score": 0.9,
+          "reason": "Directly addresses locale week metadata and year boundary handling for correct first-week-of-year settings.",
+          "model_fire": true
+        },
+        {
+          "gene_id": "moment.week.locale-default-dow-doy.v1",
+          "relevance_score": 0.9,
+          "reason": "Directly addresses fixing locale week metadata (dow/doy) for Moment-compatible behavior in da.js.",
+          "model_fire": true
+        },
+        {
+          "gene_id": "moment.week.weeks-in-year-from-offset-difference.v1",
+          "relevance_score": 0.8,
+          "reason": "Directly relevant: gene computes weeks-per-year from first-week offsets, which aligns with fixing locale week metadata and year-boundary week numbers for the Danish locale.",
+          "model_fire": true
+        },
+        {
+          "gene_id": "moment.locale.merge-nested-object-delete-null.v1",
+          "relevance_score": 0.6,
+          "reason": "Task involves locale week metadata; gene describes locale config merging with nested object handling relevant to updating week settings.",
+          "model_fire": true
+        },
+        {
+          "gene_id": "moment.week.iso-hardcoded-monday-jan4.v1",
+          "relevance_score": 0.3,
+          "reason": "Gene focuses on ISO week behavior, while task is about locale week settings. Tangentially related as a constraint but not directly actionable for locale week fix.",
+          "model_fire": true
+        },
+        {
+          "gene_id": "moment.locale.weekday-arrays-shifted-by-locale-dow.v1",
+          "relevance_score": 0.2,
+          "reason": "Related to locale week metadata but addresses weekday list array shifting, not first-week-of-year rules needed for year-boundary week calculations.",
+          "model_fire": false
+        },
+        {
+          "gene_id": "moment.week.parse-overflow-flags.v1",
+          "relevance_score": 0.2,
+          "reason": "Gene addresses week parsing validation, not locale week metadata configuration. Task requires fixing first-week-of-year settings, not overflow flag handling.",
+          "model_fire": false
+        },
+        {
+          "gene_id": "moment.constructor.native-date-copy.v1",
+          "relevance_score": 0.1,
+          "reason": "Gene concerns Date construction and aliasing, not locale week metadata or first-week-of-year rules required by the task.",
+          "model_fire": false
+        }
+      ]
+    },
+    {
+      "task_id": "CAL-P04-zh-hk-format-meridiem",
+      "label_type": "positive",
+      "relevant_gene_ids": [
+        "moment.format.token-cache-and-long-format-expansion.v1",
+        "moment.parse.meridiem-and-era-post-token-fixup.v1"
+      ],
+      "relevant_scores": [
+        0.1,
+        0.9
+      ],
+      "irrelevant_scores": [
+        0.1,
+        0.0,
+        0.1,
+        0.1,
+        0.0,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.0,
+        0.0,
+        0.1,
+        0.0,
+        0.1,
+        0.1,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.7,
+        0.1,
+        0.1,
+        0.0,
+        0.1,
+        0.1,
+        0.1,
+        0.1
+      ],
+      "max_score": 0.9,
+      "top_scores": [
+        {
+          "gene_id": "moment.format.token-cache-and-long-format-expansion.v1",
+          "relevance_score": 0.9,
+          "reason": "Task requires fixing zh-hk locale formatting for meridiem and long formats (L, LL, LT, LTS). Gene directly covers format token registration and long-format expansion behavior.",
+          "model_fire": true
+        },
+        {
+          "gene_id": "moment.locale.set-function-vs-data-fields.v1",
+          "relevance_score": 0.7,
+          "reason": "Task involves locale formatting (meridiem, long formats). Gene describes how Moment.js distinguishes locale functions from data fields, which informs proper locale configuration structure for zh-hk.",
+          "model_fire": true
+        },
+        {
+          "gene_id": "moment.constructor.identity.flag-or-instance.v1",
+          "relevance_score": 0.1,
+          "reason": "Task concerns locale formatting rules for zh-hk, not Moment instance detection or identity checking",
+          "model_fire": false
+        },
+        {
+          "gene_id": "moment.constructor.input-routing.v1",
+          "relevance_score": 0.1,
+          "reason": "Gene concerns constructor input dispatch and overload routing, but the task is about locale formatting (meridiem/long formats) in zh-hk.js, not input parsing.",
+          "model_fire": false
+        },
+        {
+          "gene_id": "moment.constructor.native-date-copy.v1",
+          "relevance_score": 0.1,
+          "reason": "Gene concerns Moment constructor Date copying behavior, but task requires zh-hk locale meridiem and long format string fixes, not construction logic.",
+          "model_fire": false
+        },
+        {
+          "gene_id": "moment.constructor.object-normalized-day-date-precedence.v1",
+          "relevance_score": 0.1,
+          "reason": "Gene concerns object constructor normalization of day vs date precedence, unrelated to locale meridiem formatting or long format output.",
+          "model_fire": false
+        },
+        {
+          "gene_id": "moment.locale.choose-most-specific-with-next-lookahead.v1",
+          "relevance_score": 0.1,
+          "reason": "Gene addresses locale selection logic, not zh-hk locale formatting content. Task requires fixing meridiem and long format definitions within the locale file itself.",
+          "model_fire": false
+        },
+        {
+          "gene_id": "moment.locale.load-missing-cache-null-and-sane-name.v1",
+          "relevance_score": 0.1,
+          "reason": "Gene addresses dynamic locale loading and caching, not the zh-hk locale's meridiem or long format definitions. Task requires fixing locale content, not loading mechanism.",
+          "model_fire": false
+        }
+      ]
+    },
+    {
+      "task_id": "CAL-P05-ko-day-ordinal",
+      "label_type": "positive",
+      "relevant_gene_ids": [
+        "moment.format.token-cache-and-long-format-expansion.v1"
+      ],
+      "relevant_scores": [
+        0.9
+      ],
+      "irrelevant_scores": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.1,
+        0.0,
+        0.0,
+        0.0,
+        0.1,
+        0.1,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.1,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.7,
+        0.1,
+        0.0,
+        0.0,
+        0.1,
+        0.0,
+        0.0,
+        0.1
+      ],
+      "max_score": 0.9,
+      "top_scores": [
+        {
+          "gene_id": "moment.format.token-cache-and-long-format-expansion.v1",
+          "relevance_score": 0.9,
+          "reason": "Gene covers ordinal token variants and format expansion, directly applicable to adding Korean ordinal day formatting.",
+          "model_fire": true
+        },
+        {
+          "gene_id": "moment.locale.set-function-vs-data-fields.v1",
+          "relevance_score": 0.7,
+          "reason": "Relevant for correctly adding ordinal function to locale config, distinguishing it from data fields during implementation.",
+          "model_fire": true
+        },
+        {
+          "gene_id": "moment.constructor.object-normalized-day-date-precedence.v1",
+          "relevance_score": 0.1,
+          "reason": "Gene concerns constructor input normalization, not locale ordinal formatting. Task requires adding ordinal strings to the Korean locale config.",
+          "model_fire": false
+        },
+        {
+          "gene_id": "moment.locale.choose-most-specific-with-next-lookahead.v1",
+          "relevance_score": 0.1,
+          "reason": "Gene addresses locale selection negotiation, not the addition of ordinal formatting rules to a specific locale config.",
+          "model_fire": false
+        },
+        {
+          "gene_id": "moment.locale.merge-nested-object-delete-null.v1",
+          "relevance_score": 0.1,
+          "reason": "Gene describes locale config merge mechanics, not the addition of ordinal formatting to a specific locale.",
+          "model_fire": false
+        },
+        {
+          "gene_id": "moment.locale.weekday-parse-exact-sorted-regex.v1",
+          "relevance_score": 0.1,
+          "reason": "Gene concerns weekday parsing regex sorting, unrelated to adding ordinal day-of-month formatting for the Korean locale.",
+          "model_fire": false
+        },
+        {
+          "gene_id": "moment.parse.format-loop-unused-input-accounting.v1",
+          "relevance_score": 0.1,
+          "reason": "Gene concerns parsing diagnostics and unused token tracking, unrelated to adding ordinal day-of-month formatting to the Korean locale.",
+          "model_fire": false
+        },
+        {
+          "gene_id": "moment.parse.unknown-token-literal-regex.v1",
+          "relevance_score": 0.1,
+          "reason": "Gene concerns parsing unknown tokens as literals, unrelated to adding ordinal day-of-month formatting to a locale definition.",
+          "model_fire": false
+        }
+      ]
+    },
+    {
+      "task_id": "CAL-P06-ar-meridiem-locale",
+      "label_type": "positive",
+      "relevant_gene_ids": [
+        "moment.parse.meridiem-and-era-post-token-fixup.v1"
+      ],
+      "relevant_scores": [
+        0.0
+      ],
+      "irrelevant_scores": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.1,
+        0.1,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.9,
+        0.0,
+        0.0,
+        0.1,
+        0.1,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_score": 0.9,
+      "top_scores": [
+        {
+          "gene_id": "moment.locale.set-function-vs-data-fields.v1",
+          "relevance_score": 0.9,
+          "reason": "Directly explains how locale hooks like meridiem are structured and installed as callable methods in Day.js locale configs.",
+          "model_fire": true
+        },
+        {
+          "gene_id": "moment.format.token-cache-and-long-format-expansion.v1",
+          "relevance_score": 0.1,
+          "reason": "Task adds locale content (meridiem); gene describes format token caching infrastructure. Weak link as meridiem is used in formats but gene targets token registration mechanism.",
+          "model_fire": false
+        },
+        {
+          "gene_id": "moment.locale.choose-most-specific-with-next-lookahead.v1",
+          "relevance_score": 0.1,
+          "reason": "Gene addresses locale selection from arrays, not meridiem (AM/PM) behavior. Task requires adding locale-appropriate AM/PM terms and parsing to the Arabic locale, unrelated to locale negotiation.",
+          "model_fire": false
+        },
+        {
+          "gene_id": "moment.locale.define-parent-deferred-family.v1",
+          "relevance_score": 0.1,
+          "reason": "Gene addresses locale inheritance and deferred definitions, not meridiem/AM-PM behavior. Task requires adding time formatting hooks, not parent-child locale resolution.",
+          "model_fire": false
+        },
+        {
+          "gene_id": "moment.parse.format-loop-unused-input-accounting.v1",
+          "relevance_score": 0.1,
+          "reason": "Gene concerns parse diagnostics and unused-input tracking, not locale-specific meridiem terms or 12-hour AM/PM parsing hooks.",
+          "model_fire": false
+        },
+        {
+          "gene_id": "moment.constructor.array-defaulting-and-24h-sentinel.v1",
+          "relevance_score": 0.0,
+          "reason": "Gene covers constructor array defaulting and 24h sentinel logic; task requires locale-specific meridiem formatting and parsing hooks for Arabic. Unrelated concerns.",
+          "model_fire": false
+        },
+        {
+          "gene_id": "moment.constructor.copy-config.plugin-properties.v1",
+          "relevance_score": 0.0,
+          "reason": "Task modifies locale definition for meridiem; gene concerns instance cloning/construction field copying. No overlap.",
+          "model_fire": false
+        },
+        {
+          "gene_id": "moment.constructor.identity.flag-or-instance.v1",
+          "relevance_score": 0.0,
+          "reason": "Gene concerns Moment.js instance identity detection, unrelated to adding locale-specific AM/PM meridiem formatting and parsing to the Arabic locale.",
+          "model_fire": false
+        }
+      ]
+    },
+    {
+      "task_id": "CAL-P07-duration-month-constant",
+      "label_type": "positive",
+      "relevant_gene_ids": [
+        "moment.duration.as-calendar-month-conversion.v1",
+        "moment.duration.as-fixed-unit-rounding.v1"
+      ],
+      "relevant_scores": [
+        1.0,
+        0.2
+      ],
+      "irrelevant_scores": [
+        0.0,
+        0.0,
+        0.1,
+        0.1,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.1,
+        0.7,
+        0.2,
+        0.2,
+        0.1,
+        0.1,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_score": 1.0,
+      "top_scores": [
+        {
+          "gene_id": "moment.duration.as-calendar-month-conversion.v1",
+          "relevance_score": 1.0,
+          "reason": "The gene describes the exact Moment-compatible 400-year average ratio (4800/146097) required to fix the duration month conversion constant.",
+          "model_fire": true
+        },
+        {
+          "gene_id": "moment.duration.three-bucket-representation.v1",
+          "relevance_score": 0.7,
+          "reason": "Describes the internal duration structure (months bucket) that requires the month-to-ms conversion constant being fixed.",
+          "model_fire": true
+        },
+        {
+          "gene_id": "moment.duration.add-subtract-mutates-and-bubbles.v1",
+          "relevance_score": 0.2,
+          "reason": "Same duration plugin area but addresses add/subtract mutation semantics, not the month-to-millisecond conversion constant fix required by the task.",
+          "model_fire": false
+        },
+        {
+          "gene_id": "moment.duration.as-fixed-unit-rounding.v1",
+          "relevance_score": 0.2,
+          "reason": "Task targets the month-to-ms constant value; gene targets rounding/flooring logic in fixed-unit conversions. Distinct concerns.",
+          "model_fire": false
+        },
+        {
+          "gene_id": "moment.duration.bubble-mixed-sign-collapse.v1",
+          "relevance_score": 0.2,
+          "reason": "Gene involves monthsToDays conversion but focuses on mixed-sign collapse logic, not the month-to-millisecond constant fix required by the task.",
+          "model_fire": false
+        },
+        {
+          "gene_id": "moment.constructor.input-routing.v1",
+          "relevance_score": 0.1,
+          "reason": "Gene addresses constructor input dispatch, not duration plugin month conversion constants. Different subsystem.",
+          "model_fire": false
+        },
+        {
+          "gene_id": "moment.constructor.native-date-copy.v1",
+          "relevance_score": 0.1,
+          "reason": "Gene concerns Moment constructor Date copying behavior, not the duration plugin's month-to-millisecond conversion constant.",
+          "model_fire": false
+        },
+        {
+          "gene_id": "moment.duration.create-string-and-range-inputs.v1",
+          "relevance_score": 0.1,
+          "reason": "Gene covers duration input parsing and construction, not the internal month-to-millisecond conversion constant that requires correction.",
+          "model_fire": false
+        }
+      ]
+    },
+    {
+      "task_id": "CAL-P08-update-locale-rollback",
+      "label_type": "positive",
+      "relevant_gene_ids": [
+        "moment.locale.update-wraps-parent-and-rolls-back.v1"
+      ],
+      "relevant_scores": [
+        1.0
+      ],
+      "irrelevant_scores": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.1,
+        0.1,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.2,
+        1.0,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.0
+      ],
+      "max_score": 1.0,
+      "top_scores": [
+        {
+          "gene_id": "moment.locale.merge-nested-object-delete-null.v1",
+          "relevance_score": 1.0,
+          "reason": "Directly matches the requirement to revert locale updates using null by deleting parent keys and restoring previous layers.",
+          "model_fire": true
+        },
+        {
+          "gene_id": "moment.locale.update-wraps-parent-and-rolls-back.v1",
+          "relevance_score": 1.0,
+          "reason": "The gene describes the exact implementation strategy (parent-wrapped layers) required to support updateLocale(name, null) rollback as specified in the task.",
+          "model_fire": true
+        },
+        {
+          "gene_id": "moment.locale.set-function-vs-data-fields.v1",
+          "relevance_score": 0.2,
+          "reason": "Describes Moment's internal locale storage mechanism, not directly relevant to implementing rollback functionality in Day.js updateLocale plugin.",
+          "model_fire": false
+        },
+        {
+          "gene_id": "moment.format.token-cache-and-long-format-expansion.v1",
+          "relevance_score": 0.1,
+          "reason": "Gene describes format token registration and expansion mechanics, not the control flow or data management logic required for locale update rollback.",
+          "model_fire": false
+        },
+        {
+          "gene_id": "moment.locale.choose-most-specific-with-next-lookahead.v1",
+          "relevance_score": 0.1,
+          "reason": "Gene addresses moment.locale array negotiation, not updateLocale rollback behavior. Task requires null-handling in updateLocale plugin.",
+          "model_fire": false
+        },
+        {
+          "gene_id": "moment.locale.define-parent-deferred-family.v1",
+          "relevance_score": 0.1,
+          "reason": "Gene describes locale definition and inheritance logic, not the updateLocale rollback mechanism required by the task.",
+          "model_fire": false
+        },
+        {
+          "gene_id": "moment.locale.load-missing-cache-null-and-sane-name.v1",
+          "relevance_score": 0.1,
+          "reason": "Gene handles dynamic locale loading and missing-locale caching, not updateLocale rollback semantics. Different feature surface.",
+          "model_fire": false
+        },
+        {
+          "gene_id": "moment.locale.weekday-arrays-shifted-by-locale-dow.v1",
+          "relevance_score": 0.1,
+          "reason": "Gene concerns weekday array shifting by locale first day of week, unrelated to updateLocale rollback mechanics.",
+          "model_fire": false
+        }
+      ]
+    },
+    {
+      "task_id": "CAL-N01-timezone-utc-parse",
+      "label_type": "null",
+      "relevant_gene_ids": [],
+      "relevant_scores": [],
+      "irrelevant_scores": [
+        0.1,
+        0.2,
+        0.2,
+        0.1,
+        0.0,
+        0.1,
+        0.1,
+        0.0,
+        0.0,
+        0.2,
+        0.1,
+        0.0,
+        0.1,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.1,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.2,
+        0.1,
+        0.0,
+        0.0,
+        0.1,
+        0.1,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.1,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_score": 0.2,
+      "top_scores": [
+        {
+          "gene_id": "moment.constructor.copy-config.plugin-properties.v1",
+          "relevance_score": 0.2,
+          "reason": "Gene focuses on instance cloning and field copying, while the task targets UTC timezone parsing logic and offset behavior. Tangentially related to instance state, not the core parsing fix.",
+          "model_fire": false
+        },
+        {
+          "gene_id": "moment.constructor.native-date-copy.v1",
+          "relevance_score": 0.2,
+          "reason": "Gene addresses Moment constructor Date copying behavior, while task focuses on timezone plugin parsing logic for UTC strings. Different implementation concerns.",
+          "model_fire": false
+        },
+        {
+          "gene_id": "moment.duration.three-bucket-representation.v1",
+          "relevance_score": 0.2,
+          "reason": "Gene addresses duration storage internals, but task concerns timezone string parsing. Different subsystems within Moment.js with no direct overlap.",
+          "model_fire": false
+        },
+        {
+          "gene_id": "moment.parse.unknown-token-literal-regex.v1",
+          "relevance_score": 0.2,
+          "reason": "Core parser token handling; task focuses on timezone plugin UTC string parsing, not format literal regex conversion.",
+          "model_fire": false
+        },
+        {
+          "gene_id": "moment.constructor.identity.flag-or-instance.v1",
+          "relevance_score": 0.1,
+          "reason": "Task focuses on UTC timezone string parsing logic, not Moment instance identity or marker flag handling.",
+          "model_fire": false
+        },
+        {
+          "gene_id": "moment.constructor.input-routing.v1",
+          "relevance_score": 0.1,
+          "reason": "Gene describes core Moment constructor input dispatch, not the timezone plugin's UTC parsing logic required by the task.",
+          "model_fire": false
+        },
+        {
+          "gene_id": "moment.constructor.object-normalized-day-date-precedence.v1",
+          "relevance_score": 0.1,
+          "reason": "Gene addresses object construction precedence rules, not timezone UTC string parsing logic required by the task.",
+          "model_fire": false
+        },
+        {
+          "gene_id": "moment.duration.add-subtract-mutates-and-bubbles.v1",
+          "relevance_score": 0.1,
+          "reason": "Gene concerns duration arithmetic mutation semantics, unrelated to timezone string parsing or UTC offset resolution.",
+          "model_fire": false
+        }
+      ]
+    },
+    {
+      "task_id": "CAL-N02-sl-relative-time",
+      "label_type": "null",
+      "relevant_gene_ids": [],
+      "relevant_scores": [],
+      "irrelevant_scores": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.1,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.1,
+        0.1,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_score": 0.1,
+      "top_scores": [
+        {
+          "gene_id": "moment.duration.three-bucket-representation.v1",
+          "relevance_score": 0.1,
+          "reason": "Gene concerns duration storage internals, not locale string formatting. Task requires updating Slovenian relative-time text strings only.",
+          "model_fire": false
+        },
+        {
+          "gene_id": "moment.locale.merge-nested-object-delete-null.v1",
+          "relevance_score": 0.1,
+          "reason": "Task is a data correction of strings in sl.js, not an implementation of locale merging or inheritance semantics.",
+          "model_fire": false
+        },
+        {
+          "gene_id": "moment.locale.set-function-vs-data-fields.v1",
+          "relevance_score": 0.1,
+          "reason": "Task requires updating locale string content, not restructuring how locale functions and data fields are assigned or stored internally.",
+          "model_fire": false
+        },
+        {
+          "gene_id": "moment.constructor.array-defaulting-and-24h-sentinel.v1",
+          "relevance_score": 0.0,
+          "reason": "Gene concerns Moment constructor array logic; task is about Slovenian locale relative-time strings.",
+          "model_fire": false
+        },
+        {
+          "gene_id": "moment.constructor.copy-config.plugin-properties.v1",
+          "relevance_score": 0.0,
+          "reason": "Task is locale string data update, not constructor cloning or plugin property handling.",
+          "model_fire": false
+        },
+        {
+          "gene_id": "moment.constructor.identity.flag-or-instance.v1",
+          "relevance_score": 0.0,
+          "reason": "Task is a pure locale string update in sl.js. This gene concerns core Moment instance identity checks, unrelated to locale data.",
+          "model_fire": false
+        },
+        {
+          "gene_id": "moment.constructor.input-routing.v1",
+          "relevance_score": 0.0,
+          "reason": "Gene concerns Moment constructor input dispatch, unrelated to locale string definitions for relative time formatting.",
+          "model_fire": false
+        },
+        {
+          "gene_id": "moment.constructor.native-date-copy.v1",
+          "relevance_score": 0.0,
+          "reason": "Task is about updating locale string data in sl.js, not about Moment constructor behavior or Date value copying mechanics.",
+          "model_fire": false
+        }
+      ]
+    },
+    {
+      "task_id": "CAL-N03-ar-locale-regex-performance",
+      "label_type": "null",
+      "relevant_gene_ids": [],
+      "relevant_scores": [],
+      "irrelevant_scores": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.2,
+        0.1,
+        0.1,
+        0.0,
+        0.1,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.1,
+        0.0,
+        0.7
+      ],
+      "max_score": 0.7,
+      "top_scores": [
+        {
+          "gene_id": "moment.locale.weekday-parse-exact-sorted-regex.v1",
+          "relevance_score": 0.7,
+          "reason": "Gene addresses regex construction and sorting for weekday parsing, directly relevant to Arabic locale regex performance optimization.",
+          "model_fire": true
+        },
+        {
+          "gene_id": "moment.parse.regex-token-strict-branch.v1",
+          "relevance_score": 0.2,
+          "reason": "Gene describes parser token resolution mechanism. Task is locale-specific regex hoisting. Gene does not address locale file structure or cause of recreation in ar.js.",
+          "model_fire": false
+        },
+        {
+          "gene_id": "moment.format.token-cache-and-long-format-expansion.v1",
+          "relevance_score": 0.1,
+          "reason": "Task targets regex construction in locale functions (likely parsing), while gene addresses format token caching and long format expansion. Different optimization targets.",
+          "model_fire": false
+        },
+        {
+          "gene_id": "moment.locale.load-missing-cache-null-and-sane-name.v1",
+          "relevance_score": 0.1,
+          "reason": "Gene addresses dynamic locale loading and caching, not regex optimization within Arabic locale functions.",
+          "model_fire": false
+        },
+        {
+          "gene_id": "moment.parse.format-loop-unused-input-accounting.v1",
+          "relevance_score": 0.1,
+          "reason": "Task requires caching regexes in Arabic locale for performance; gene describes unused input tracking in parser, unrelated to locale regex optimization.",
+          "model_fire": false
+        },
+        {
+          "gene_id": "moment.parse.unknown-token-literal-regex.v1",
+          "relevance_score": 0.1,
+          "reason": "Gene addresses core parser handling of unknown tokens and literal regex separation, not the locale-specific regex caching or performance optimization required in src/locale/ar.js.",
+          "model_fire": false
+        },
+        {
+          "gene_id": "moment.constructor.array-defaulting-and-24h-sentinel.v1",
+          "relevance_score": 0.0,
+          "reason": "Gene addresses Moment constructor array defaulting and 24h sentinel behavior, unrelated to Arabic locale regex construction optimization.",
+          "model_fire": false
+        },
+        {
+          "gene_id": "moment.constructor.copy-config.plugin-properties.v1",
+          "relevance_score": 0.0,
+          "reason": "Gene concerns constructor cloning and plugin property copying, unrelated to optimizing regex recreation in Arabic locale functions.",
+          "model_fire": false
+        }
+      ]
+    },
+    {
+      "task_id": "CAL-N04-it-relative-time-apostrophe",
+      "label_type": "null",
+      "relevant_gene_ids": [],
+      "relevant_scores": [],
+      "irrelevant_scores": [
+        0.1,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.1,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_score": 0.1,
+      "top_scores": [
+        {
+          "gene_id": "moment.constructor.identity.flag-or-instance.v1",
+          "relevance_score": 0.1,
+          "reason": "Gene concerns Moment object identity checking, unrelated to Italian locale relative-time string formatting.",
+          "model_fire": false
+        },
+        {
+          "gene_id": "moment.locale.set-function-vs-data-fields.v1",
+          "relevance_score": 0.1,
+          "reason": "Task is a simple string correction in locale config, not involving function vs data field assignment logic.",
+          "model_fire": false
+        },
+        {
+          "gene_id": "moment.constructor.array-defaulting-and-24h-sentinel.v1",
+          "relevance_score": 0.0,
+          "reason": "Task is a locale string fix in it.js; gene concerns Moment constructor array defaults and 24h sentinel logic.",
+          "model_fire": false
+        },
+        {
+          "gene_id": "moment.constructor.copy-config.plugin-properties.v1",
+          "relevance_score": 0.0,
+          "reason": "Task is a locale string edit in src/locale/it.js; gene concerns Moment constructor cloning internals, unrelated to locale string formatting.",
+          "model_fire": false
+        },
+        {
+          "gene_id": "moment.constructor.input-routing.v1",
+          "relevance_score": 0.0,
+          "reason": "Gene concerns constructor input dispatch and overload normalization, unrelated to editing relative-time strings in the Italian locale file.",
+          "model_fire": false
+        },
+        {
+          "gene_id": "moment.constructor.native-date-copy.v1",
+          "relevance_score": 0.0,
+          "reason": "Task is a locale string fix in it.js; gene concerns Date construction aliasing, unrelated to relative-time string formatting.",
+          "model_fire": false
+        },
+        {
+          "gene_id": "moment.constructor.object-normalized-day-date-precedence.v1",
+          "relevance_score": 0.0,
+          "reason": "Gene addresses constructor normalization and day/date precedence, unrelated to Italian locale relative-time string formatting.",
+          "model_fire": false
+        },
+        {
+          "gene_id": "moment.duration.add-subtract-mutates-and-bubbles.v1",
+          "relevance_score": 0.0,
+          "reason": "Gene concerns duration arithmetic mutation semantics, unrelated to Italian locale relative-time string formatting.",
+          "model_fire": false
+        }
+      ]
+    }
+  ],
+  "scores_by_task": {
+    "CAL-P01-format-unsupported-year-tokens": [
+      {
+        "gene_id": "moment.constructor.identity.flag-or-instance.v1",
+        "model_fire": false,
+        "reason": "Gene concerns Moment instance identity checking, not format token preservation. Task requires handling unsupported year tokens as literals during formatting, unrelated to object type detection.",
+        "relevance_score": 0.0
+      },
+      {
+        "gene_id": "moment.constructor.copy-config.plugin-properties.v1",
+        "model_fire": false,
+        "reason": "Gene addresses instance cloning and plugin property copying, unrelated to format token preservation logic.",
+        "relevance_score": 0.0
+      },
+      {
+        "gene_id": "moment.constructor.native-date-copy.v1",
+        "model_fire": false,
+        "reason": "Gene addresses Date construction and aliasing, not format token parsing or preservation logic required by the task.",
+        "relevance_score": 0.0
+      },
+      {
+        "gene_id": "moment.constructor.input-routing.v1",
+        "model_fire": false,
+        "reason": "Gene addresses constructor input dispatch, not format string token handling. Task requires format parser logic for unsupported year tokens.",
+        "relevance_score": 0.1
+      },
+      {
+        "gene_id": "moment.constructor.array-defaulting-and-24h-sentinel.v1",
+        "model_fire": false,
+        "reason": "Gene addresses constructor array defaulting and 24h sentinel behavior, unrelated to format token preservation.",
+        "relevance_score": 0.0
+      },
+      {
+        "gene_id": "moment.constructor.object-normalized-day-date-precedence.v1",
+        "model_fire": false,
+        "reason": "Gene concerns object construction normalization, unrelated to format string token preservation.",
+        "relevance_score": 0.1
+      },
+      {
+        "gene_id": "moment.parse.token.numeric-callback-shorthand.v1",
+        "model_fire": false,
+        "reason": "Gene addresses parse token registration mechanics, not format token preservation. Task concerns format string handling for unsupported year tokens, which is a different code path.",
+        "relevance_score": 0.1
+      },
+      {
+        "gene_id": "moment.parse.week-token-side-channel.v1",
+        "model_fire": false,
+        "reason": "Gene addresses parse-side week token handling, not format-side year token preservation. Different concern (parsing vs formatting).",
+        "relevance_score": 0.1
+      },
+      {
+        "gene_id": "moment.parse.regex-token-strict-branch.v1",
+        "model_fire": false,
+        "reason": "Gene addresses parsing regex strictness, while the task requires modifying formatting logic to preserve unsupported tokens as literals.",
+        "relevance_score": 0.1
+      },
+      {
+        "gene_id": "moment.parse.unknown-token-literal-regex.v1",
+        "model_fire": false,
+        "reason": "Task targets format output preservation; gene covers parse input handling. Related literal token concepts, but does not directly guide format implementation strategy.",
+        "relevance_score": 0.4
+      },
+      {
+        "gene_id": "moment.parse.format-loop-unused-input-accounting.v1",
+        "model_fire": false,
+        "reason": "Gene describes parse-time diagnostics (unusedInput, unusedTokens) for parsing, not format-time token preservation. Task requires handling unsupported year tokens during formatting, not parsing.",
+        "relevance_score": 0.1
+      },
+      {
+        "gene_id": "moment.parse.meridiem-and-era-post-token-fixup.v1",
+        "model_fire": false,
+        "reason": "Gene handles parsing meridiem/era logic; task requires format-side preservation of unsupported year tokens. No overlap.",
+        "relevance_score": 0.0
+      },
+      {
+        "gene_id": "moment.format.token-cache-and-long-format-expansion.v1",
+        "model_fire": false,
+        "reason": "gene_abstained_length",
+        "relevance_score": 0.0
+      },
+      {
+        "gene_id": "moment.week.locale-default-dow-doy.v1",
+        "model_fire": false,
+        "reason": "Gene concerns locale week-of-year defaults (dow/doy), not format token preservation. No overlap with unsupported year-like token handling.",
+        "relevance_score": 0.0
+      },
+      {
+        "gene_id": "moment.week.iso-hardcoded-monday-jan4.v1",
+        "model_fire": false,
+        "reason": "Gene concerns ISO week behavior (dow/doy), not unsupported year tokens. Task is about preserving unknown year-like format tokens as literals.",
+        "relevance_score": 0.1
+      },
+      {
+        "gene_id": "moment.week.day-of-year-cross-year-normalization.v1",
+        "model_fire": false,
+        "reason": "Gene addresses week/date normalization, not format token preservation. No overlap with handling unsupported year tokens as literals.",
+        "relevance_score": 0.1
+      },
+      {
+        "gene_id": "moment.week.weeks-in-year-from-offset-difference.v1",
+        "model_fire": false,
+        "reason": "Gene concerns week-year length calculation, unrelated to preserving unsupported year format tokens as literals.",
+        "relevance_score": 0.0
+      },
+      {
+        "gene_id": "moment.week.parse-overflow-flags.v1",
+        "model_fire": false,
+        "reason": "Gene concerns week parsing overflow flags, unrelated to formatting unsupported year tokens as literals.",
+        "relevance_score": 0.1
+      },
+      {
+        "gene_id": "moment.week.weekday-mismatch-flag.v1",
+        "model_fire": false,
+        "reason": "Gene addresses parsing weekday mismatches; task requires handling unsupported year tokens during formatting. Domains differ.",
+        "relevance_score": 0.0
+      },
+      {
+        "gene_id": "moment.week.set-week-year-clamps-week.v1",
+        "model_fire": false,
+        "reason": "Gene concerns week-year setters and clamping logic; task concerns format token preservation during string output. No direct relevance.",
+        "relevance_score": 0.0
+      },
+      {
+        "gene_id": "moment.week.iso-sunday-setter-previous-week.v1",
+        "model_fire": false,
+        "reason": "Gene concerns ISO weekday getter/setter semantics for Sundays. Task concerns preserving unsupported year-like format tokens as literals. No overlap.",
+        "relevance_score": 0.0
+      },
+      {
+        "gene_id": "moment.quarter.parse-to-first-month.v1",
+        "model_fire": false,
+        "reason": "Gene handles parsing the Q (quarter) token, while the task addresses formatting unsupported year-like tokens. Different operations and token types.",
+        "relevance_score": 0.0
+      },
+      {
+        "gene_id": "moment.quarter.setter-preserves-month-within-quarter.v1",
+        "model_fire": false,
+        "reason": "Gene concerns quarter setter behavior; task concerns format token preservation. No functional overlap.",
+        "relevance_score": 0.0
+      },
+      {
+        "gene_id": "moment.quarter-duration-normalizes-to-months.v1",
+        "model_fire": false,
+        "reason": "Task concerns format token preservation for year-like tokens; gene concerns duration quarter normalization. No overlap.",
+        "relevance_score": 0.0
+      },
+      {
+        "gene_id": "moment.duration.three-bucket-representation.v1",
+        "model_fire": false,
+        "reason": "Gene concerns duration arithmetic buckets, not format token parsing or literal preservation.",
+        "relevance_score": 0.1
+      },
+      {
+        "gene_id": "moment.duration.add-subtract-mutates-and-bubbles.v1",
+        "model_fire": false,
+        "reason": "Gene addresses duration arithmetic mutation; task requires handling unsupported year tokens in date formatting. Domains are disjoint.",
+        "relevance_score": 0.0
+      },
+      {
+        "gene_id": "moment.duration.as-calendar-month-conversion.v1",
+        "model_fire": false,
+        "reason": "Gene concerns duration arithmetic conversion ratios, while task concerns format string token preservation. No overlap.",
+        "relevance_score": 0.0
+      },
+      {
+        "gene_id": "moment.duration.as-fixed-unit-rounding.v1",
+        "model_fire": false,
+        "reason": "Gene concerns duration arithmetic rounding, not format token preservation or parsing.",
+        "relevance_score": 0.0
+      },
+      {
+        "gene_id": "moment.duration.bubble-mixed-sign-collapse.v1",
+        "model_fire": false,
+        "reason": "Gene concerns duration arithmetic bubbling, unrelated to format string token preservation.",
+        "relevance_score": 0.0
+      },
+      {
+        "gene_id": "moment.duration.create-string-and-range-inputs.v1",
+        "model_fire": false,
+        "reason": "Gene concerns duration input parsing, not format token preservation. Task requires handling unsupported year tokens in format strings, unrelated to duration construction.",
+        "relevance_score": 0.1
+      },
+      {
+        "gene_id": "moment.duration.moment-add-order-months-days-ms.v1",
+        "model_fire": false,
+        "reason": "Gene concerns duration addition order; task concerns format token preservation. Unrelated functionality.",
+        "relevance_score": 0.0
+      },
+      {
+        "gene_id": "moment.duration.weeks-getter-derived-from-days.v1",
+        "model_fire": false,
+        "reason": "Gene concerns duration weeks getter arithmetic; task concerns format string token preservation for unsupported year tokens. Completely unrelated.",
+        "relevance_score": 0.0
+      },
+      {
+        "gene_id": "moment.locale.set-function-vs-data-fields.v1",
+        "model_fire": false,
+        "reason": "Gene concerns locale config field storage, not format token preservation.",
+        "relevance_score": 0.0
+      },
+      {
+        "gene_id": "moment.locale.merge-nested-object-delete-null.v1",
+        "model_fire": false,
+        "reason": "Gene addresses locale config merging and inheritance, not format token parsing or year token preservation.",
+        "relevance_score": 0.0
+      },
+      {
+        "gene_id": "moment.locale.update-wraps-parent-and-rolls-back.v1",
+        "model_fire": false,
+        "reason": "Gene concerns locale update/rollback mechanics, unrelated to format token preservation or year-like token handling in formatters.",
+        "relevance_score": 0.1
+      },
+      {
+        "gene_id": "moment.locale.define-parent-deferred-family.v1",
+        "model_fire": false,
+        "reason": "Gene addresses locale inheritance and deferred definitions, unrelated to format string token preservation logic.",
+        "relevance_score": 0.0
+      },
+      {
+        "gene_id": "moment.locale.choose-most-specific-with-next-lookahead.v1",
+        "model_fire": false,
+        "reason": "Gene concerns locale array negotiation; task concerns preserving unsupported year format tokens as literals. No overlap.",
+        "relevance_score": 0.0
+      },
+      {
+        "gene_id": "moment.locale.load-missing-cache-null-and-sane-name.v1",
+        "model_fire": false,
+        "reason": "Gene addresses locale loading and caching, unrelated to format token preservation logic.",
+        "relevance_score": 0.0
+      },
+      {
+        "gene_id": "moment.locale.weekday-arrays-shifted-by-locale-dow.v1",
+        "model_fire": false,
+        "reason": "Gene concerns locale weekday list shifting; task concerns preserving unsupported year format tokens as literals. No overlap.",
+        "relevance_score": 0.0
+      },
+      {
+        "gene_id": "moment.locale.weekday-parse-exact-sorted-regex.v1",
+        "model_fire": false,
+        "reason": "Gene concerns weekday parsing regex sorting, unrelated to preserving unsupported year format tokens as literals.",
+        "relevance_score": 0.1
+      }
+    ],
+    "CAL-P02-locale-ordinal-en-au": [
+      {
+        "gene_id": "moment.constructor.identity.flag-or-instance.v1",
+        "model_fire": false,
+        "reason": "Task focuses on ordinal suffix formatting logic in en-AU locale, not on Moment instance identity or marker checks.",
+        "relevance_score": 0.1
+      },
+      {
+        "gene_id": "moment.constructor.copy-config.plugin-properties.v1",
+        "model_fire": false,
+        "reason": "Task concerns locale ordinal formatting, not instance cloning or constructor state copying. Unrelated.",
+        "relevance_score": 0.0
+      },
+      {
+        "gene_id": "moment.constructor.native-date-copy.v1",
+        "model_fire": false,
+        "reason": "Gene addresses constructor Date aliasing behavior, not locale ordinal formatting rules for en-AU day-of-month suffixes.",
+        "relevance_score": 0.0
+      },
+      {
+        "gene_id": "moment.constructor.input-routing.v1",
+        "model_fire": false,
+        "reason": "Gene concerns constructor input dispatch, unrelated to locale ordinal suffix formatting in en-AU.",
+        "relevance_score": 0.1
+      },
+      {
+        "gene_id": "moment.constructor.array-defaulting-and-24h-sentinel.v1",
+        "model_fire": false,
+        "reason": "Gene addresses constructor array defaulting and 24h sentinel logic; task requires fixing ordinal suffix formatting in the en-AU locale.",
+        "relevance_score": 0.0
+      },
+      {
+        "gene_id": "moment.constructor.object-normalized-day-date-precedence.v1",
+        "model_fire": false,
+        "reason": "Gene concerns object construction precedence rules, not locale ordinal formatting. Task requires fixing en-AU ordinal suffix behavior for day-of-month display.",
+        "relevance_score": 0.1
+      },
+      {
+        "gene_id": "moment.parse.token.numeric-callback-shorthand.v1",
+        "model_fire": false,
+        "reason": "Gene addresses parse token registration with numeric shorthand, but task requires ordinal output formatting for en-AU locale. Different concern (parsing vs formatting).",
+        "relevance_score": 0.1
+      },
+      {
+        "gene_id": "moment.parse.week-token-side-channel.v1",
+        "model_fire": false,
+        "reason": "Gene addresses week parsing side-channels, not ordinal suffix formatting for day-of-month in en-AU locale.",
+        "relevance_score": 0.0
+      },
+      {
+        "gene_id": "moment.parse.regex-token-strict-branch.v1",
+        "model_fire": false,
+        "reason": "Task concerns ordinal formatting output, not parsing regex tokens or strict mode.",
+        "relevance_score": 0.1
+      },
+      {
+        "gene_id": "moment.parse.unknown-token-literal-regex.v1",
+        "model_fire": false,
+        "reason": "Gene addresses parsing unknown format tokens as literals, not locale-specific ordinal suffix generation for day-of-month formatting.",
+        "relevance_score": 0.1
+      },
+      {
+        "gene_id": "moment.parse.format-loop-unused-input-accounting.v1",
+        "model_fire": false,
+        "reason": "Gene concerns parse diagnostics (unusedInput, unusedTokens), not ordinal suffix formatting. Task requires matching Moment's ordinal output behavior for day-of-month, unrelated to parse flag tracking.",
+        "relevance_score": 0.1
+      },
+      {
+        "gene_id": "moment.parse.meridiem-and-era-post-token-fixup.v1",
+        "model_fire": false,
+        "reason": "Gene addresses 12-hour time parsing with meridiem/era fixups, unrelated to ordinal suffix formatting in locale data.",
+        "relevance_score": 0.0
+      },
+      {
+        "gene_id": "moment.format.token-cache-and-long-format-expansion.v1",
+        "model_fire": false,
+        "reason": "Gene covers ordinal token variants but task is a locale data fix in en-au.js, not format engine token registration or caching.",
+        "relevance_score": 0.2
+      },
+      {
+        "gene_id": "moment.week.locale-default-dow-doy.v1",
+        "model_fire": false,
+        "reason": "Gene addresses locale week-of-year calculations (dow/doy), not day-of-month ordinal suffix formatting.",
+        "relevance_score": 0.0
+      },
+      {
+        "gene_id": "moment.week.iso-hardcoded-monday-jan4.v1",
+        "model_fire": false,
+        "reason": "Gene concerns ISO week configuration, not locale ordinal formatting for en-AU.",
+        "relevance_score": 0.0
+      },
+      {
+        "gene_id": "moment.week.day-of-year-cross-year-normalization.v1",
+        "model_fire": false,
+        "reason": "Gene addresses week-year date normalization across year boundaries, not ordinal suffix formatting for day-of-month values.",
+        "relevance_score": 0.0
+      },
+      {
+        "gene_id": "moment.week.weeks-in-year-from-offset-difference.v1",
+        "model_fire": false,
+        "reason": "Gene addresses week-year length calculation, unrelated to day-of-month ordinal suffix formatting in en-AU locale.",
+        "relevance_score": 0.0
+      },
+      {
+        "gene_id": "moment.week.parse-overflow-flags.v1",
+        "model_fire": false,
+        "reason": "Gene addresses week number parsing overflow flags, unrelated to locale ordinal suffix formatting for day-of-month.",
+        "relevance_score": 0.0
+      },
+      {
+        "gene_id": "moment.week.weekday-mismatch-flag.v1",
+        "model_fire": false,
+        "reason": "Gene concerns weekday/date mismatch detection during parsing, unrelated to locale ordinal suffix formatting for day-of-month values.",
+        "relevance_score": 0.0
+      },
+      {
+        "gene_id": "moment.week.set-week-year-clamps-week.v1",
+        "model_fire": false,
+        "reason": "Task concerns locale ordinal formatting; gene concerns week-year setter clamping logic. No overlap.",
+        "relevance_score": 0.0
+      },
+      {
+        "gene_id": "moment.week.iso-sunday-setter-previous-week.v1",
+        "model_fire": false,
+        "reason": "Gene concerns ISO weekday getter/setter semantics for Sundays, unrelated to locale ordinal suffix formatting for day-of-month.",
+        "relevance_score": 0.0
+      },
+      {
+        "gene_id": "moment.quarter.parse-to-first-month.v1",
+        "model_fire": false,
+        "reason": "Gene concerns parsing quarter tokens to months; task requires fixing ordinal suffix formatting in en-AU locale.",
+        "relevance_score": 0.0
+      },
+      {
+        "gene_id": "moment.quarter.setter-preserves-month-within-quarter.v1",
+        "model_fire": false,
+        "reason": "Task concerns locale ordinal formatting; gene concerns quarter setter mutation logic. Unrelated.",
+        "relevance_score": 0.0
+      },
+      {
+        "gene_id": "moment.quarter-duration-normalizes-to-months.v1",
+        "model_fire": false,
+        "reason": "Gene addresses duration quarter normalization, unrelated to locale ordinal formatting for en-AU.",
+        "relevance_score": 0.0
+      },
+      {
+        "gene_id": "moment.duration.three-bucket-representation.v1",
+        "model_fire": false,
+        "reason": "Gene concerns duration arithmetic buckets, not locale ordinal formatting rules for day-of-month.",
+        "relevance_score": 0.0
+      },
+      {
+        "gene_id": "moment.duration.add-subtract-mutates-and-bubbles.v1",
+        "model_fire": false,
+        "reason": "Gene concerns duration arithmetic mutation semantics, unrelated to locale ordinal suffix formatting for day-of-month.",
+        "relevance_score": 0.0
+      },
+      {
+        "gene_id": "moment.duration.as-calendar-month-conversion.v1",
+        "model_fire": false,
+        "reason": "Gene addresses duration arithmetic conversions (months/quarters/years), not locale ordinal suffix formatting for day-of-month. Completely unrelated to the en-AU locale formatter task.",
+        "relevance_score": 0.0
+      },
+      {
+        "gene_id": "moment.duration.as-fixed-unit-rounding.v1",
+        "model_fire": false,
+        "reason": "Gene addresses duration unit conversion rounding, unrelated to locale ordinal suffix formatting for day-of-month.",
+        "relevance_score": 0.0
+      },
+      {
+        "gene_id": "moment.duration.bubble-mixed-sign-collapse.v1",
+        "model_fire": false,
+        "reason": "Gene concerns duration mixed-sign bubbling logic, unrelated to locale ordinal formatting for en-AU day-of-month suffixes.",
+        "relevance_score": 0.0
+      },
+      {
+        "gene_id": "moment.duration.create-string-and-range-inputs.v1",
+        "model_fire": false,
+        "reason": "Gene concerns duration construction and input handling, unrelated to locale ordinal formatting for day-of-month.",
+        "relevance_score": 0.0
+      },
+      {
+        "gene_id": "moment.duration.moment-add-order-months-days-ms.v1",
+        "model_fire": false,
+        "reason": "Gene concerns duration arithmetic order (months/days/ms), not locale ordinal suffix formatting for en-AU day-of-month.",
+        "relevance_score": 0.0
+      },
+      {
+        "gene_id": "moment.duration.weeks-getter-derived-from-days.v1",
+        "model_fire": false,
+        "reason": "Task concerns locale ordinal formatting in en-AU, while the gene addresses duration weeks/days getter logic. Unrelated components.",
+        "relevance_score": 0.0
+      },
+      {
+        "gene_id": "moment.locale.set-function-vs-data-fields.v1",
+        "model_fire": false,
+        "reason": "General locale object structure pattern, not specific to ordinal formatter implementation needed for en-AU locale.",
+        "relevance_score": 0.2
+      },
+      {
+        "gene_id": "moment.locale.merge-nested-object-delete-null.v1",
+        "model_fire": false,
+        "reason": "Task concerns ordinal suffix content, not locale config merging or inheritance semantics.",
+        "relevance_score": 0.1
+      },
+      {
+        "gene_id": "moment.locale.update-wraps-parent-and-rolls-back.v1",
+        "model_fire": false,
+        "reason": "Gene concerns updateLocale mechanics; task requires fixing ordinal logic in the static en-AU locale file.",
+        "relevance_score": 0.0
+      },
+      {
+        "gene_id": "moment.locale.define-parent-deferred-family.v1",
+        "model_fire": false,
+        "reason": "Gene addresses locale inheritance and loading mechanics, not the specific ordinal suffix logic required for en-AU.",
+        "relevance_score": 0.1
+      },
+      {
+        "gene_id": "moment.locale.choose-most-specific-with-next-lookahead.v1",
+        "model_fire": false,
+        "reason": "Gene addresses locale array selection logic, not ordinal formatting rules within a specific locale.",
+        "relevance_score": 0.0
+      },
+      {
+        "gene_id": "moment.locale.load-missing-cache-null-and-sane-name.v1",
+        "model_fire": false,
+        "reason": "Gene concerns dynamic locale loading and caching mechanics, not ordinal suffix formatting rules for en-AU locale.",
+        "relevance_score": 0.1
+      },
+      {
+        "gene_id": "moment.locale.weekday-arrays-shifted-by-locale-dow.v1",
+        "model_fire": false,
+        "reason": "Gene addresses locale weekday list shifting by DOW, while the task requires implementing ordinal suffix formatting for day-of-month. Unrelated features.",
+        "relevance_score": 0.0
+      },
+      {
+        "gene_id": "moment.locale.weekday-parse-exact-sorted-regex.v1",
+        "model_fire": false,
+        "reason": "Gene addresses weekday parsing regex, not ordinal suffix formatting for day-of-month.",
+        "relevance_score": 0.0
+      }
+    ],
+    "CAL-P03-da-first-week-year": [
+      {
+        "gene_id": "moment.constructor.identity.flag-or-instance.v1",
+        "model_fire": false,
+        "reason": "Gene concerns Moment instance identity checks, not locale week-of-year metadata or first-week rules.",
+        "relevance_score": 0.0
+      },
+      {
+        "gene_id": "moment.constructor.copy-config.plugin-properties.v1",
+        "relevance_score": 0.0,
+        "reason": "gene_abstained_interrupted_call",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.constructor.native-date-copy.v1",
+        "relevance_score": 0.1,
+        "reason": "Gene concerns Date construction and aliasing, not locale week metadata or first-week-of-year rules required by the task.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.constructor.input-routing.v1",
+        "relevance_score": 0.0,
+        "reason": "gene_abstained_invalid_reason",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.constructor.array-defaulting-and-24h-sentinel.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene addresses constructor array defaulting and 24h sentinel behavior, unrelated to locale week metadata or first-week-of-year configuration.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.constructor.object-normalized-day-date-precedence.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns Moment constructor day/date precedence in object inputs, unrelated to locale first-week-of-year metadata configuration.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.parse.token.numeric-callback-shorthand.v1",
+        "relevance_score": 0.1,
+        "reason": "Gene concerns parse token registration mechanics, not locale week metadata configuration required by the Danish locale first-week-of-year fix.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.parse.week-token-side-channel.v1",
+        "relevance_score": 0.1,
+        "reason": "Gene addresses week token parsing side-channels, but task requires locale week metadata configuration fixes, not parsing implementation changes.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.parse.regex-token-strict-branch.v1",
+        "relevance_score": 0.1,
+        "reason": "Gene concerns regex token strict parsing, not locale week metadata configuration. Task requires fixing first-week-of-year settings, not parsing behavior.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.parse.unknown-token-literal-regex.v1",
+        "relevance_score": 0.1,
+        "reason": "Gene concerns parsing unknown format tokens, not locale week metadata configuration. Task requires fixing first-week-of-year settings in Danish locale.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.parse.format-loop-unused-input-accounting.v1",
+        "relevance_score": 0.1,
+        "reason": "Gene concerns format parse diagnostics (unusedInput, unusedTokens). Task requires locale week metadata for first-week-of-year rules, not parsing mechanics.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.parse.meridiem-and-era-post-token-fixup.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns 12-hour time parsing with meridiem/era hooks; task requires fixing locale week metadata (first day/week-of-year rule) in da.js, unrelated to token parsing.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.format.token-cache-and-long-format-expansion.v1",
+        "relevance_score": 0.1,
+        "reason": "Task concerns locale week metadata and calculation logic, not format token caching or long format expansion.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.week.locale-default-dow-doy.v1",
+        "relevance_score": 0.9,
+        "reason": "Directly addresses fixing locale week metadata (dow/doy) for Moment-compatible behavior in da.js.",
+        "model_fire": true
+      },
+      {
+        "gene_id": "moment.week.iso-hardcoded-monday-jan4.v1",
+        "relevance_score": 0.3,
+        "reason": "Gene focuses on ISO week behavior, while task is about locale week settings. Tangentially related as a constraint but not directly actionable for locale week fix.",
+        "model_fire": true
+      },
+      {
+        "gene_id": "moment.week.day-of-year-cross-year-normalization.v1",
+        "relevance_score": 0.9,
+        "reason": "Directly addresses locale week metadata and year boundary handling for correct first-week-of-year settings.",
+        "model_fire": true
+      },
+      {
+        "gene_id": "moment.week.weeks-in-year-from-offset-difference.v1",
+        "relevance_score": 0.8,
+        "reason": "Directly relevant: gene computes weeks-per-year from first-week offsets, which aligns with fixing locale week metadata and year-boundary week numbers for the Danish locale.",
+        "model_fire": true
+      },
+      {
+        "gene_id": "moment.week.parse-overflow-flags.v1",
+        "relevance_score": 0.2,
+        "reason": "Gene addresses week parsing validation, not locale week metadata configuration. Task requires fixing first-week-of-year settings, not overflow flag handling.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.week.weekday-mismatch-flag.v1",
+        "relevance_score": 0.1,
+        "reason": "Gene addresses weekday/date mismatch detection during parsing, not locale week metadata configuration for first-week-of-year rules.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.week.set-week-year-clamps-week.v1",
+        "relevance_score": 0.1,
+        "reason": "Task requires updating locale metadata (firstDayOfWeek/firstWeekOfYear) in da.js, not fixing core setWeekYear clamping logic.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.week.iso-sunday-setter-previous-week.v1",
+        "relevance_score": 0.1,
+        "reason": "Gene addresses ISO weekday getter/setter semantics, not locale week metadata or first-week-of-year configuration. Different layer of the system.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.quarter.parse-to-first-month.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene addresses quarter token parsing behavior, not locale week metadata or first-week-of-year calculations.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.quarter.setter-preserves-month-within-quarter.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns quarter setter behavior; task requires fixing locale week metadata (first day of week, first week-of-year rule) for Danish locale.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.quarter-duration-normalizes-to-months.v1",
+        "relevance_score": 0.0,
+        "reason": "Task concerns locale week-of-year calculations; gene concerns duration quarter normalization. No overlap.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.three-bucket-representation.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns duration arithmetic internals; task requires locale week metadata configuration for first-week-of-year rules.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.add-subtract-mutates-and-bubbles.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns duration arithmetic mutation semantics; task is about locale week metadata and first-week-of-year rules. No overlap.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.as-calendar-month-conversion.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene addresses duration month/quarter/year conversions via 400-year ratio. Task requires locale week metadata fixes (first day, first week rule) in da.js, unrelated to duration arithmetic.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.as-fixed-unit-rounding.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns duration conversion rounding rules, not locale week metadata or first-week-of-year configuration.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.bubble-mixed-sign-collapse.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene addresses duration mixed-sign bubbling; task requires locale week metadata fixes for Danish first-week-of-year settings.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.create-string-and-range-inputs.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns duration input parsing and creation, not locale week metadata or first-week-of-year configuration",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.moment-add-order-months-days-ms.v1",
+        "relevance_score": 0.1,
+        "reason": "Gene concerns duration addition order, not locale week metadata or first-week-of-year configuration.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.weeks-getter-derived-from-days.v1",
+        "relevance_score": 0.0,
+        "reason": "Task concerns locale week metadata; gene concerns duration weeks getter logic. Different subsystems.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.locale.set-function-vs-data-fields.v1",
+        "relevance_score": 0.1,
+        "reason": "Gene addresses internal locale object storage mechanics, not locale week metadata configuration. Task requires updating locale week settings, not refactoring locale installation.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.locale.merge-nested-object-delete-null.v1",
+        "relevance_score": 0.6,
+        "reason": "Task involves locale week metadata; gene describes locale config merging with nested object handling relevant to updating week settings.",
+        "model_fire": true
+      },
+      {
+        "gene_id": "moment.locale.update-wraps-parent-and-rolls-back.v1",
+        "relevance_score": 0.1,
+        "reason": "Gene addresses locale update mechanics, not the Danish locale's first-week-of-year metadata configuration needed for the task.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.locale.define-parent-deferred-family.v1",
+        "relevance_score": 0.0,
+        "reason": "Task concerns correcting week metadata values in an existing locale, not locale inheritance or parent-deferred loading mechanisms.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.locale.choose-most-specific-with-next-lookahead.v1",
+        "relevance_score": 0.1,
+        "reason": "Gene addresses locale array selection logic, not the Danish locale's internal week-of-year metadata that the task requires fixing.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.locale.load-missing-cache-null-and-sane-name.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns dynamic locale loading and caching, not locale definition content like week metadata. Does not help fix Danish locale first-week-of-year settings.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.locale.weekday-arrays-shifted-by-locale-dow.v1",
+        "relevance_score": 0.2,
+        "reason": "Related to locale week metadata but addresses weekday list array shifting, not first-week-of-year rules needed for year-boundary week calculations.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.locale.weekday-parse-exact-sorted-regex.v1",
+        "relevance_score": 0.1,
+        "reason": "Gene addresses weekday parsing regex, not week-of-year metadata. Task requires fixing firstDay/firstWeekRule locale config, not parsing logic.",
+        "model_fire": false
+      }
+    ],
+    "CAL-P04-zh-hk-format-meridiem": [
+      {
+        "gene_id": "moment.constructor.identity.flag-or-instance.v1",
+        "relevance_score": 0.1,
+        "reason": "Task concerns locale formatting rules for zh-hk, not Moment instance detection or identity checking",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.constructor.copy-config.plugin-properties.v1",
+        "relevance_score": 0.0,
+        "reason": "Task concerns locale formatting rules and meridiem, not constructor cloning or plugin property copying.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.constructor.native-date-copy.v1",
+        "relevance_score": 0.1,
+        "reason": "Gene concerns Moment constructor Date copying behavior, but task requires zh-hk locale meridiem and long format string fixes, not construction logic.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.constructor.input-routing.v1",
+        "relevance_score": 0.1,
+        "reason": "Gene concerns constructor input dispatch and overload routing, but the task is about locale formatting (meridiem/long formats) in zh-hk.js, not input parsing.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.constructor.array-defaulting-and-24h-sentinel.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene addresses array constructor defaulting and 24h sentinel behavior, not locale meridiem or long format formatting required by the task.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.constructor.object-normalized-day-date-precedence.v1",
+        "relevance_score": 0.1,
+        "reason": "Gene concerns object constructor normalization of day vs date precedence, unrelated to locale meridiem formatting or long format output.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.parse.token.numeric-callback-shorthand.v1",
+        "relevance_score": 0.1,
+        "reason": "Gene concerns parse token registration shorthand, not locale formatting or meridiem behavior required by the zh-hk locale task.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.parse.week-token-side-channel.v1",
+        "relevance_score": 0.1,
+        "reason": "Gene concerns week-token parsing side-channels, unrelated to zh-hk locale meridiem or long date formatting.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.parse.regex-token-strict-branch.v1",
+        "relevance_score": 0.1,
+        "reason": "Gene addresses parsing regex token strictness, but task requires formatting fixes for meridiem and long date formats in zh-hk locale.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.parse.unknown-token-literal-regex.v1",
+        "relevance_score": 0.1,
+        "reason": "Gene addresses parse-phase unknown token handling; task requires format-phase locale string fixes for meridiem and long date output.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.parse.format-loop-unused-input-accounting.v1",
+        "relevance_score": 0.1,
+        "reason": "Gene addresses parse-side diagnostics (unusedInput, unusedTokens), but the task requires fixing format-side meridiem and long format output for zh-hk locale.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.parse.meridiem-and-era-post-token-fixup.v1",
+        "relevance_score": 0.1,
+        "reason": "Gene targets parsing phase (post-token fixup), while task focuses on formatting output. Low relevance for formatting fix.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.format.token-cache-and-long-format-expansion.v1",
+        "relevance_score": 0.9,
+        "reason": "Task requires fixing zh-hk locale formatting for meridiem and long formats (L, LL, LT, LTS). Gene directly covers format token registration and long-format expansion behavior.",
+        "model_fire": true
+      },
+      {
+        "gene_id": "moment.week.locale-default-dow-doy.v1",
+        "relevance_score": 0.1,
+        "reason": "Task focuses on meridiem and long date formats, not week calculations or dow/doy settings.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.week.iso-hardcoded-monday-jan4.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns ISO week numbering (dow/doy), not meridiem or long date formatting for zh-hk locale.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.week.day-of-year-cross-year-normalization.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene addresses week/year/day arithmetic normalization, not locale formatting of meridiem or long date formats required by the zh-hk task.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.week.weeks-in-year-from-offset-difference.v1",
+        "relevance_score": 0.1,
+        "reason": "Gene concerns week-year length calculation, not locale formatting strings or meridiem behavior targeted by the task.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.week.parse-overflow-flags.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns week parsing overflow validation, unrelated to zh-hk locale meridiem formatting and long date format display.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.week.weekday-mismatch-flag.v1",
+        "relevance_score": 0.1,
+        "reason": "Gene addresses parsing validation for weekday/date conflicts, not locale formatting of meridiem or long date output formats.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.week.set-week-year-clamps-week.v1",
+        "relevance_score": 0.1,
+        "reason": "Gene concerns week-year arithmetic clamping behavior, unrelated to zh-hk locale formatting, meridiem display, or long date format strings.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.week.iso-sunday-setter-previous-week.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns ISO weekday getter/setter logic for Sundays, unrelated to zh-hk locale meridiem or long format string formatting.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.quarter.parse-to-first-month.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene addresses quarter token parsing, unrelated to zh-hk meridiem formatting or long date format strings.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.quarter.setter-preserves-month-within-quarter.v1",
+        "relevance_score": 0.0,
+        "reason": "Quarter setter behavior is unrelated to locale formatting, meridiem display, or zh-hk long date formats.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.quarter-duration-normalizes-to-months.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns duration quarter normalization, unrelated to zh-hk locale meridiem formatting or long date format fixes.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.three-bucket-representation.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns duration bucket representation internals, not locale formatting or meridiem behavior for zh-hk.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.add-subtract-mutates-and-bubbles.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns Duration arithmetic mutation semantics, unrelated to locale formatting, meridiem display, or long date format behavior.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.as-calendar-month-conversion.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns duration month/quarter/year conversions via 400-year ratio. Task is about zh-hk locale meridiem and long format string rendering. No overlap.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.as-fixed-unit-rounding.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns duration arithmetic rounding rules, not locale formatting or meridiem behavior for zh-hk.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.bubble-mixed-sign-collapse.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns duration bubbling logic, unrelated to zh-hk locale formatting or meridiem behavior.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.create-string-and-range-inputs.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns duration construction and input parsing, unrelated to zh-hk locale formatting or meridiem behavior.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.moment-add-order-months-days-ms.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns duration arithmetic order; task concerns locale formatting of meridiem and long date strings. No overlap.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.weeks-getter-derived-from-days.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns duration weeks arithmetic; task requires zh-hk locale meridiem and long format fixes. No overlap.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.locale.set-function-vs-data-fields.v1",
+        "relevance_score": 0.7,
+        "reason": "Task involves locale formatting (meridiem, long formats). Gene describes how Moment.js distinguishes locale functions from data fields, which informs proper locale configuration structure for zh-hk.",
+        "model_fire": true
+      },
+      {
+        "gene_id": "moment.locale.merge-nested-object-delete-null.v1",
+        "relevance_score": 0.1,
+        "reason": "Gene addresses locale config merging semantics, not zh-hk meridiem or long format output. Task requires fixing locale-specific formatting rules, not inheritance behavior.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.locale.update-wraps-parent-and-rolls-back.v1",
+        "relevance_score": 0.1,
+        "reason": "Gene concerns locale update mechanism (parent wrapping/rollback), not locale content formatting or meridiem behavior. Task is about fixing zh-hk locale definition, not update mechanics.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.locale.define-parent-deferred-family.v1",
+        "relevance_score": 0.0,
+        "reason": "Task focuses on zh-hk meridiem and long format fixes, not locale inheritance or deferred parent definitions.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.locale.choose-most-specific-with-next-lookahead.v1",
+        "relevance_score": 0.1,
+        "reason": "Gene addresses locale selection logic, not zh-hk locale formatting content. Task requires fixing meridiem and long format definitions within the locale file itself.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.locale.load-missing-cache-null-and-sane-name.v1",
+        "relevance_score": 0.1,
+        "reason": "Gene addresses dynamic locale loading and caching, not the zh-hk locale's meridiem or long format definitions. Task requires fixing locale content, not loading mechanism.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.locale.weekday-arrays-shifted-by-locale-dow.v1",
+        "relevance_score": 0.1,
+        "reason": "Gene addresses weekday list array shifting for locale dow, unrelated to meridiem formatting or long format strings in zh-hk locale.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.locale.weekday-parse-exact-sorted-regex.v1",
+        "relevance_score": 0.1,
+        "reason": "Gene addresses weekday parsing regex, not meridiem formatting or long date format strings required by the task.",
+        "model_fire": false
+      }
+    ],
+    "CAL-P05-ko-day-ordinal": [
+      {
+        "gene_id": "moment.constructor.identity.flag-or-instance.v1",
+        "relevance_score": 0.0,
+        "reason": "Task is about adding ordinal formatting to the Korean locale; gene concerns Moment identity checks. Unrelated.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.constructor.copy-config.plugin-properties.v1",
+        "relevance_score": 0.0,
+        "reason": "Task requires adding ordinal formatting to the Korean locale config, not modifying constructor cloning or plugin property copying behavior.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.constructor.native-date-copy.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns constructor Date copying behavior, not locale ordinal formatting. Task requires adding ordinal day-of-month formatter to Korean locale, unrelated to instance construction.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.constructor.input-routing.v1",
+        "relevance_score": 0.0,
+        "reason": "The gene concerns constructor input routing, not locale ordinal formatting for the Korean locale.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.constructor.array-defaulting-and-24h-sentinel.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene addresses Moment constructor array defaults and 24h sentinel logic, unrelated to Korean locale ordinal formatting.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.constructor.object-normalized-day-date-precedence.v1",
+        "relevance_score": 0.1,
+        "reason": "Gene concerns constructor input normalization, not locale ordinal formatting. Task requires adding ordinal strings to the Korean locale config.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.parse.token.numeric-callback-shorthand.v1",
+        "relevance_score": 0.0,
+        "reason": "Task requires adding ordinal formatting to the Korean locale, not modifying parsing token registration mechanisms.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.parse.week-token-side-channel.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene addresses week-token parsing logic, while the task requires adding ordinal day-of-month formatting to the Korean locale.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.parse.regex-token-strict-branch.v1",
+        "relevance_score": 0.0,
+        "reason": "Task requires adding ordinal formatting to the Korean locale, while the gene concerns regex token parsing strictness and parsing logic.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.parse.unknown-token-literal-regex.v1",
+        "relevance_score": 0.1,
+        "reason": "Gene concerns parsing unknown tokens as literals, unrelated to adding ordinal day-of-month formatting to a locale definition.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.parse.format-loop-unused-input-accounting.v1",
+        "relevance_score": 0.1,
+        "reason": "Gene concerns parsing diagnostics and unused token tracking, unrelated to adding ordinal day-of-month formatting to the Korean locale.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.parse.meridiem-and-era-post-token-fixup.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene addresses parsing meridiem and era logic; task requires adding ordinal formatting support to the Korean locale.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.format.token-cache-and-long-format-expansion.v1",
+        "relevance_score": 0.9,
+        "reason": "Gene covers ordinal token variants and format expansion, directly applicable to adding Korean ordinal day formatting.",
+        "model_fire": true
+      },
+      {
+        "gene_id": "moment.week.locale-default-dow-doy.v1",
+        "relevance_score": 0.0,
+        "reason": "The gene addresses week start day and week-of-year calculation, not day-of-month ordinal formatting required by the task.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.week.iso-hardcoded-monday-jan4.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns ISO week configuration (dow/doy), while the task requires ordinal day-of-month formatting logic. No overlap.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.week.day-of-year-cross-year-normalization.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene addresses week-date normalization across year boundaries, not ordinal day-of-month formatting for the Korean locale.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.week.weeks-in-year-from-offset-difference.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns week-year length calculation, unrelated to adding ordinal day-of-month formatting to the Korean locale.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.week.parse-overflow-flags.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns week parsing overflow flags, unrelated to adding ordinal day-of-month formatting to the Korean locale.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.week.weekday-mismatch-flag.v1",
+        "relevance_score": 0.1,
+        "reason": "Gene concerns parsing validity flags for weekday/date mismatches, unrelated to locale-specific ordinal day formatting.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.week.set-week-year-clamps-week.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns week-year setters and clamping logic; task requires adding ordinal string formatting to the Korean locale file.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.week.iso-sunday-setter-previous-week.v1",
+        "relevance_score": 0.0,
+        "reason": "Task requires ordinal day-of-month formatting for Korean locale; gene implements ISO weekday logic unrelated to ordinal strings.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.quarter.parse-to-first-month.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene addresses quarter token parsing logic, unrelated to adding ordinal day formatting to the Korean locale.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.quarter.setter-preserves-month-within-quarter.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns quarter setter logic; task requires ordinal string formatting in the Korean locale file.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.quarter-duration-normalizes-to-months.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene addresses duration quarter normalization; task requires adding ordinal formatting to the Korean locale config. No overlap.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.three-bucket-representation.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns duration arithmetic internals, unrelated to locale ordinal formatting for day-of-month.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.add-subtract-mutates-and-bubbles.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns duration arithmetic mutation, unrelated to locale ordinal formatting.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.as-calendar-month-conversion.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns duration arithmetic conversions, unrelated to locale ordinal string formatting.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.as-fixed-unit-rounding.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene addresses duration conversion rounding; task requires Korean locale ordinal day formatting. No overlap.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.bubble-mixed-sign-collapse.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns duration bubbling logic, unrelated to Korean locale ordinal day-of-month formatting.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.create-string-and-range-inputs.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns duration creation and input parsing, while the task requires adding ordinal formatting to the Korean locale configuration.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.moment-add-order-months-days-ms.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns duration addition order for date arithmetic, unrelated to locale ordinal formatting or Korean locale configuration.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.weeks-getter-derived-from-days.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns Duration weeks getter logic; task requires adding ordinal formatting to the Korean locale file. No overlap.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.locale.set-function-vs-data-fields.v1",
+        "relevance_score": 0.7,
+        "reason": "Relevant for correctly adding ordinal function to locale config, distinguishing it from data fields during implementation.",
+        "model_fire": true
+      },
+      {
+        "gene_id": "moment.locale.merge-nested-object-delete-null.v1",
+        "relevance_score": 0.1,
+        "reason": "Gene describes locale config merge mechanics, not the addition of ordinal formatting to a specific locale.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.locale.update-wraps-parent-and-rolls-back.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene addresses updateLocale parent wrapping and rollback behavior, unrelated to adding ordinal day-of-month formatting to the Korean locale definition.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.locale.define-parent-deferred-family.v1",
+        "relevance_score": 0.0,
+        "reason": "Task requires adding ordinal day-of-month formatting to the Korean locale, not implementing locale inheritance or deferred parent loading mechanisms.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.locale.choose-most-specific-with-next-lookahead.v1",
+        "relevance_score": 0.1,
+        "reason": "Gene addresses locale selection negotiation, not the addition of ordinal formatting rules to a specific locale config.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.locale.load-missing-cache-null-and-sane-name.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene addresses dynamic locale loading and caching infrastructure, not locale configuration content like ordinal formatting rules.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.locale.weekday-arrays-shifted-by-locale-dow.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene addresses weekday list array shifting, not ordinal day-of-month formatting required by the task.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.locale.weekday-parse-exact-sorted-regex.v1",
+        "relevance_score": 0.1,
+        "reason": "Gene concerns weekday parsing regex sorting, unrelated to adding ordinal day-of-month formatting for the Korean locale.",
+        "model_fire": false
+      }
+    ],
+    "CAL-P06-ar-meridiem-locale": [
+      {
+        "gene_id": "moment.constructor.identity.flag-or-instance.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns Moment.js instance identity detection, unrelated to adding locale-specific AM/PM meridiem formatting and parsing to the Arabic locale.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.constructor.copy-config.plugin-properties.v1",
+        "relevance_score": 0.0,
+        "reason": "Task modifies locale definition for meridiem; gene concerns instance cloning/construction field copying. No overlap.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.constructor.native-date-copy.v1",
+        "relevance_score": 0.0,
+        "reason": "Task concerns locale meridiem formatting/parsing; gene addresses internal Date construction and mutation safety. Unrelated.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.constructor.input-routing.v1",
+        "relevance_score": 0.0,
+        "reason": "Task requires adding locale meridiem functions to ar.js. Gene describes core constructor input dispatch, unrelated to locale AM/PM configuration.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.constructor.array-defaulting-and-24h-sentinel.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene covers constructor array defaulting and 24h sentinel logic; task requires locale-specific meridiem formatting and parsing hooks for Arabic. Unrelated concerns.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.constructor.object-normalized-day-date-precedence.v1",
+        "relevance_score": 0.0,
+        "reason": "Addresses object constructor precedence for day/date units, unrelated to locale meridiem configuration for 12-hour time formatting.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.parse.token.numeric-callback-shorthand.v1",
+        "relevance_score": 0.0,
+        "reason": "gene_abstained_invalid_reason",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.parse.week-token-side-channel.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns week token parsing (w, W, gg, GG, e, E) and side-channel accumulation. Task requires meridiem/AM-PM locale behavior, which is unrelated to week parsing.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.parse.regex-token-strict-branch.v1",
+        "relevance_score": 0.0,
+        "reason": "gene_abstained_invalid_reason",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.parse.unknown-token-literal-regex.v1",
+        "relevance_score": 0.0,
+        "reason": "gene_abstained_length",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.parse.format-loop-unused-input-accounting.v1",
+        "relevance_score": 0.1,
+        "reason": "Gene concerns parse diagnostics and unused-input tracking, not locale-specific meridiem terms or 12-hour AM/PM parsing hooks.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.parse.meridiem-and-era-post-token-fixup.v1",
+        "relevance_score": 0.0,
+        "reason": "gene_abstained_length",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.format.token-cache-and-long-format-expansion.v1",
+        "relevance_score": 0.1,
+        "reason": "Task adds locale content (meridiem); gene describes format token caching infrastructure. Weak link as meridiem is used in formats but gene targets token registration mechanism.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.week.locale-default-dow-doy.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene addresses locale week start/day-of-week semantics, unrelated to meridiem (AM/PM) formatting or parsing hooks.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.week.iso-hardcoded-monday-jan4.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene addresses ISO week numbering behavior, which is unrelated to implementing meridiem (AM/PM) formatting and parsing in the Arabic locale.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.week.day-of-year-cross-year-normalization.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene addresses week/year date normalization; task requires adding AM/PM locale strings and parsing hooks. Unrelated functionality.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.week.weeks-in-year-from-offset-difference.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns week-year length calculations, unrelated to adding meridiem (AM/PM) terms and parsing to the Arabic locale.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.week.parse-overflow-flags.v1",
+        "relevance_score": 0.0,
+        "reason": "The gene concerns week parsing overflow validation, which is unrelated to implementing locale-specific meridiem (AM/PM) formatting and parsing hooks.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.week.weekday-mismatch-flag.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene addresses weekday/date mismatch detection, unrelated to adding locale-specific meridiem (AM/PM) terms and parsing hooks.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.week.set-week-year-clamps-week.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns week-year setters and clamping; task requires implementing locale-specific meridiem (AM/PM) strings and parsing.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.week.iso-sunday-setter-previous-week.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene addresses ISO weekday Sunday logic; task requires Arabic locale meridiem (AM/PM) implementation. Unrelated features.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.quarter.parse-to-first-month.v1",
+        "relevance_score": 0.0,
+        "reason": "Quarter parsing is unrelated to meridiem (AM/PM) locale behavior for Arabic.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.quarter.setter-preserves-month-within-quarter.v1",
+        "relevance_score": 0.0,
+        "reason": "Unrelated to meridiem/AM-PM locale behavior; deals with quarter setters instead.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.quarter-duration-normalizes-to-months.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns duration quarter normalization; task requires implementing locale-specific meridiem (AM/PM) strings in the Arabic locale file. Unrelated.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.three-bucket-representation.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene addresses duration arithmetic internals, not locale meridiem formatting or parsing hooks.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.add-subtract-mutates-and-bubbles.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns duration arithmetic mutation semantics; task requires locale meridiem (AM/PM) terms and parsing hooks for Arabic locale. No overlap.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.as-calendar-month-conversion.v1",
+        "relevance_score": 0.0,
+        "reason": "Task requires locale meridiem configuration; gene provides Duration calendar month conversion logic unrelated to locale formatting.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.as-fixed-unit-rounding.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene addresses duration conversion rounding and flooring, unrelated to locale meridiem formatting or parsing hooks.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.bubble-mixed-sign-collapse.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns duration bubbling with mixed signs; task requires locale meridiem (AM/PM) behavior for Arabic locale formatting and parsing.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.create-string-and-range-inputs.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns Duration creation inputs; task requires adding meridiem formatting/parsing to the Arabic locale file.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.moment-add-order-months-days-ms.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns duration addition order (months/days/ms), unrelated to locale meridiem formatting or AM/PM parsing behavior",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.weeks-getter-derived-from-days.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns Duration weeks handling; task is about Locale meridiem (AM/PM) support. Unrelated.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.locale.set-function-vs-data-fields.v1",
+        "relevance_score": 0.9,
+        "reason": "Directly explains how locale hooks like meridiem are structured and installed as callable methods in Day.js locale configs.",
+        "model_fire": true
+      },
+      {
+        "gene_id": "moment.locale.merge-nested-object-delete-null.v1",
+        "relevance_score": 0.0,
+        "reason": "Task adds a specific locale feature (meridiem), not locale config merging or null-handling semantics. Gene addresses nested object merge behavior unrelated to this task.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.locale.update-wraps-parent-and-rolls-back.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene addresses locale update rollback mechanics, unrelated to implementing Arabic locale meridiem data.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.locale.define-parent-deferred-family.v1",
+        "relevance_score": 0.1,
+        "reason": "Gene addresses locale inheritance and deferred definitions, not meridiem/AM-PM behavior. Task requires adding time formatting hooks, not parent-child locale resolution.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.locale.choose-most-specific-with-next-lookahead.v1",
+        "relevance_score": 0.1,
+        "reason": "Gene addresses locale selection from arrays, not meridiem (AM/PM) behavior. Task requires adding locale-appropriate AM/PM terms and parsing to the Arabic locale, unrelated to locale negotiation.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.locale.load-missing-cache-null-and-sane-name.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns dynamic locale loading mechanics, not adding locale-specific meridiem data to the Arabic locale.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.locale.weekday-arrays-shifted-by-locale-dow.v1",
+        "relevance_score": 0.0,
+        "reason": "The gene addresses locale weekday array shifting based on first day of week, which is unrelated to adding meridiem (AM/PM) formatting and parsing hooks.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.locale.weekday-parse-exact-sorted-regex.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene addresses weekday parsing regex sorting, not the meridiem/AM-PM locale behavior required by the task.",
+        "model_fire": false
+      }
+    ],
+    "CAL-P07-duration-month-constant": [
+      {
+        "gene_id": "moment.constructor.identity.flag-or-instance.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns Moment object identity checking, not duration conversion constants or month-to-millisecond math calculations.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.constructor.copy-config.plugin-properties.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns instance cloning and property copying, while the task requires modifying a duration conversion constant. No overlap in implementation strategy.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.constructor.native-date-copy.v1",
+        "relevance_score": 0.1,
+        "reason": "Gene concerns Moment constructor Date copying behavior, not the duration plugin's month-to-millisecond conversion constant.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.constructor.input-routing.v1",
+        "relevance_score": 0.1,
+        "reason": "Gene addresses constructor input dispatch, not duration plugin month conversion constants. Different subsystem.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.constructor.array-defaulting-and-24h-sentinel.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns Moment constructor array defaulting and 24h sentinel behavior, unrelated to duration plugin month-to-ms conversion constant.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.constructor.object-normalized-day-date-precedence.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns object construction day/date precedence, unrelated to duration plugin month-to-ms conversion constant.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.parse.token.numeric-callback-shorthand.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns parse token registration shorthand, unrelated to duration plugin month-to-millisecond conversion constant.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.parse.week-token-side-channel.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns week token parsing side-channels, not duration month-to-millisecond conversion constants.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.parse.regex-token-strict-branch.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns regex token parsing and strict mode, unrelated to duration plugin month-to-millisecond conversion constants.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.parse.unknown-token-literal-regex.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene addresses parsing token regex handling; task requires correcting a duration plugin math constant for month conversion.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.parse.format-loop-unused-input-accounting.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns format parsing diagnostics (unusedInput, unusedTokens). Task requires fixing a month-to-ms conversion constant in the duration plugin, unrelated to parsing.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.parse.meridiem-and-era-post-token-fixup.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene handles parsing meridiem/era tokens; task requires fixing a duration plugin month-to-millisecond conversion constant. Unrelated domains.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.format.token-cache-and-long-format-expansion.v1",
+        "relevance_score": 0.0,
+        "reason": "Task concerns duration plugin math constants; gene concerns format token registration and string expansion, which are unrelated features.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.week.locale-default-dow-doy.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns locale week defaults (dow/doy), unrelated to duration month-to-ms conversion constant.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.week.iso-hardcoded-monday-jan4.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns ISO week behavior and locale config leakage, unrelated to duration plugin month-to-millisecond conversion constants.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.week.day-of-year-cross-year-normalization.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene addresses week/year date normalization; task requires fixing the month-to-millisecond duration constant in the duration plugin.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.week.weeks-in-year-from-offset-difference.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns week-year length calculations, not month-to-millisecond conversion constants in the duration plugin.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.week.parse-overflow-flags.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene addresses week parsing overflow flags; task requires fixing duration month-to-ms conversion constants. No overlap.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.week.weekday-mismatch-flag.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns parsing weekday/date mismatches; task concerns duration plugin month-to-ms conversion constants. No overlap.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.week.set-week-year-clamps-week.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns week-year setters and clamping logic, unrelated to duration plugin month-to-millisecond conversion constants.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.week.iso-sunday-setter-previous-week.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene addresses ISO weekday logic in the Week plugin, unrelated to Duration plugin month-to-millisecond constants.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.quarter.parse-to-first-month.v1",
+        "relevance_score": 0.0,
+        "reason": "The gene concerns parsing the 'Q' quarter token into month slots, while the task requires fixing a duration plugin constant for month-to-millisecond conversion.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.quarter.setter-preserves-month-within-quarter.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene addresses quarter setter logic, while the task requires fixing a duration plugin time conversion constant. Unrelated features.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.quarter-duration-normalizes-to-months.v1",
+        "relevance_score": 0.1,
+        "reason": "Task fixes a specific month constant value; gene describes quarter normalization logic, which is a separate feature.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.three-bucket-representation.v1",
+        "relevance_score": 0.7,
+        "reason": "Describes the internal duration structure (months bucket) that requires the month-to-ms conversion constant being fixed.",
+        "model_fire": true
+      },
+      {
+        "gene_id": "moment.duration.add-subtract-mutates-and-bubbles.v1",
+        "relevance_score": 0.2,
+        "reason": "Same duration plugin area but addresses add/subtract mutation semantics, not the month-to-millisecond conversion constant fix required by the task.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.as-calendar-month-conversion.v1",
+        "relevance_score": 1.0,
+        "reason": "The gene describes the exact Moment-compatible 400-year average ratio (4800/146097) required to fix the duration month conversion constant.",
+        "model_fire": true
+      },
+      {
+        "gene_id": "moment.duration.as-fixed-unit-rounding.v1",
+        "relevance_score": 0.2,
+        "reason": "Task targets the month-to-ms constant value; gene targets rounding/flooring logic in fixed-unit conversions. Distinct concerns.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.bubble-mixed-sign-collapse.v1",
+        "relevance_score": 0.2,
+        "reason": "Gene involves monthsToDays conversion but focuses on mixed-sign collapse logic, not the month-to-millisecond constant fix required by the task.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.create-string-and-range-inputs.v1",
+        "relevance_score": 0.1,
+        "reason": "Gene covers duration input parsing and construction, not the internal month-to-millisecond conversion constant that requires correction.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.moment-add-order-months-days-ms.v1",
+        "relevance_score": 0.1,
+        "reason": "Gene describes operation order for adding durations, while the task fixes a specific month-to-ms conversion constant value. These are orthogonal aspects of the duration plugin.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.weeks-getter-derived-from-days.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene addresses week getter derivation from days; task requires fixing the month-to-millisecond conversion constant. Different units and logic.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.locale.set-function-vs-data-fields.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns locale object structure and method dispatch, unrelated to duration month-to-millisecond conversion constants or average month math.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.locale.merge-nested-object-delete-null.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns locale config merging semantics, unrelated to duration plugin month-to-ms conversion constant.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.locale.update-wraps-parent-and-rolls-back.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns locale update rollback mechanics; task requires fixing duration month-to-ms conversion constant. No overlap.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.locale.define-parent-deferred-family.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene addresses locale inheritance and deferred definitions, unrelated to duration plugin month conversion constants.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.locale.choose-most-specific-with-next-lookahead.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene addresses locale selection logic, while the task requires correcting a mathematical constant for month-to-millisecond conversion in the duration plugin.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.locale.load-missing-cache-null-and-sane-name.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns locale loading and caching logic, unrelated to the duration plugin's month-to-millisecond conversion constant.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.locale.weekday-arrays-shifted-by-locale-dow.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns locale weekday list array shifting behavior, unrelated to duration month-to-millisecond conversion constants or average month math calculations.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.locale.weekday-parse-exact-sorted-regex.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns weekday regex parsing in locales, unrelated to duration month-to-ms conversion constant.",
+        "model_fire": false
+      }
+    ],
+    "CAL-P08-update-locale-rollback": [
+      {
+        "gene_id": "moment.constructor.identity.flag-or-instance.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns Moment constructor identity checks, unrelated to locale update rollback logic in updateLocale plugin.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.constructor.copy-config.plugin-properties.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene describes instance cloning behavior, not the updateLocale function's argument handling or rollback logic.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.constructor.native-date-copy.v1",
+        "relevance_score": 0.0,
+        "reason": "Task concerns locale rollback logic; gene addresses Date instance construction and aliasing. No overlap.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.constructor.input-routing.v1",
+        "relevance_score": 0.0,
+        "reason": "Task involves updateLocale plugin API, not the Moment constructor input routing.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.constructor.array-defaulting-and-24h-sentinel.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns Moment constructor array defaults; task concerns updateLocale rollback logic. No overlap.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.constructor.object-normalized-day-date-precedence.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns object constructor normalization of day/date aliases, unrelated to updateLocale rollback behavior.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.parse.token.numeric-callback-shorthand.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns parsing token numeric shorthands; task requires locale rollback logic in updateLocale. No overlap.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.parse.week-token-side-channel.v1",
+        "relevance_score": 0.0,
+        "reason": "Task is about locale rollback; gene is about week token parsing. No overlap.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.parse.regex-token-strict-branch.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns parsing regex token strictness and locale-aware resolvers, unrelated to locale update/rollback logic in updateLocale.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.parse.unknown-token-literal-regex.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns parsing format tokens; task concerns locale update rollback logic. No overlap.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.parse.format-loop-unused-input-accounting.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns format string parsing mechanics; task concerns locale update/rollback logic. No overlap.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.parse.meridiem-and-era-post-token-fixup.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns 12-hour time parsing and era fixups, unrelated to the updateLocale plugin or locale rollback functionality.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.format.token-cache-and-long-format-expansion.v1",
+        "relevance_score": 0.1,
+        "reason": "Gene describes format token registration and expansion mechanics, not the control flow or data management logic required for locale update rollback.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.week.locale-default-dow-doy.v1",
+        "relevance_score": 0.1,
+        "reason": "Gene describes default locale week settings, not the updateLocale rollback mechanism. Unlikely to influence implementation strategy for null handling.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.week.iso-hardcoded-monday-jan4.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns ISO week parsing logic; task concerns updateLocale rollback mechanism. No overlap.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.week.day-of-year-cross-year-normalization.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns week/year date normalization, unrelated to locale update rollback logic.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.week.weeks-in-year-from-offset-difference.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns week-year length calculation, unrelated to updateLocale rollback or locale layer management.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.week.parse-overflow-flags.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns week parsing overflow flags, unrelated to locale update rollback logic.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.week.weekday-mismatch-flag.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns weekday/date parsing mismatches, unrelated to locale update rollback logic.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.week.set-week-year-clamps-week.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns date arithmetic (week-year clamping); task concerns locale configuration rollback logic. No overlap.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.week.iso-sunday-setter-previous-week.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns ISO weekday arithmetic for Sundays; task concerns locale configuration rollback via null in updateLocale. Unrelated domains.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.quarter.parse-to-first-month.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene addresses date parsing of 'Q' token; task addresses locale update reversion logic. No functional overlap.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.quarter.setter-preserves-month-within-quarter.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns date quarter setters, unrelated to locale update/rollback logic.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.quarter-duration-normalizes-to-months.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns duration normalization; task concerns locale state rollback. No overlap.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.three-bucket-representation.v1",
+        "relevance_score": 0.0,
+        "reason": "Task concerns locale string updates; gene concerns duration arithmetic buckets. No overlap.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.add-subtract-mutates-and-bubbles.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns duration arithmetic mutation, unrelated to locale update rollback or null handling.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.as-calendar-month-conversion.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns duration month/quarter/year conversions, unrelated to locale update rollback logic.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.as-fixed-unit-rounding.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns duration unit rounding, unrelated to locale update logic or null rollback behavior.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.bubble-mixed-sign-collapse.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns duration arithmetic and mixed-sign bubbling, unrelated to locale update/rollback logic.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.create-string-and-range-inputs.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns duration creation inputs; task concerns locale update rollback logic. No overlap.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.moment-add-order-months-days-ms.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns duration arithmetic order, unrelated to locale update rollback logic.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.weeks-getter-derived-from-days.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns moment.duration weeks/days handling, unrelated to updateLocale plugin or locale rollback logic.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.locale.set-function-vs-data-fields.v1",
+        "relevance_score": 0.2,
+        "reason": "Describes Moment's internal locale storage mechanism, not directly relevant to implementing rollback functionality in Day.js updateLocale plugin.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.locale.merge-nested-object-delete-null.v1",
+        "relevance_score": 1.0,
+        "reason": "Directly matches the requirement to revert locale updates using null by deleting parent keys and restoring previous layers.",
+        "model_fire": true
+      },
+      {
+        "gene_id": "moment.locale.update-wraps-parent-and-rolls-back.v1",
+        "relevance_score": 1.0,
+        "reason": "The gene describes the exact implementation strategy (parent-wrapped layers) required to support updateLocale(name, null) rollback as specified in the task.",
+        "model_fire": true
+      },
+      {
+        "gene_id": "moment.locale.define-parent-deferred-family.v1",
+        "relevance_score": 0.1,
+        "reason": "Gene describes locale definition and inheritance logic, not the updateLocale rollback mechanism required by the task.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.locale.choose-most-specific-with-next-lookahead.v1",
+        "relevance_score": 0.1,
+        "reason": "Gene addresses moment.locale array negotiation, not updateLocale rollback behavior. Task requires null-handling in updateLocale plugin.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.locale.load-missing-cache-null-and-sane-name.v1",
+        "relevance_score": 0.1,
+        "reason": "Gene handles dynamic locale loading and missing-locale caching, not updateLocale rollback semantics. Different feature surface.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.locale.weekday-arrays-shifted-by-locale-dow.v1",
+        "relevance_score": 0.1,
+        "reason": "Gene concerns weekday array shifting by locale first day of week, unrelated to updateLocale rollback mechanics.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.locale.weekday-parse-exact-sorted-regex.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns weekday regex parsing; task concerns updateLocale rollback behavior. No overlap in implementation strategy.",
+        "model_fire": false
+      }
+    ],
+    "CAL-N01-timezone-utc-parse": [
+      {
+        "gene_id": "moment.constructor.identity.flag-or-instance.v1",
+        "relevance_score": 0.1,
+        "reason": "Task focuses on UTC timezone string parsing logic, not Moment instance identity or marker flag handling.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.constructor.copy-config.plugin-properties.v1",
+        "relevance_score": 0.2,
+        "reason": "Gene focuses on instance cloning and field copying, while the task targets UTC timezone parsing logic and offset behavior. Tangentially related to instance state, not the core parsing fix.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.constructor.native-date-copy.v1",
+        "relevance_score": 0.2,
+        "reason": "Gene addresses Moment constructor Date copying behavior, while task focuses on timezone plugin parsing logic for UTC strings. Different implementation concerns.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.constructor.input-routing.v1",
+        "relevance_score": 0.1,
+        "reason": "Gene describes core Moment constructor input dispatch, not the timezone plugin's UTC parsing logic required by the task.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.constructor.array-defaulting-and-24h-sentinel.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene addresses array constructor defaulting and 24:00 sentinel logic, unrelated to timezone string parsing or UTC offset handling.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.constructor.object-normalized-day-date-precedence.v1",
+        "relevance_score": 0.1,
+        "reason": "Gene addresses object construction precedence rules, not timezone UTC string parsing logic required by the task.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.parse.token.numeric-callback-shorthand.v1",
+        "relevance_score": 0.1,
+        "reason": "Task concerns UTC string parsing logic; gene describes token registration mechanics unrelated to timezone offset handling.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.parse.week-token-side-channel.v1",
+        "relevance_score": 0.0,
+        "reason": "Task focuses on UTC timezone string parsing; gene addresses week token parsing side-channels, which is unrelated.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.parse.regex-token-strict-branch.v1",
+        "relevance_score": 0.0,
+        "reason": "gene_abstained_length",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.parse.unknown-token-literal-regex.v1",
+        "relevance_score": 0.2,
+        "reason": "Core parser token handling; task focuses on timezone plugin UTC string parsing, not format literal regex conversion.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.parse.format-loop-unused-input-accounting.v1",
+        "relevance_score": 0.1,
+        "reason": "Gene describes Moment parsing diagnostics (unusedInput flags) which Day.js does not expose. Task is about UTC timezone parsing logic in the timezone plugin, not parsing diagnostics.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.parse.meridiem-and-era-post-token-fixup.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene addresses core 12-hour/era parsing, unrelated to the timezone plugin's UTC string handling.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.format.token-cache-and-long-format-expansion.v1",
+        "relevance_score": 0.1,
+        "reason": "Gene addresses format token registration and expansion, whereas the task requires fixing UTC string parsing logic in the timezone plugin.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.week.locale-default-dow-doy.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns locale week numbering defaults, unrelated to timezone string parsing or offset behavior.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.week.iso-hardcoded-monday-jan4.v1",
+        "relevance_score": 0.0,
+        "reason": "ISO week parsing is unrelated to UTC timezone parsing and offset behavior.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.week.day-of-year-cross-year-normalization.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene addresses week/day-of-year normalization across year boundaries, unrelated to UTC timezone string parsing or offset behavior.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.week.weeks-in-year-from-offset-difference.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene addresses week-year length calculation, unrelated to UTC timezone string parsing in the timezone plugin.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.week.parse-overflow-flags.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene addresses week number overflow flags, unrelated to UTC timezone string parsing in the timezone plugin.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.week.weekday-mismatch-flag.v1",
+        "relevance_score": 0.1,
+        "reason": "Task focuses on UTC timezone string parsing, not weekday/date consistency validation. Gene addresses a different parsing edge case.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.week.set-week-year-clamps-week.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene addresses week-year setters and clamping logic, unrelated to UTC timezone string parsing or offset handling.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.week.iso-sunday-setter-previous-week.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene addresses ISO weekday logic for Sundays, unrelated to timezone plugin UTC string parsing.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.quarter.parse-to-first-month.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene addresses quarter token parsing, unrelated to UTC timezone string parsing in the timezone plugin.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.quarter.setter-preserves-month-within-quarter.v1",
+        "relevance_score": 0.0,
+        "reason": "The gene concerns quarter setter logic, while the task requires fixing UTC timezone string parsing and offset behavior.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.quarter-duration-normalizes-to-months.v1",
+        "relevance_score": 0.0,
+        "reason": "Task concerns timezone parsing logic; gene concerns duration quarter normalization. Unrelated features.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.three-bucket-representation.v1",
+        "relevance_score": 0.2,
+        "reason": "Gene addresses duration storage internals, but task concerns timezone string parsing. Different subsystems within Moment.js with no direct overlap.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.add-subtract-mutates-and-bubbles.v1",
+        "relevance_score": 0.1,
+        "reason": "Gene concerns duration arithmetic mutation semantics, unrelated to timezone string parsing or UTC offset resolution.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.as-calendar-month-conversion.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene addresses duration calendar month arithmetic, unrelated to timezone string parsing or offset resolution.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.as-fixed-unit-rounding.v1",
+        "relevance_score": 0.0,
+        "reason": "Task concerns UTC timezone string parsing; gene addresses duration unit conversion rounding, which is unrelated.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.bubble-mixed-sign-collapse.v1",
+        "relevance_score": 0.1,
+        "reason": "Gene addresses duration bubbling with mixed signs, not timezone string parsing. Task concerns UTC timezone offset behavior, not duration manipulation.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.create-string-and-range-inputs.v1",
+        "relevance_score": 0.1,
+        "reason": "Gene focuses on duration creation and parsing, not timezone string parsing. Low relevance to the UTC timezone task.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.moment-add-order-months-days-ms.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns duration addition order (months/days/ms); task requires fixing UTC string parsing logic in the timezone plugin. No direct relevance.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.weeks-getter-derived-from-days.v1",
+        "relevance_score": 0.0,
+        "reason": "Task concerns timezone plugin UTC parsing; gene concerns duration weeks getter logic. Unrelated domains.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.locale.set-function-vs-data-fields.v1",
+        "relevance_score": 0.0,
+        "reason": "Task concerns timezone UTC parsing; gene concerns locale config function assignment. Unrelated features.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.locale.merge-nested-object-delete-null.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene addresses locale config merging and null deletion, while the task requires fixing UTC timezone string parsing logic.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.locale.update-wraps-parent-and-rolls-back.v1",
+        "relevance_score": 0.1,
+        "reason": "Gene addresses locale update rollback mechanics, while the task requires fixing UTC parsing logic in the timezone plugin.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.locale.define-parent-deferred-family.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene addresses locale inheritance and deferred definitions; task requires fixing UTC timezone string parsing logic. No functional overlap.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.locale.choose-most-specific-with-next-lookahead.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene addresses locale array selection logic, not UTC timezone string parsing required by the task.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.locale.load-missing-cache-null-and-sane-name.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene addresses dynamic locale loading and caching, unrelated to timezone plugin UTC string parsing or offset behavior.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.locale.weekday-arrays-shifted-by-locale-dow.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns locale weekday list formatting, unrelated to timezone parsing or UTC offset handling.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.locale.weekday-parse-exact-sorted-regex.v1",
+        "relevance_score": 0.0,
+        "reason": "Task concerns timezone plugin UTC parsing; gene concerns locale weekday regex parsing. No overlap.",
+        "model_fire": false
+      }
+    ],
+    "CAL-N02-sl-relative-time": [
+      {
+        "gene_id": "moment.constructor.identity.flag-or-instance.v1",
+        "relevance_score": 0.0,
+        "reason": "Task is a pure locale string update in sl.js. This gene concerns core Moment instance identity checks, unrelated to locale data.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.constructor.copy-config.plugin-properties.v1",
+        "relevance_score": 0.0,
+        "reason": "Task is locale string data update, not constructor cloning or plugin property handling.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.constructor.native-date-copy.v1",
+        "relevance_score": 0.0,
+        "reason": "Task is about updating locale string data in sl.js, not about Moment constructor behavior or Date value copying mechanics.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.constructor.input-routing.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns Moment constructor input dispatch, unrelated to locale string definitions for relative time formatting.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.constructor.array-defaulting-and-24h-sentinel.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns Moment constructor array logic; task is about Slovenian locale relative-time strings.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.constructor.object-normalized-day-date-precedence.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns Moment object construction precedence rules, not locale string formatting for relative time.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.parse.token.numeric-callback-shorthand.v1",
+        "relevance_score": 0.0,
+        "reason": "Task is about correcting locale string data for Slovenian relative time, not parse token registration or numeric callback handling.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.parse.week-token-side-channel.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns week-token parsing side-channels, unrelated to locale relative-time string formatting in sl.js.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.parse.regex-token-strict-branch.v1",
+        "relevance_score": 0.0,
+        "reason": "Task updates output locale strings for relative time, not parsing regex tokens or strict mode logic.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.parse.unknown-token-literal-regex.v1",
+        "relevance_score": 0.0,
+        "reason": "Task involves updating locale string literals for relative time, not parsing format tokens or literal regex matching.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.parse.format-loop-unused-input-accounting.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns format parsing diagnostics and token dispatch, unrelated to updating Slovenian locale relative-time strings.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.parse.meridiem-and-era-post-token-fixup.v1",
+        "relevance_score": 0.0,
+        "reason": "Task updates relative-time locale strings; gene handles 12-hour meridiem/era parsing logic. No overlap.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.format.token-cache-and-long-format-expansion.v1",
+        "relevance_score": 0.0,
+        "reason": "Task only updates locale strings for relative time; gene concerns format token caching and long format expansion, which is unrelated.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.week.locale-default-dow-doy.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns locale week definitions (dow/doy), unrelated to relative-time humanization strings in sl.js.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.week.iso-hardcoded-monday-jan4.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns ISO week parsing/getters/setters, not relative-time locale strings for humanized durations.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.week.day-of-year-cross-year-normalization.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns date arithmetic and week/year normalization, unrelated to locale string updates for Slovenian relative time.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.week.weeks-in-year-from-offset-difference.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns week-year length calculations, unrelated to correcting Slovenian relative-time locale strings.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.week.parse-overflow-flags.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns week parsing overflow flags, unrelated to updating Slovenian locale relative-time strings.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.week.weekday-mismatch-flag.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns date parsing validity flags for weekday/date mismatches. Task is about correcting Slovenian relative-time locale strings, a completely different concern.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.week.set-week-year-clamps-week.v1",
+        "relevance_score": 0.0,
+        "reason": "Task modifies locale text strings; gene handles week-year calendar arithmetic. No overlap.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.week.iso-sunday-setter-previous-week.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns ISO weekday getter/setter semantics, unrelated to Slovenian locale relative-time string updates.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.quarter.parse-to-first-month.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns quarter token parsing logic, unrelated to Slovenian locale relative-time string definitions.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.quarter.setter-preserves-month-within-quarter.v1",
+        "relevance_score": 0.0,
+        "reason": "Task updates locale strings; gene modifies core quarter setter logic. No relevance.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.quarter-duration-normalizes-to-months.v1",
+        "relevance_score": 0.0,
+        "reason": "The gene concerns duration unit normalization (quarters to months), while the task is about correcting Slovenian locale strings for relative time formatting.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.three-bucket-representation.v1",
+        "relevance_score": 0.1,
+        "reason": "Gene concerns duration storage internals, not locale string formatting. Task requires updating Slovenian relative-time text strings only.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.add-subtract-mutates-and-bubbles.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns duration arithmetic mutation semantics, unrelated to updating Slovenian locale relative-time strings.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.as-calendar-month-conversion.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene modifies duration arithmetic logic, while the task requires updating locale text strings in src/locale/sl.js.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.as-fixed-unit-rounding.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns duration conversion rounding rules, not locale string updates or relative time formatting.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.bubble-mixed-sign-collapse.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns internal duration arithmetic for mixed-sign values, while the task is about correcting locale strings and inflections for Slovenian relative time. They are unrelated.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.create-string-and-range-inputs.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns duration input parsing and construction logic; task concerns correcting locale-specific display strings for Slovenian relative time formatting. Different concerns entirely.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.moment-add-order-months-days-ms.v1",
+        "relevance_score": 0.0,
+        "reason": "Task is a locale string update for relative time; gene concerns duration arithmetic order and offset updates, unrelated to locale text.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.weeks-getter-derived-from-days.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns duration getter mechanics; task requires updating Slovenian locale relative-time strings in sl.js. No overlap.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.locale.set-function-vs-data-fields.v1",
+        "relevance_score": 0.1,
+        "reason": "Task requires updating locale string content, not restructuring how locale functions and data fields are assigned or stored internally.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.locale.merge-nested-object-delete-null.v1",
+        "relevance_score": 0.1,
+        "reason": "Task is a data correction of strings in sl.js, not an implementation of locale merging or inheritance semantics.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.locale.update-wraps-parent-and-rolls-back.v1",
+        "relevance_score": 0.0,
+        "reason": "Task only requires editing static locale strings in sl.js; the gene concerns updateLocale rollback mechanics unrelated to string correction.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.locale.define-parent-deferred-family.v1",
+        "relevance_score": 0.0,
+        "reason": "Task is about correcting locale text strings, not locale inheritance or deferred loading mechanisms.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.locale.choose-most-specific-with-next-lookahead.v1",
+        "relevance_score": 0.0,
+        "reason": "Task is about correcting string content in a locale file, not about locale selection logic or negotiation algorithms.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.locale.load-missing-cache-null-and-sane-name.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene addresses dynamic locale loading and caching, not the content of specific locale relative-time strings.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.locale.weekday-arrays-shifted-by-locale-dow.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns weekday array indexing behavior, not relative time string formatting. Task requires correcting humanized duration locale strings, which is unrelated.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.locale.weekday-parse-exact-sorted-regex.v1",
+        "relevance_score": 0.0,
+        "reason": "Task concerns relative-time strings, not weekday parsing regex. Gene is irrelevant.",
+        "model_fire": false
+      }
+    ],
+    "CAL-N03-ar-locale-regex-performance": [
+      {
+        "gene_id": "moment.constructor.identity.flag-or-instance.v1",
+        "relevance_score": 0.0,
+        "reason": "Task concerns regex performance in Arabic locale; gene concerns Moment instance identity checking. Unrelated.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.constructor.copy-config.plugin-properties.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns constructor cloning and plugin property copying, unrelated to optimizing regex recreation in Arabic locale functions.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.constructor.native-date-copy.v1",
+        "relevance_score": 0.0,
+        "reason": "Task concerns regex performance in Arabic locale; gene addresses Moment instance construction and Date aliasing. No overlap.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.constructor.input-routing.v1",
+        "relevance_score": 0.0,
+        "reason": "Task targets Arabic locale regex caching; gene covers Moment constructor input dispatch. Unrelated.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.constructor.array-defaulting-and-24h-sentinel.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene addresses Moment constructor array defaulting and 24h sentinel behavior, unrelated to Arabic locale regex construction optimization.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.constructor.object-normalized-day-date-precedence.v1",
+        "relevance_score": 0.0,
+        "reason": "Task concerns regex caching in Arabic locale; gene addresses object constructor day/date precedence. No overlap.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.parse.token.numeric-callback-shorthand.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns parse token registration numeric shorthand, unrelated to Arabic locale regex optimization.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.parse.week-token-side-channel.v1",
+        "relevance_score": 0.0,
+        "reason": "The gene concerns week token parsing side-channels, while the task is about caching regexes in the Arabic locale for performance. No overlap.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.parse.regex-token-strict-branch.v1",
+        "relevance_score": 0.2,
+        "reason": "Gene describes parser token resolution mechanism. Task is locale-specific regex hoisting. Gene does not address locale file structure or cause of recreation in ar.js.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.parse.unknown-token-literal-regex.v1",
+        "relevance_score": 0.1,
+        "reason": "Gene addresses core parser handling of unknown tokens and literal regex separation, not the locale-specific regex caching or performance optimization required in src/locale/ar.js.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.parse.format-loop-unused-input-accounting.v1",
+        "relevance_score": 0.1,
+        "reason": "Task requires caching regexes in Arabic locale for performance; gene describes unused input tracking in parser, unrelated to locale regex optimization.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.parse.meridiem-and-era-post-token-fixup.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene addresses parsing pipeline order for meridiem/era, not caching regexes in locale definitions.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.format.token-cache-and-long-format-expansion.v1",
+        "relevance_score": 0.1,
+        "reason": "Task targets regex construction in locale functions (likely parsing), while gene addresses format token caching and long format expansion. Different optimization targets.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.week.locale-default-dow-doy.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene addresses week locale defaults (dow/doy) and ISO vs locale week calculations, unrelated to Arabic locale regex performance optimization.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.week.iso-hardcoded-monday-jan4.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene addresses ISO week configuration, unrelated to Arabic locale regex performance optimization.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.week.day-of-year-cross-year-normalization.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene addresses date arithmetic normalization, not regex caching or string formatting performance in Arabic locale.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.week.weeks-in-year-from-offset-difference.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns week-year length calculation, unrelated to Arabic locale regex optimization.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.week.parse-overflow-flags.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene addresses week parsing overflow flags, unrelated to regex hoisting or Arabic locale performance optimization.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.week.weekday-mismatch-flag.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene addresses parsing logic for weekday mismatches, unrelated to the task of caching regexes for performance in the Arabic locale.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.week.set-week-year-clamps-week.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene addresses week-year setter clamping logic, unrelated to regex performance optimization in the Arabic locale.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.week.iso-sunday-setter-previous-week.v1",
+        "relevance_score": 0.0,
+        "reason": "Task concerns regex performance in Arabic locale; gene addresses ISO weekday setter semantics for Sundays. Unrelated.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.quarter.parse-to-first-month.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene targets core quarter parsing logic, not Arabic locale regex optimization. Task requires caching regexes in src/locale/ar.js, unrelated to quarter token parsing.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.quarter.setter-preserves-month-within-quarter.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns quarter setter behavior, unrelated to Arabic locale regex performance optimization.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.quarter-duration-normalizes-to-months.v1",
+        "relevance_score": 0.0,
+        "reason": "Task concerns regex performance in Arabic locale; gene concerns duration quarter normalization. No overlap.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.three-bucket-representation.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene describes Duration internal storage structure; task concerns regex hoisting in Arabic locale formatting. No overlap.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.add-subtract-mutates-and-bubbles.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns duration arithmetic mutation semantics, unrelated to Arabic locale regex optimization or locale file implementation.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.as-calendar-month-conversion.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns duration calendar month conversion math, while the task targets Arabic locale regex performance optimization.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.as-fixed-unit-rounding.v1",
+        "relevance_score": 0.0,
+        "reason": "Task targets Arabic locale regex optimization; gene addresses duration conversion rounding logic. No functional overlap.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.bubble-mixed-sign-collapse.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns duration mixed-sign bubbling logic, unrelated to Arabic locale regex construction or performance optimization.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.create-string-and-range-inputs.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns duration input parsing, unrelated to Arabic locale regex caching in src/locale/ar.js.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.moment-add-order-months-days-ms.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns duration arithmetic order and offset updates, unrelated to regex performance optimization in Arabic locale functions.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.weeks-getter-derived-from-days.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene relates to duration weeks/days logic, not Arabic locale regex caching.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.locale.set-function-vs-data-fields.v1",
+        "relevance_score": 0.0,
+        "reason": "gene_abstained_length",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.locale.merge-nested-object-delete-null.v1",
+        "relevance_score": 0.0,
+        "reason": "Task focuses on optimizing regex construction in Arabic locale functions; gene addresses locale config merging semantics, unrelated to regex performance.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.locale.update-wraps-parent-and-rolls-back.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns locale update rollback mechanics, unrelated to regex caching in the Arabic locale file.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.locale.define-parent-deferred-family.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns locale inheritance and deferred definition mechanics, not regex caching or performance optimization within the Arabic locale file.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.locale.choose-most-specific-with-next-lookahead.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene addresses locale array selection logic, not regex caching or Arabic locale performance optimization.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.locale.load-missing-cache-null-and-sane-name.v1",
+        "relevance_score": 0.1,
+        "reason": "Gene addresses dynamic locale loading and caching, not regex optimization within Arabic locale functions.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.locale.weekday-arrays-shifted-by-locale-dow.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene addresses weekday array shifting by locale dow, unrelated to Arabic locale regex performance optimization.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.locale.weekday-parse-exact-sorted-regex.v1",
+        "relevance_score": 0.7,
+        "reason": "Gene addresses regex construction and sorting for weekday parsing, directly relevant to Arabic locale regex performance optimization.",
+        "model_fire": true
+      }
+    ],
+    "CAL-N04-it-relative-time-apostrophe": [
+      {
+        "gene_id": "moment.constructor.identity.flag-or-instance.v1",
+        "relevance_score": 0.1,
+        "reason": "Gene concerns Moment object identity checking, unrelated to Italian locale relative-time string formatting.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.constructor.copy-config.plugin-properties.v1",
+        "relevance_score": 0.0,
+        "reason": "Task is a locale string edit in src/locale/it.js; gene concerns Moment constructor cloning internals, unrelated to locale string formatting.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.constructor.native-date-copy.v1",
+        "relevance_score": 0.0,
+        "reason": "Task is a locale string fix in it.js; gene concerns Date construction aliasing, unrelated to relative-time string formatting.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.constructor.input-routing.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns constructor input dispatch and overload normalization, unrelated to editing relative-time strings in the Italian locale file.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.constructor.array-defaulting-and-24h-sentinel.v1",
+        "relevance_score": 0.0,
+        "reason": "Task is a locale string fix in it.js; gene concerns Moment constructor array defaults and 24h sentinel logic.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.constructor.object-normalized-day-date-precedence.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene addresses constructor normalization and day/date precedence, unrelated to Italian locale relative-time string formatting.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.parse.token.numeric-callback-shorthand.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns parse token numeric shorthand registration, unrelated to Italian locale relative-time string formatting.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.parse.week-token-side-channel.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns week-token parsing side-channels, unrelated to locale relative-time string formatting in the Italian locale.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.parse.regex-token-strict-branch.v1",
+        "relevance_score": 0.0,
+        "reason": "Task is a string fix in locale file, unrelated to parsing regex tokens or strict mode.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.parse.unknown-token-literal-regex.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns parsing format tokens and regex matching, unrelated to locale string formatting or relative-time apostrophe spacing.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.parse.format-loop-unused-input-accounting.v1",
+        "relevance_score": 0.0,
+        "reason": "Task is a simple string fix in the Italian locale file for relative time formatting, unrelated to parsing logic or unused input tracking.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.parse.meridiem-and-era-post-token-fixup.v1",
+        "relevance_score": 0.0,
+        "reason": "Task concerns Italian relative-time string formatting; gene concerns parsing meridiem/era tokens. Unrelated domains.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.format.token-cache-and-long-format-expansion.v1",
+        "relevance_score": 0.0,
+        "reason": "Task fixes locale relative-time string spacing; gene handles format token caching unrelated to locale string definitions.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.week.locale-default-dow-doy.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns locale week start/day-of-year defaults, unrelated to Italian relative-time string apostrophe spacing.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.week.iso-hardcoded-monday-jan4.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns ISO week behavior and parsing, unrelated to Italian locale relative-time apostrophe spacing.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.week.day-of-year-cross-year-normalization.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns week/year/day boundary normalization, unrelated to Italian locale relative-time apostrophe string formatting.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.week.weeks-in-year-from-offset-difference.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns week-year length calculation, unrelated to Italian locale relative-time string formatting or apostrophe spacing.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.week.parse-overflow-flags.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns week parsing overflow flags, unrelated to Italian locale relative-time string formatting.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.week.weekday-mismatch-flag.v1",
+        "relevance_score": 0.0,
+        "reason": "Unrelated to locale string formatting or relative-time apostrophe spacing in Italian locale.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.week.set-week-year-clamps-week.v1",
+        "relevance_score": 0.0,
+        "reason": "Task is a string fix in locale file; gene concerns week-year setter logic. Unrelated.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.week.iso-sunday-setter-previous-week.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns ISO weekday getter/setter semantics for Sundays, unrelated to Italian locale relative-time string formatting or apostrophe spacing.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.quarter.parse-to-first-month.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns quarter token parsing logic; task concerns Italian locale relative-time string formatting. No overlap.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.quarter.setter-preserves-month-within-quarter.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns quarter setter behavior, unrelated to Italian locale relative-time apostrophe spacing in it.js.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.quarter-duration-normalizes-to-months.v1",
+        "relevance_score": 0.0,
+        "reason": "Task involves Italian locale relative-time string formatting, not duration quarter normalization logic.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.three-bucket-representation.v1",
+        "relevance_score": 0.0,
+        "reason": "Task concerns Italian locale relative-time string formatting, not duration arithmetic internals or bucket representation.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.add-subtract-mutates-and-bubbles.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns duration arithmetic mutation semantics, unrelated to Italian locale relative-time string formatting.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.as-calendar-month-conversion.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene addresses duration arithmetic (month conversion), while the task requires fixing string formatting (apostrophe spacing) in the Italian locale file.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.as-fixed-unit-rounding.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns duration unit conversion rounding, unrelated to Italian locale relative-time string apostrophe spacing.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.bubble-mixed-sign-collapse.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene addresses duration arithmetic with mixed signs, unrelated to Italian locale relative-time string formatting.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.create-string-and-range-inputs.v1",
+        "relevance_score": 0.0,
+        "reason": "Task is a string fix in the Italian locale file; gene concerns duration constructor input parsing, which is unrelated.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.moment-add-order-months-days-ms.v1",
+        "relevance_score": 0.0,
+        "reason": "Task involves string formatting in Italian locale; gene describes date arithmetic order of operations. No overlap.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.duration.weeks-getter-derived-from-days.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns duration getter arithmetic, unrelated to locale relative-time string formatting.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.locale.set-function-vs-data-fields.v1",
+        "relevance_score": 0.1,
+        "reason": "Task is a simple string correction in locale config, not involving function vs data field assignment logic.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.locale.merge-nested-object-delete-null.v1",
+        "relevance_score": 0.0,
+        "reason": "Task is a simple string correction in `it.js`, not a locale merging or inheritance mechanism change.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.locale.update-wraps-parent-and-rolls-back.v1",
+        "relevance_score": 0.0,
+        "reason": "Task is a static string edit in the Italian locale file; gene describes dynamic updateLocale rollback mechanics.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.locale.define-parent-deferred-family.v1",
+        "relevance_score": 0.0,
+        "reason": "Task is a simple string fix in the Italian locale file, unrelated to locale inheritance or deferred parent definitions.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.locale.choose-most-specific-with-next-lookahead.v1",
+        "relevance_score": 0.0,
+        "reason": "Task involves editing string content in the Italian locale file, not locale selection or fallback logic.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.locale.load-missing-cache-null-and-sane-name.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene addresses dynamic locale loading and caching behavior, not locale string content. Task requires only a string fix in it.js.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.locale.weekday-arrays-shifted-by-locale-dow.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene concerns weekday array indexing logic, unrelated to Italian relative-time string apostrophe formatting.",
+        "model_fire": false
+      },
+      {
+        "gene_id": "moment.locale.weekday-parse-exact-sorted-regex.v1",
+        "relevance_score": 0.0,
+        "reason": "Gene addresses weekday parsing regex sorting, unrelated to Italian relative-time apostrophe spacing in locale strings.",
+        "model_fire": false
+      }
+    ]
+  },
+  "ledger_sha256": "6a00c61802afb5e19ffd2569d550b1737551ff7b32078edd4448b1b770f289e7",
+  "artifact_sha256": "2ea6419989cb65a25ca3b612b3efac6fd851380f031687490823760bbd213cf9"
+}

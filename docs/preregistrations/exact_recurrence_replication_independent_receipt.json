@@ -1,0 +1,28 @@
+{
+  "receipt_id": "exact_recurrence_compiler_replication_independent_claude_container",
+  "bundle_sha256": "a240751fb44d3c1d465d5d296f4da4be6b7bee3653fe58a8f939b6edfc0755e7",
+  "note": "bundle arrived as .zip; inner tree is the 42cf84b bundle",
+  "primary_seal": "98b0e06",
+  "primary_result": "6eee5a7",
+  "machine": {
+    "os": "Linux-6.18.5-x86_64-with-glibc2.39",
+    "python": "Python 3.12.3"
+  },
+  "input_hashes_verified": {
+    "compiler_sha256": "5ef7b96b6383b81f2749a2e1750a4f19cf36eb522fa544d767af38c23ddc7d4c",
+    "checker_sha256": "85b3cc635b487ebe7d902c84b7daf6f662282d0fd47825b2d1912bb318334a92",
+    "fixture_sha256": "06bbacc50def2696486fb471200b0874ac7bb35ca0a47d5987e4c25336130f04"
+  },
+  "results": {
+    "compiler_logic_replicated": true,
+    "output_sha256_3_runs": "4d1b33e2559703d06d592d43f6d03feb2ab6583c8b5fd3cb07d7553692c988ab",
+    "matches_determinism_receipt": true,
+    "sanitized_summary_aggregation_replicated": true,
+    "reaggregated_admitted": 3006,
+    "reaggregated_exact_keys": 0,
+    "matches_primary_result": true,
+    "corpus_sweep_not_replicated_auth_required": true,
+    "second_machine_signature": true
+  },
+  "scope_statement": "Independent second-machine replication of compiler logic and sanitized summary aggregation. Confirms: deterministic compiler output hash 4d1b33e2, and that the 12 committed summaries reaggregate to 3006 admitted / 0 exact keys, matching primary result 6eee5a7. Does NOT replicate the raw GitHub corpus sweep (payloads excluded by design; auth required). The finding that 3006 real issues lack the four-field key is therefore verified as CORRECTLY COMPUTED from the committed summaries, not independently re-scraped."
+}

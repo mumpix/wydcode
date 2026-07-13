@@ -1,0 +1,139 @@
+--- a/src/plugin/customParseFormat/index.js
++++ b/src/plugin/customParseFormat/index.js
+@@ -1,6 +1,6 @@
+ import { u } from '../localizedFormat/utils'
+ 
+-const formattingTokens = /(\[[^[]*\])|([-_:/.,()\s]+)|(A|a|YYYY|YY?|MM?M?M?|Do|DD?|hh?|HH?|mm?|ss?|S{1,3}|z|ZZ?)/g
++const formattingTokens = /(\\[[^[]*\\])|([-_:/.,()\\s]+)|(A|a|YYYY|YY?|MM?M?M?|Do|DD?|hh?|HH?|mm?|ss?|S{1,3}|z|ZZ?|Q|Qo|QQ|QQo|QQQ|QQQo|w|ww)/g
+ 
+ const match1 = /\d/ // 0 - 9
+ const match2 = /\d\d/ // 00 - 99
+@@ -15,13 +15,13 @@
+ 
+ let parseTwoDigitYear = function (input) {
+   input = +input
+-  return input + (input > 68 ? 1900 : 2000)
++  return input > 68 ? 1900 + input : 2000 + input
+ }
+ 
+ function offsetFromString(string) {
+   if (!string) return 0
+   if (string === 'Z') return 0
+-  const parts = string.match(/([+-]|\d\d)/g)
++  const parts = string.match(/([+-]|\\d\\d)/g)
+   const minutes = +(parts[1] * 60) + (+parts[2] || 0)
+   return minutes === 0 ? 0 : parts[0] === '+' ? -minutes : minutes // eslint-disable-line no-nested-ternary
+ }
+@@ -90,7 +90,7 @@
+     [this.day] = input.match(/\d+/)
+     if (!ordinal) return
+     for (let i = 1; i <= 31; i += 1) {
+-      if (ordinal(i).replace(/\[|\]/g, '') === input) {
++      if (ordinal(i).replace(/\\[|\\]/g, '') === input) {
+         this.day = i
+       }
+     }
+@@ -120,7 +120,52 @@
+   }],
+   YYYY: [match4, addInput('year')],
+   Z: zoneExpressions,
+-  ZZ: zoneExpressions
++  ZZ: zoneExpressions,
++  Q: [match1to2, function (input) {
++    this.month = (Math.ceil(+input / 3) - 1) * 3
++  }],
++  Qo: [matchWord, function (input) {
++    const { ordinal } = locale;
++    [this.month] = input.match(/\d+/)
++    if (!ordinal) return
++    for (let i = 1; i <= 4; i += 1) {
++      if (ordinal(i).replace(/\\[|\\]/g, '') === input) {
++        this.month = (i - 1) * 3
++      }
++    }
++  }],
++  QQ: [match2, function (input) {
++    this.month = (Math.ceil(+input / 3) - 1) * 3
++  }],
++  QQo: [matchWord, function (input) {
++    const { ordinal } = locale;
++    [this.month] = input.match(/\d+/)
++    if (!ordinal) return
++    for (let i = 1; i <= 4; i += 1) {
++      if (ordinal(i).replace(/\\[|\\]/g, '') === input) {
++        this.month = (i - 1) * 3
++      }
++    }
++  }],
++  QQQ: [matchWord, function (input) {
++    const quarters = getLocalePart('quarters')
++    const quartersShort = getLocalePart('quartersShort')
++    const matchIndex = (quartersShort || quarters.map(_ => _.slice(0, 3))).indexOf(input) + 1
++    if (matchIndex < 1) {
++      throw new Error()
++    }
++    this.month = (matchIndex % 4) * 3
++  }],
++  QQQQ: [matchWord, function (input) {
++    const quarters = getLocalePart('quarters')
++    const matchIndex = quarters.indexOf(input) + 1
++    if (matchIndex < 1) {
++      throw new Error()
++    }
++    this.month = (matchIndex % 4) * 3
++  }],
++  w: [match1to2, addInput('week')],
++  ww: [match2, addInput('week')]
+ }
+ 
+ function correctHours(time) {
+@@ -150,7 +195,7 @@
+     if (parser) {
+       array[i] = { regex, parser }
+     } else {
+-      array[i] = token.replace(/^\[|\]$/g, '')
++      array[i] = token.replace(/^\\[|\\]$/g, '')
+     }
+   }
+   return function (input) {
+@@ -178,7 +223,7 @@
+     if (['x', 'X'].indexOf(format) > -1) return new Date((format === 'X' ? 1000 : 1) * input)
+     const parser = makeParser(format)
+     const {
+-      year, month, day, hours, minutes, seconds, milliseconds, zone
++      year, month, day, hours, minutes, seconds, milliseconds, zone, week
+     } = parser(input)
+     const now = new Date()
+     const d = day || ((!year && !month) ? now.getDate() : 1)
+@@ -197,12 +242,24 @@
+     if (utc) {
+       return new Date(Date.UTC(y, M, d, h, m, s, ms))
+     }
++    // Handle week parsing
++    if (week !== undefined) {
++      const date = new Date(y, M, d, h, m, s, ms)
++      const firstDayOfYear = new Date(y, 0, 1)
++      const dayOfWeek = date.getDay()
++      const firstDayOfWeek = firstDayOfYear.getDay()
++      const offset = (firstDayOfWeek === 0 ? 6 : firstDayOfWeek - 1)
++      const dayOfYear = Math.floor((date - firstDayOfYear) / 86400000) + 1
++      const weekNum = Math.floor((dayOfYear - offset + dayOfWeek) / 7)
++      if (weekNum !== week) {
++        return new Date('')
++      }
++    }
+     return new Date(y, M, d, h, m, s, ms)
+   } catch (e) {
+     return new Date('') // Invalid Date
+   }
+ }
+-
+ 
+ export default (o, C, d) => {
+   d.p.customParseFormat = true
+@@ -257,4 +314,4 @@
+       oldParse.call(this, cfg)
+     }
+   }
+-}
++}

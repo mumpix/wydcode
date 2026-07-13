@@ -1,0 +1,58 @@
+commit 99691c5f3bd1371d3b763d5f9dfaed9a1945a477
+Author: Varun Chawla <34209028+veeceey@users.noreply.github.com>
+Date:   Thu Mar 12 04:11:11 2026 -0700
+
+    fix: update updateLocale plugin to merge nested object properties instead of replacing (#3012)
+    
+    When updating a locale with a partial nested object (e.g., only one key
+    in `formats`), the plugin now merges the new values into the existing
+    object rather than replacing the entire object. This preserves other
+    keys that were not included in the update.
+    
+    Arrays and non-object values continue to be replaced entirely.
+    
+    Fixes #1118
+    
+    Co-authored-by: Test User <test@example.com>
+    Co-authored-by: Claude Opus 4.6 <noreply@anthropic.com>
+
+diff --git a/test/plugin/updateLocale.test.js b/test/plugin/updateLocale.test.js
+index 1fdfe93..4bb2a60 100644
+--- a/test/plugin/updateLocale.test.js
++++ b/test/plugin/updateLocale.test.js
+@@ -69,6 +69,35 @@ describe('Update locale', () => {
+       .toEqual(moment().format(formatString))
+   })
+ 
++  it('Partial update to nested object (formats)', () => {
++    dayjs.locale('en')
++    // First, get the original formats
++    const originalLocale = dayjs.Ls.en
++    const originalLT = originalLocale.formats && originalLocale.formats.LT
++
++    // Update only L format
++    dayjs.updateLocale('en', {
++      formats: {
++        L: 'DD/MM/YYYY'
++      }
++    })
++
++    const updatedLocale = dayjs.Ls.en
++    // The updated key should have the new value
++    expect(updatedLocale.formats.L).toBe('DD/MM/YYYY')
++    // Other keys in formats should be preserved
++    expect(updatedLocale.formats.LT).toBe(originalLT)
++  })
++
++  it('Non-object values should still be replaced entirely', () => {
++    const newMonths = new Array(12).fill('newMonth')
++    dayjs.updateLocale('en', {
++      months: newMonths
++    })
++    const updatedLocale = dayjs.Ls.en
++    expect(updatedLocale.months).toEqual(newMonths)
++  })
++
+   it('Update invalid date string', () => {
+     const locale = 'en'
+     const localeSetting = { invalidDate: 'bad date' }

@@ -1,0 +1,11 @@
+{
+  "card_id": "read-chat-zero-limit-v1",
+  "repository_identity": "github.com/mumpix/wydcode",
+  "owning_path": "socra_harness/tui/app.py",
+  "owning_symbol_or_api": "read_chat",
+  "invariant": {
+    "error_or_assertion_class": "AssertionError",
+    "operation": "read bounded chat history",
+    "expected_relation": "a zero or negative limit returns no messages"
+  }
+}

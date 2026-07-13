@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "receipt_scope": "cross_project_trace_hook_local_integration",
+  "date_local": "2026-07-11",
+  "status": "passed",
+  "source_of_truth": "hash_chained_jsonl",
+  "derived_index": "mumpix_eventual",
+  "privacy_contract": {
+    "source_content_stored": false,
+    "patch_content_stored": false,
+    "absolute_paths_stored": false
+  },
+  "real_model_run": {
+    "model": "qwen2.5-coder:14b",
+    "endpoint_class": "local_ollama_openai_compatible",
+    "five_step_status": "passed",
+    "elapsed_seconds": 5.529,
+    "real_tree_tests": "passed",
+    "promoted_files": 1
+  },
+  "trace_result": {
+    "central_event_id": "trace-00000001",
+    "central_event_sha256": "e8b42d76654f11f4d4f11bded2429611753f87a8e4ee77a46aaa73ce15f78397",
+    "mumpix_record_id": "1",
+    "mumpix_consistency": "eventual",
+    "sync_rerun_exported": 0,
+    "sync_rerun_deduplicated": 1,
+    "sync_rerun_failed": 0
+  },
+  "verification": {
+    "unit_tests": "2 passed",
+    "python_compile": "passed_python_3_12",
+    "node_syntax_check": "passed",
+    "npm_pack_bridge_included": true,
+    "npm_pack_entry_count": 34,
+    "npm_pack_unpacked_bytes": 333775,
+    "npm_pack_docs_or_eval_worktrees_included": false,
+    "central_traces_py_sha256": "960bb565f899daac227b1a39018a33198c9b803c4e19efe09e1c5d2f56e4e900",
+    "mumpix_trace_bridge_cjs_sha256": "9ad5522e5639528d2c76439b3bbfac7f6f8de924c57df9b0a187065f44e4b152",
+    "test_central_traces_py_sha256": "eb95bbb102f998e018a4d5f062349481948a9b1aceadcd10364c16b2d0473758"
+  },
+  "scope_note": "This proves automatic promoted-fix export, a real Mumpix write, hash-chain verification, and idempotent backfill on the builder machine. It does not claim recurrence-family assignment or longitudinal capability lift."
+}

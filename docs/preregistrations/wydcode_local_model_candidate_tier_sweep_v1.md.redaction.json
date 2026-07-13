@@ -1,0 +1,10 @@
+{
+  "receipt_type": "public_redaction_provenance",
+  "derivative_of": "docs/preregistrations/wydcode_local_model_candidate_tier_sweep_v1.md",
+  "original_sha256": "6344ece06907d89e84dac0301e6968c135abb6cd8b1c5ec88e23476c03e78dcb",
+  "policy": "REDACTIONS.md",
+  "substitutions": [
+    "model_directory",
+    "operator_identifier"
+  ]
+}

@@ -30,8 +30,10 @@ from .lock import JobLock
 from .planner import canonical_task_hash, materialize_plan_from_events, planner_tasks_for_goal, ready_task_ids, validate_task_graph
 from .state import replay, state_to_json, write_state_snapshot
 
-CREATOR_PROMPT_LAYOUT = "stable_prefix_v1_system_handoff_files_task_feedback"
+CREATOR_PROMPT_LAYOUT = "stable_prefix_v2_anchored_large_file"
 MAX_JSON_CONTRACT_DECLARED_FILES = 2
+ANCHORED_EDIT_OUTPUT_HEADROOM_RATIO = 0.75
+MAX_ANCHORED_EDITS = 16
 
 
 def slugify(value: str) -> str:
@@ -862,22 +864,36 @@ def parse_creator_json_with_repair(raw_text: str) -> tuple[dict[str, Any], dict[
     if not isinstance(payload, dict):
         raise ValueError("creator_output_malformed: root must be an object")
     files = payload.get("files")
-    if not isinstance(files, list):
-        raise ValueError("creator_output_malformed: files must be a list")
-    for index, file_payload in enumerate(files):
-        if not isinstance(file_payload, dict):
-            raise ValueError(f"creator_output_malformed: files[{index}] must be an object")
-        if not isinstance(file_payload.get("path"), str) or not file_payload.get("path"):
-            raise ValueError(f"creator_output_malformed: files[{index}].path must be a non-empty string")
-        content = file_payload.get("content")
-        content_lines = file_payload.get("content_lines")
-        if isinstance(content, str):
-            pass
-        elif isinstance(content_lines, list) and all(isinstance(line, str) for line in content_lines):
-            file_payload["content"] = "\n".join(content_lines)
-            file_payload.pop("content_lines", None)
-        else:
-            raise ValueError(f"creator_output_malformed: files[{index}] needs content string or content_lines string list")
+    edits = payload.get("edits")
+    if not isinstance(files, list) and not isinstance(edits, list):
+        raise ValueError("creator_output_malformed: files or edits must be a list")
+    if isinstance(files, list) and isinstance(edits, list):
+        raise ValueError("creator_output_malformed: files and edits are mutually exclusive")
+    if isinstance(files, list):
+        for index, file_payload in enumerate(files):
+            if not isinstance(file_payload, dict):
+                raise ValueError(f"creator_output_malformed: files[{index}] must be an object")
+            if not isinstance(file_payload.get("path"), str) or not file_payload.get("path"):
+                raise ValueError(f"creator_output_malformed: files[{index}].path must be a non-empty string")
+            content = file_payload.get("content")
+            content_lines = file_payload.get("content_lines")
+            if isinstance(content, str):
+                pass
+            elif isinstance(content_lines, list) and all(isinstance(line, str) for line in content_lines):
+                file_payload["content"] = "\n".join(content_lines)
+                file_payload.pop("content_lines", None)
+            else:
+                raise ValueError(f"creator_output_malformed: files[{index}] needs content string or content_lines string list")
+    if isinstance(edits, list):
+        for index, edit in enumerate(edits):
+            if not isinstance(edit, dict):
+                raise ValueError(f"creator_output_malformed: edits[{index}] must be an object")
+            if not isinstance(edit.get("path"), str) or not edit.get("path"):
+                raise ValueError(f"creator_output_malformed: edits[{index}].path must be a non-empty string")
+            if not isinstance(edit.get("before"), str) or not edit.get("before"):
+                raise ValueError(f"creator_output_malformed: edits[{index}].before must be a non-empty string")
+            if not isinstance(edit.get("after"), str):
+                raise ValueError(f"creator_output_malformed: edits[{index}].after must be a string")
     notes = payload.get("notes")
     if notes is not None and not isinstance(notes, str):
         raise ValueError("creator_output_malformed: notes must be a string when present")
@@ -917,6 +933,100 @@ def strip_reasoning_like_text(text: str) -> str:
     value = re.sub(r"(?is)<think>.*?</think>", "", text)
     value = re.sub(r"(?is)<reasoning>.*?</reasoning>", "", value)
     return value.strip()
+
+
+def select_creator_output_contract(
+    task: dict[str, Any], file_context: list[dict[str, Any]], reserved_output_tokens: int
+) -> dict[str, Any]:
+    declared = [str(path) for path in task.get("declared_files", [])]
+    if len(declared) != 1 or len(file_context) != 1 or not file_context[0].get("exists"):
+        return {"mode": "full_replacement", "reason": "task_shape_requires_file_payload"}
+    content = str(file_context[0].get("content") or "")
+    estimated_tokens = (len(content) + 3) // 4
+    effective_output_tokens = reserved_output_tokens if reserved_output_tokens > 0 else 4096
+    threshold = max(512, int(effective_output_tokens * ANCHORED_EDIT_OUTPUT_HEADROOM_RATIO))
+    if estimated_tokens < threshold:
+        return {
+            "mode": "full_replacement",
+            "reason": "replacement_estimate_fits_output_headroom",
+            "estimated_full_replacement_tokens": estimated_tokens,
+            "anchored_edit_threshold_tokens": threshold,
+        }
+    return {
+        "mode": "anchored_edits",
+        "reason": "replacement_estimate_exceeds_output_headroom",
+        "estimated_full_replacement_tokens": estimated_tokens,
+        "anchored_edit_threshold_tokens": threshold,
+        "max_edits": MAX_ANCHORED_EDITS,
+    }
+
+
+def materialize_anchored_edits(
+    payload: dict[str, Any], file_context: list[dict[str, Any]], allowed: set[str]
+) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    if "files" in payload:
+        raise ValueError("creator_output_contract_violation: anchored mode does not accept replacement files")
+    edits = payload.get("edits")
+    if not isinstance(edits, list) or not edits:
+        raise ValueError("creator_output_contract_violation: anchored mode requires at least one edit")
+    if len(edits) > MAX_ANCHORED_EDITS:
+        raise ValueError(f"creator_output_contract_violation: anchored mode allows at most {MAX_ANCHORED_EDITS} edits")
+    originals = {
+        normalize_declared_path(str(item.get("path") or "")): str(item.get("content") or "")
+        for item in file_context
+        if item.get("exists")
+    }
+    by_path: dict[str, list[tuple[int, int, str, str]]] = {}
+    metadata: list[dict[str, Any]] = []
+    for index, edit in enumerate(edits):
+        rel = normalize_declared_path(str(edit.get("path") or ""))
+        if rel not in allowed:
+            raise ValueError(f"creator_output_contract_violation: anchored edit path is not declared: {rel}")
+        if rel not in originals:
+            raise ValueError(f"creator_output_contract_violation: anchored edit target does not exist: {rel}")
+        before = str(edit.get("before") or "")
+        after = edit.get("after")
+        if not before or not isinstance(after, str):
+            raise ValueError(f"creator_output_contract_violation: anchored edit {index} needs before and after strings")
+        if before == after:
+            raise ValueError(f"creator_output_contract_violation: anchored edit {index} makes no change")
+        positions: list[int] = []
+        cursor = 0
+        while True:
+            position = originals[rel].find(before, cursor)
+            if position < 0:
+                break
+            positions.append(position)
+            cursor = position + 1
+        if len(positions) != 1:
+            raise ValueError(
+                f"creator_output_contract_violation: anchored edit {index} before text matched {len(positions)} times in {rel}; exactly one required"
+            )
+        start = positions[0]
+        end = start + len(before)
+        by_path.setdefault(rel, []).append((start, end, before, after))
+        metadata.append(
+            {
+                "index": index,
+                "path": rel,
+                "start": start,
+                "before_bytes": len(before.encode("utf-8")),
+                "after_bytes": len(after.encode("utf-8")),
+                "before_sha256": sha256_text(before),
+                "after_sha256": sha256_text(after),
+            }
+        )
+    files: list[dict[str, Any]] = []
+    for rel, path_edits in by_path.items():
+        ordered = sorted(path_edits, key=lambda item: item[0])
+        for previous, current in zip(ordered, ordered[1:]):
+            if current[0] < previous[1]:
+                raise ValueError(f"creator_output_contract_violation: anchored edits overlap in {rel}")
+        content = originals[rel]
+        for start, end, _before, after in reversed(ordered):
+            content = content[:start] + after + content[end:]
+        files.append({"path": rel, "content": content})
+    return {"files": files, "notes": payload.get("notes") or "Applied exact anchored edits."}, metadata
 
 
 def validate_creator_declared_files(payload: dict[str, Any], allowed: set[str]) -> list[str]:
@@ -1028,6 +1138,7 @@ def build_creator_messages(
     file_context: list[dict[str, Any]] | None = None,
     retry_feedback: list[dict[str, Any]] | None = None,
     validated_behavior: dict[str, Any] | None = None,
+    output_contract: dict[str, Any] | None = None,
 ) -> list[dict[str, str]]:
     handoff_path = job_dir / "handoff.md"
     handoff = handoff_path.read_text(encoding="utf-8", errors="replace") if handoff_path.exists() else ""
@@ -1035,7 +1146,22 @@ def build_creator_messages(
     declared = [str(path) for path in task.get("declared_files", [])]
     conventions = project_conventions(project, job_dir)
     js_rule = str(conventions.get("javascript_import_rule") or "Follow the existing project module syntax.")
-    if len(declared) == 1:
+    contract = output_contract or select_creator_output_contract(task, files, 4096)
+    if contract.get("mode") == "anchored_edits":
+        system = "\n".join(
+            [
+                "You are the Socra Creator agent.",
+                f"Project JavaScript module rule: {js_rule}",
+                f"This task has exactly one large declared file: {declared[0]}.",
+                "Return only valid JSON. Do not return Markdown, prose outside JSON, a unified diff, or a full replacement file.",
+                "Output schema:",
+                '{"edits":[{"path":"relative/path","before":"small exact unique existing text","after":"replacement text"}],"notes":"short implementation notes"}',
+                "Each before value must match the existing file exactly once. Include only enough unchanged context to make it unique.",
+                f"Return at most {int(contract.get('max_edits') or MAX_ANCHORED_EDITS)} non-overlapping edits.",
+                "You may only edit the declared path. Do not use line numbers as anchors.",
+            ]
+        )
+    elif len(declared) == 1:
         system = "\n".join(
             [
                 "You are the Socra Creator agent.",
@@ -1078,6 +1204,7 @@ def build_creator_messages(
             },
             "previous_attempt_feedback": retry_feedback or [],
             "validated_behavior_preference": validated_behavior,
+            "output_contract": contract,
         },
         indent=2,
     )
@@ -1327,7 +1454,7 @@ def review_creator_sandbox(
                 written_text_by_path[path] = content
                 if content.startswith('{"files"') or content.startswith("{'files'"):
                     errors.append(f"{path} looks like an unparsed Creator JSON envelope")
-                if sandbox_path and output_mode == "single_file_raw_code":
+                if sandbox_path and output_mode in {"single_file_raw_code", "anchored_edit_json"}:
                     syntax_status, detail = js_syntax_check(project, Path(str(sandbox_path)), path)
                     syntax_checked = True
                     if syntax_status == "failed":
@@ -3071,10 +3198,14 @@ def job_run_next_main(args: argparse.Namespace) -> int:
             validated_behavior = None
             retrieval_selection_sha256 = None
             retrieval_fired_payload = None
-            base_messages = build_creator_messages(job_dir, project, task, file_context, retry_feedback, None)
-            base_input_tokens_estimate = (len(json.dumps(base_messages, ensure_ascii=True)) + 3) // 4
             context_budget_tokens = int(creator.get("context_budget_tokens") or 0)
             reserved_output_tokens = int(creator.get("max_output_tokens") or 0)
+            output_contract = select_creator_output_contract(task, file_context, reserved_output_tokens)
+            log.append("creator_output_contract_selected", {"task_id": task_id, **output_contract})
+            base_messages = build_creator_messages(
+                job_dir, project, task, file_context, retry_feedback, None, output_contract
+            )
+            base_input_tokens_estimate = (len(json.dumps(base_messages, ensure_ascii=True)) + 3) // 4
             injection_tokens_estimate = 0
             if retrieval.get("fired"):
                 gene = retrieval.get("gene") if isinstance(retrieval.get("gene"), dict) else {}
@@ -3150,7 +3281,9 @@ def job_run_next_main(args: argparse.Namespace) -> int:
             if retrieval_fired_payload:
                 log.append("retrieval_fired", retrieval_fired_payload)
             messages = (
-                build_creator_messages(job_dir, project, task, file_context, retry_feedback, validated_behavior)
+                build_creator_messages(
+                    job_dir, project, task, file_context, retry_feedback, validated_behavior, output_contract
+                )
                 if validated_behavior
                 else base_messages
             )
@@ -3177,7 +3310,9 @@ def job_run_next_main(args: argparse.Namespace) -> int:
             try:
                 allowed = declared_file_set(task)
                 creator_call_start = time.monotonic()
-                response = call_creator_model(creator, messages, json_mode=len(allowed) != 1)
+                response = call_creator_model(
+                    creator, messages, json_mode=output_contract.get("mode") == "anchored_edits" or len(allowed) != 1
+                )
                 creator_call_ms = elapsed_ms(creator_call_start)
             except Exception as exc:  # noqa: BLE001 - local model failures are durable task failures.
                 if creator_call_start is not None:
@@ -3210,9 +3345,32 @@ def job_run_next_main(args: argparse.Namespace) -> int:
             parser_repair: dict[str, Any] | None = None
             try:
                 creator_payload, parser_repair = parse_creator_json_with_repair(str(response.get("content") or ""))
-                output_mode = "json_contract"
+                if output_contract.get("mode") == "anchored_edits":
+                    anchored_payload = artifact_dir / "creator-anchored-edits.json"
+                    anchored_payload.write_text(json.dumps(creator_payload, indent=2) + "\n", encoding="utf-8")
+                    creator_payload, anchored_metadata = materialize_anchored_edits(creator_payload, file_context, allowed)
+                    output_mode = "anchored_edit_json"
+                    log.append(
+                        "creator_anchored_edits_materialized",
+                        {
+                            "task_id": task_id,
+                            "path": str(anchored_payload.relative_to(job_dir)),
+                            "sha256": sha256_file(anchored_payload),
+                            "edit_count": len(anchored_metadata),
+                            "edits": anchored_metadata,
+                            "policy": "exact_unique_nonoverlapping_anchors_fail_closed",
+                        },
+                    )
+                else:
+                    if "edits" in creator_payload and "files" not in creator_payload:
+                        raise ValueError("creator_output_contract_violation: full replacement mode requires files")
+                    output_mode = "json_contract"
             except ValueError as exc:
-                repaired_payload = coerce_single_file_creator_output(str(response.get("content") or ""), allowed)
+                repaired_payload = (
+                    coerce_single_file_creator_output(str(response.get("content") or ""), allowed)
+                    if output_contract.get("mode") != "anchored_edits"
+                    else None
+                )
                 if repaired_payload is not None:
                     creator_payload, output_mode = repaired_payload
                     parser_repair = {"applied": True, "types": ["single_declared_file_raw_code_output_wrapped_as_json"]}

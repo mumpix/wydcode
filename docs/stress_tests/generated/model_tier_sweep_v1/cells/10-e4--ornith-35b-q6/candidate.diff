@@ -1,0 +1,38 @@
+--- a/src/plugin/duration/index.js
++++ b/src/plugin/duration/index.js
+@@ -28,7 +28,7 @@
+ let $d
+ let $u
+ 
+-const wrapper = (input, instance, unit) =>
++const wrapper = (input, instance, locale) =>
+   new Duration(input, unit, instance.$l) // eslint-disable-line no-use-before-define
+ 
+ const prettyUnit = unit => `${$u.p(unit)}s`
+@@ -269,11 +269,23 @@
+   const oldAdd = Dayjs.prototype.add
+   const oldSubtract = Dayjs.prototype.subtract
+   Dayjs.prototype.add = function (value, unit) {
+-    if (isDuration(value)) value = value.asMilliseconds()
++    if (isDuration(value)) {
++      // For calendar-aware units, apply them directly to the dayjs instance
++      if (unit === 'months' || unit === 'years' || unit === 'M' || unit === 'Y') {
++        return oldAdd.bind(this)(value, unit)
++      }
++      value = value.asMilliseconds()
++    }
+     return oldAdd.bind(this)(value, unit)
+   }
+   Dayjs.prototype.subtract = function (value, unit) {
+-    if (isDuration(value)) value = value.asMilliseconds()
++    if (isDuration(value)) {
++      // For calendar-aware units, apply them directly to the dayjs instance
++      if (unit === 'months' || unit === 'years' || unit === 'M' || unit === 'Y') {
++        return oldSubtract.bind(this)(value, unit)
++      }
++      value = value.asMilliseconds()
++    }
+     return oldSubtract.bind(this)(value, unit)
+   }
+-}
++}

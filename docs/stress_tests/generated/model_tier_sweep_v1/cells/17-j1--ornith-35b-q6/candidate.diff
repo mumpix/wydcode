@@ -1,0 +1,17 @@
+--- a/lib/stringify.js
++++ b/lib/stringify.js
+@@ -215,7 +215,7 @@
+             return quoteString(key, true)
+         }
+ 
+-        for (let i = firstChar.length; i < key.length; i++) {
++        for (let i = firstChar.length; i < key.length; i += 2) {
+             if (!util.isIdContinueChar(String.fromCodePoint(key.codePointAt(i)))) {
+                 return quoteString(key, true)
+             }
+@@ -258,4 +258,4 @@
+         indent = stepback
+         return final
+     }
+-}
++}

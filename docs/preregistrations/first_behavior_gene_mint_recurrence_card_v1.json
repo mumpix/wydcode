@@ -1,0 +1,11 @@
+{
+  "card_id": "behavior-preference-source-shape-v1",
+  "repository_identity": "github.com/mumpix/wydcode",
+  "owning_path": "socra_harness/recurrence.py",
+  "owning_symbol_or_api": "validate_behavior_preference",
+  "invariant": {
+    "error_or_assertion_class": "AssertionError",
+    "operation": "validate behavior preference cards",
+    "expected_relation": "source-shaped answer text is rejected while behavior prose remains accepted"
+  }
+}
