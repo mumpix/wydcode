@@ -18,11 +18,12 @@ from .job.manager import (
     job_run_next_main,
     job_start_main,
 )
-from .product import approve_main, fix_main, promote_main, review_main, status_main
+from .product import approve_main, fix_main, promote_main, reject_main, review_main, status_main
 from .scan.repo import scan_main
 from .serve.local_proxy import serve_main
 from .start import start_main
 from .tui.app import tui_main
+from .central_traces import traces_status_main, traces_sync_main
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -48,6 +49,8 @@ def main(argv: list[str] | None = None) -> int:
     fix.add_argument("--project", type=Path, default=Path.cwd(), help="Git repository to work on")
     fix.add_argument("--job-id", default=None)
     fix.add_argument("--declared-file", action="append", default=[], help="Source file the first Creator attempt may edit; repeat for up to two files")
+    fix.add_argument("--recurrence-card", type=Path, default=None, help="Structured exact-recurrence card; missing or incomplete cards abstain")
+    fix.add_argument("--retrieval", choices=("exact", "disabled"), default="exact", help="Use exact-key retrieval or run the paired cold control")
     fix.add_argument("--plan-only", action="store_true", help="Create the durable job without requiring a live model endpoint")
     fix.set_defaults(func=fix_main)
 
@@ -65,7 +68,18 @@ def main(argv: list[str] | None = None) -> int:
     approve.add_argument("--task-id", default=None)
     approve.add_argument("--reviewer-name", default=None)
     approve.add_argument("--notes", default="")
+    approve.add_argument("--behavior-card", type=Path, default=None, help="Reviewer-authored PREFER behavior to bind to a validated promotion")
+    approve.add_argument("--heldout-evidence", type=Path, default=None, help="Passing held-out evidence card required when minting behavior")
     approve.set_defaults(func=approve_main)
+
+    reject = sub.add_parser("reject", help="Reject the previously presented promotion diff and export the failed attempt trace")
+    reject.add_argument("--project", type=Path, default=Path.cwd(), help="Git repository containing the staged fix")
+    reject.add_argument("--job-id", default=None)
+    reject.add_argument("--task-id", default=None)
+    reject.add_argument("--reviewer-name", default=None)
+    reject.add_argument("--reason", required=True, help="Human-readable technical reason for rejecting the presented diff")
+    reject.add_argument("--notes", default="")
+    reject.set_defaults(func=reject_main)
 
     promote = sub.add_parser("promote", help="Apply the approved promotion bundle to the real tree")
     promote.add_argument("--project", type=Path, default=Path.cwd(), help="Git repository to promote into")
@@ -73,6 +87,15 @@ def main(argv: list[str] | None = None) -> int:
     promote.add_argument("--task-id", default=None)
     promote.add_argument("--preflight", action="store_true", help="Check authorization and bundle hashes without writing source")
     promote.set_defaults(func=promote_main)
+
+    traces = sub.add_parser("traces", help="Inspect or repair the cross-project validated-fix trace store")
+    traces_sub = traces.add_subparsers(dest="traces_cmd", required=True)
+    traces_status = traces_sub.add_parser("status", help="Show global trace counts and hash-chain head")
+    traces_status.add_argument("--json", action="store_true")
+    traces_status.set_defaults(func=traces_status_main)
+    traces_sync = traces_sub.add_parser("sync", help="Backfill promoted fixes from this repository's local job logs")
+    traces_sync.add_argument("--project", type=Path, default=Path.cwd())
+    traces_sync.set_defaults(func=traces_sync_main)
 
     start = sub.add_parser("start", help="Pick a model and project, then start a Socra vibe-coding session")
     start.add_argument("--model", type=Path, default=None)
@@ -120,6 +143,7 @@ def main(argv: list[str] | None = None) -> int:
     job_creator.add_argument("--endpoint", default="http://127.0.0.1:11439/v1")
     job_creator.add_argument("--backend", default="local-openai-compatible")
     job_creator.add_argument("--temperature", type=float, default=0.7)
+    job_creator.add_argument("--seed", type=int, default=None)
     job_creator.add_argument("--context-budget-tokens", type=int, default=8192)
     job_creator.add_argument("--max-output-tokens", type=int, default=32768)
     job_creator.add_argument("--hosted-fallback", action="store_true")

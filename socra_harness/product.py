@@ -9,12 +9,14 @@ from pathlib import Path
 from typing import Any
 
 from .attempts import detect_interrupted_attempt
+from .central_traces import project_identity, sync_job_traces
 from .init import probe_endpoint, require_git_repo
 from .job.events import JobEventLog, read_events
 from .job.lock import JobLock
 from .job.manager import (
     find_latest_incomplete_job,
     job_promote_main,
+    job_reject_promotion_main,
     job_review_promotion_main,
     job_root,
     job_run_milestone_main,
@@ -25,6 +27,7 @@ from .job.manager import (
 )
 from .job.planner import canonical_task_hash, materialize_plan_from_events, ready_task_ids, validate_task_graph
 from .job.state import replay, state_to_json, write_state_snapshot
+from .recurrence import load_behavior_preference, load_gene_evidence, load_recurrence_card, normalize_repository
 
 
 def config_path(repo_root: Path) -> Path:
@@ -216,7 +219,13 @@ def infer_declared_files(repo_root: Path, requested: list[str], goal: str = "") 
     return declared
 
 
-def product_fix_plan(goal: str, repo_root: Path, requested_files: list[str]) -> dict[str, Any]:
+def product_fix_plan(
+    goal: str,
+    repo_root: Path,
+    requested_files: list[str],
+    recurrence: dict[str, Any] | None = None,
+    retrieval_mode: str = "exact",
+) -> dict[str, Any]:
     declared_files = infer_declared_files(repo_root, requested_files, goal)
     return {
         "version": 1,
@@ -233,6 +242,11 @@ def product_fix_plan(goal: str, repo_root: Path, requested_files: list[str]) -> 
                 "declared_files": declared_files,
                 "attempt_count": 0,
                 "produced_artifacts": [],
+                "recurrence": recurrence or {
+                    "status": "recurrence_key_unassignable",
+                    "reason": "structured_recurrence_card_not_supplied",
+                },
+                "retrieval_mode": retrieval_mode,
             }
         ],
     }
@@ -325,12 +339,28 @@ def fix_main(args: argparse.Namespace) -> int:
     if job_dir.exists():
         raise SystemExit(f"Job already exists: {job_dir}")
 
+    recurrence = None
+    if args.recurrence_card:
+        try:
+            recurrence = load_recurrence_card(args.recurrence_card.expanduser().resolve())
+            repository = project_identity(repo_root).get("repository")
+            if not repository or normalize_repository(repository) != recurrence["recurrence_key"]["canonical_repository_identity"]:
+                raise ValueError("recurrence card repository does not match the target repository")
+        except (OSError, ValueError, json.JSONDecodeError) as exc:
+            raise SystemExit(f"Invalid recurrence card: {exc}") from exc
+    plan = product_fix_plan(
+        args.goal,
+        repo_root,
+        args.declared_file or [],
+        recurrence=recurrence,
+        retrieval_mode=args.retrieval,
+    )
+    validate_task_graph(plan["tasks"])
+
     with JobLock(job_dir / ".lock"):
         for folder in ["artifacts", "patches", "sandbox", "checkpoints"]:
             (job_dir / folder).mkdir(parents=True, exist_ok=True)
 
-        plan = product_fix_plan(args.goal, repo_root, args.declared_file or [])
-        validate_task_graph(plan["tasks"])
         write_json(job_dir / "plan.json", plan)
         log = JobEventLog(job_dir / "events.jsonl", job_id)
         log.append("job_created", {"goal": args.goal, "project": str(repo_root), "source": "product_fix"})
@@ -385,13 +415,19 @@ def fix_main(args: argparse.Namespace) -> int:
 
     run_code = job_run_next_main(argparse.Namespace(project=repo_root, job_id=job_id, task_id=None, allow_unimplemented=False))
     if run_code != 0:
+        try:
+            trace_result = sync_job_traces(repo_root, job_dir)
+            if trace_result["index_failed"]:
+                print(f"Warning: {trace_result['index_failed']} trace event(s) are durable but not indexed; run `wydcode traces sync --project .`")
+        except Exception as exc:  # noqa: BLE001 - local failure remains authoritative if central export is unavailable.
+            print(f"Warning: rejected-attempt trace export failed; run `wydcode traces sync --project .`: {exc}")
         return run_code
 
     project = config.get("project") if isinstance(config.get("project"), dict) else {}
     test_command = project.get("test_command")
     if isinstance(test_command, list) and test_command:
         command = " ".join(shlex.quote(str(part)) for part in test_command)
-        return job_run_milestone_main(
+        milestone_code = job_run_milestone_main(
             argparse.Namespace(
                 project=repo_root,
                 job_id=job_id,
@@ -404,6 +440,14 @@ def fix_main(args: argparse.Namespace) -> int:
                 promotion_grade=False,
             )
         )
+        if milestone_code != 0:
+            try:
+                trace_result = sync_job_traces(repo_root, job_dir)
+                if trace_result["index_failed"]:
+                    print(f"Warning: {trace_result['index_failed']} trace event(s) are durable but not indexed; run `wydcode traces sync --project .`")
+            except Exception as exc:  # noqa: BLE001
+                print(f"Warning: rejected-attempt trace export failed; run `wydcode traces sync --project .`: {exc}")
+        return milestone_code
     else:
         print("Endpoint preflight: ok")
         print("No test command detected; Creator sandbox attempt completed without repo test gate.")
@@ -433,6 +477,16 @@ def approve_main(args: argparse.Namespace) -> int:
     repo_root = require_git_repo(args.project.expanduser().resolve())
     load_config(repo_root)
     job_id, task_id = latest_passed_task_id(repo_root, args.job_id, args.task_id)
+    behavior_preference = None
+    gene_evidence = None
+    if bool(args.behavior_card) != bool(args.heldout_evidence):
+        raise SystemExit("--behavior-card and --heldout-evidence must be supplied together")
+    if args.behavior_card:
+        try:
+            behavior_preference = load_behavior_preference(args.behavior_card.expanduser().resolve())
+            gene_evidence = load_gene_evidence(args.heldout_evidence.expanduser().resolve())
+        except (OSError, ValueError, json.JSONDecodeError) as exc:
+            raise SystemExit(f"Invalid behavior or held-out evidence card: {exc}") from exc
     return job_review_promotion_main(
         argparse.Namespace(
             project=repo_root,
@@ -442,6 +496,24 @@ def approve_main(args: argparse.Namespace) -> int:
             present_diff=False,
             approve_source_promotion=True,
             attest_reviewed=True,
+            notes=args.notes,
+            behavior_preference=behavior_preference,
+            gene_evidence=gene_evidence,
+        )
+    )
+
+
+def reject_main(args: argparse.Namespace) -> int:
+    repo_root = require_git_repo(args.project.expanduser().resolve())
+    load_config(repo_root)
+    job_id, task_id = latest_passed_task_id(repo_root, args.job_id, args.task_id)
+    return job_reject_promotion_main(
+        argparse.Namespace(
+            project=repo_root,
+            job_id=job_id,
+            task_id=task_id,
+            reviewer_name=default_reviewer_name(args),
+            reason=args.reason,
             notes=args.notes,
         )
     )

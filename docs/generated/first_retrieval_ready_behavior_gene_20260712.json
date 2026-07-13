@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "receipt_type": "first_retrieval_ready_behavior_gene",
+  "date": "2026-07-12",
+  "classification": "validated_seed_acquired_no_retrieval_or_reuse",
+  "preregistration": {
+    "seal_commit": "9abb874",
+    "path": "docs/preregistrations/first_behavior_gene_mint_small_file_v1.md",
+    "baseline_commit": "3d68c165de67e7e98564248196fb11493514bc37",
+    "probe_sha256": "0ad00c433648d801b8f4402315c9e447387839df63ff1fa68c87116728c30e67",
+    "recurrence_key_sha256": "fb4c8d2d136e7c69caa695cc7ee5a4d3c289174023e92358a6cc339250943aa1",
+    "behavior_preference_sha256": "746e39b387b19544690e6dc343deca3a2199304d7e52ea0a914025cb9d2303cc"
+  },
+  "target": {
+    "repository": "github.com/mumpix/wydcode",
+    "path": "socra_harness/events.py",
+    "symbol": "read_events",
+    "bug": "a zero event limit returned the entire log",
+    "source_bytes_before": 993,
+    "isolated_promotion": true
+  },
+  "runtime": {
+    "package": "wydcode@0.4.0",
+    "model": "ornith-1.0-35b-Q6_K.gguf",
+    "model_sha256": "b3da60c3643af02e7979eb47267c3046dc3f6e3a5c88b6790db12208c051116c",
+    "hosted_fallback": false,
+    "physical_slot_id": 0,
+    "lease_ref": "d9edb1e5482f3e22",
+    "config_sha256": "89f916b121a64e0669b6e521a8de849adcfae177bf70a241f5e6bf563ed37e9b"
+  },
+  "generation": {
+    "attempts": 1,
+    "finish_reason": "stop",
+    "prompt_tokens": 1048,
+    "completion_tokens": 287,
+    "total_tokens": 1335,
+    "creator_call_ms": 7174,
+    "content_sha256": "efce1e0ebca3efbb12139c24812b38c86b13b19c99af8fbb10ce63edd7053c7e",
+    "events_sha256": "e2d58417561607b7ba04fa4247632d8e541adb0e4fb4fc19602ffe6219a99f4a",
+    "diff_sha256": "b03c4932dadf44073d827c156b834f8cf0369b5b5b3113fecdd6b736cde85e76",
+    "changed_file_sha256": "86bd8e105e350ea0e2b43958d6874a14c93c04a3dff849e0fb4cf1aa41075d43"
+  },
+  "gates": {
+    "baseline_suite": "21 passed",
+    "baseline_probe": "failed as required",
+    "staged_full_suite": "21 passed",
+    "staged_heldout_probe": "passed",
+    "human_review": "accepted minimal two-line boundary fix",
+    "promotion_preflight": "passed",
+    "promoted_full_suite": "21 passed",
+    "promoted_heldout_probe": "passed",
+    "hidden_feedback_used": false
+  },
+  "retrieval": {
+    "mode": "exact",
+    "considered": true,
+    "status": "exact_recurrence_miss",
+    "fired": false,
+    "match_count": 0,
+    "injected_tokens": 0
+  },
+  "promotion": {
+    "bundle_sha256": "1add90b11065e16d1fe16892695cccb90ec2ce05ca5f4170490f64e5afaa737c",
+    "apply_receipt_sha256": "a1ae021a22d1f9ca9107b5c5595763d62ea731d091b33f87964f1ed3b660add5",
+    "authorization_sha256": "c6cb88a8fd0a7cd5b410f847a925e45240f8847f72611b20fee6eaf771f921f1",
+    "central_event_id": "trace-00000019",
+    "central_event_sha256": "cadad3216f85cfc58fec906cee3bb9ff1582b97251b5670bc77f9231d4e7f73d",
+    "gene_id": "project-fix::352039e86ab8c29f57f635fd499d0e226f13541a9d811e95e7de83c56dea7638::fb4c8d2d136e7c69caa695cc7ee5a4d3c289174023e92358a6cc339250943aa1::v1",
+    "gene_state": "probationary",
+    "validated_reuse_count": 0,
+    "requires_n_star": 3
+  },
+  "corpus_after": {
+    "event_count": 19,
+    "validated_promotions": 5,
+    "rejected_attempts": 14,
+    "retrieval_ready_genes": 1,
+    "retrieval_backed_promotions": 0,
+    "indexed_event_count": 19,
+    "pending_index_count": 0,
+    "index_complete": true,
+    "chain_head_sha256": "cadad3216f85cfc58fec906cee3bb9ff1582b97251b5670bc77f9231d4e7f73d",
+    "ledger_sha256": "320e493fdb41e83cfa9a302b7eff45295445d9faf3ca6a75805f75985aff3820",
+    "index_receipts_sha256": "d77c3b163f6689210be739462a9874a52c3eda83f3ba604e0f94006462c009f7"
+  },
+  "slot_cleanup": {
+    "released": true,
+    "kv_zeroed": true,
+    "n_erased": 1334,
+    "pool_stopped": true,
+    "model_server_stopped": true,
+    "listening_ports_after_cleanup": []
+  },
+  "evidence_boundary": [
+    "One behavior gene is retrieval-ready and probationary.",
+    "No real recurrence has matched this key.",
+    "No retrieval has fired and no behavior has been injected.",
+    "No paired cold-versus-retrieval capability lift has been observed.",
+    "This receipt is acquisition evidence only, not learning evidence."
+  ]
+}

@@ -5,6 +5,7 @@ import base64
 import difflib
 import hashlib
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -19,6 +20,11 @@ from pathlib import Path
 from typing import Any
 
 from ..attempts import AttemptFailure, attempt_failure_payload, classify_creator_finish
+from ..central_traces import export_failed_trace, export_promoted_trace, retrieve_validated_behavior
+from ..recurrence import canonical_json as recurrence_canonical_json
+from ..recurrence import behavior_overlaps_patch
+from ..recurrence import injection_budget_decision
+from ..recurrence import sha256_json as recurrence_sha256_json
 from .events import JobEventLog, read_events
 from .lock import JobLock
 from .planner import canonical_task_hash, materialize_plan_from_events, planner_tasks_for_goal, ready_task_ids, validate_task_graph
@@ -376,6 +382,7 @@ def job_configure_creator_main(args: argparse.Namespace) -> int:
         "endpoint": args.endpoint,
         "backend": args.backend,
         "temperature": args.temperature,
+        "seed": args.seed,
         "context_budget_tokens": args.context_budget_tokens,
         "max_output_tokens": args.max_output_tokens,
         "hosted_fallback": bool(args.hosted_fallback),
@@ -400,6 +407,7 @@ def job_configure_creator_main(args: argparse.Namespace) -> int:
     print(f"Model: {args.model}")
     print(f"Endpoint: {args.endpoint}")
     print(f"Temperature: {args.temperature}")
+    print(f"Seed: {args.seed if args.seed is not None else 'provider default'}")
     print(f"Context budget tokens: {args.context_budget_tokens}")
     print(f"Hosted fallback: {bool(args.hosted_fallback)}")
     return 0
@@ -1019,6 +1027,7 @@ def build_creator_messages(
     task: dict[str, Any],
     file_context: list[dict[str, Any]] | None = None,
     retry_feedback: list[dict[str, Any]] | None = None,
+    validated_behavior: dict[str, Any] | None = None,
 ) -> list[dict[str, str]]:
     handoff_path = job_dir / "handoff.md"
     handoff = handoff_path.read_text(encoding="utf-8", errors="replace") if handoff_path.exists() else ""
@@ -1052,6 +1061,8 @@ def build_creator_messages(
                 "If a declared file does not need changes, omit it from files and explain in notes.",
             ]
         )
+    if validated_behavior:
+        system += "\nA validated PREFER behavior is included as advisory context. Derive a fresh fix for this task; do not copy a prior patch, and do not bypass any gate."
     user = json.dumps(
         {
             "prompt_layout": CREATOR_PROMPT_LAYOUT,
@@ -1066,6 +1077,7 @@ def build_creator_messages(
                 "declared_files": task.get("declared_files", []),
             },
             "previous_attempt_feedback": retry_feedback or [],
+            "validated_behavior_preference": validated_behavior,
         },
         indent=2,
     )
@@ -1082,6 +1094,9 @@ def call_creator_model(creator: dict[str, Any], messages: list[dict[str, str]], 
         "temperature": float(creator.get("temperature", 0.2)),
         "max_tokens": max_tokens,
     }
+    seed = creator.get("seed")
+    if seed is not None:
+        payload["seed"] = int(seed)
     if json_mode:
         payload["response_format"] = {"type": "json_object"}
     timeout_seconds = int(creator.get("timeout_seconds") or max(240, min(1800, max_tokens // 8)))
@@ -1116,6 +1131,7 @@ def call_creator_model(creator: dict[str, Any], messages: list[dict[str, str]], 
         "usage": data.get("usage") if isinstance(data.get("usage"), dict) else {},
         "request_max_tokens": max_tokens,
         "request_temperature": payload["temperature"],
+        "request_seed": payload.get("seed"),
         "json_mode": json_mode,
         "raw": data,
     }
@@ -1156,33 +1172,84 @@ def atomic_write_creator_sandbox(job_dir: Path, task_id: str, payload: dict[str,
         raise
 
 
-def js_syntax_check(project: Path, source_path: Path, rel_path: str) -> tuple[bool, str]:
-    parser_dir = project / "node_modules" / "@babel" / "parser"
-    if not parser_dir.exists():
-        if Path(rel_path).suffix == ".js":
-            result = subprocess.run(
-                ["node", "--check", str(source_path)],
-                cwd=project,
-                text=True,
-                capture_output=True,
-                timeout=30,
-                check=False,
-            )
-            if result.returncode == 0:
-                return True, "ok"
-            detail = (result.stderr or result.stdout or "unknown parse error").strip()
-            return False, f"{rel_path} syntax check failed: {detail}"
-        return False, "syntax checker unavailable: node_modules/@babel/parser missing"
+def preserve_existing_final_newlines(
+    payload: dict[str, Any], file_context: list[dict[str, Any]]
+) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    originals = {
+        normalize_declared_path(str(item.get("path") or "")): str(item.get("content") or "")
+        for item in file_context
+        if item.get("exists") and str(item.get("content") or "")
+    }
+    normalized_files: list[dict[str, Any]] = []
+    changes: list[dict[str, Any]] = []
+    for file_payload in payload.get("files", []):
+        row = dict(file_payload)
+        rel = normalize_declared_path(str(row.get("path") or ""))
+        content = str(row.get("content") or "")
+        original = originals.get(rel)
+        if original is not None:
+            original_has_newline = original.endswith("\n")
+            generated_has_newline = content.endswith(("\n", "\r"))
+            if original_has_newline and not generated_has_newline:
+                content += "\n"
+            elif not original_has_newline and generated_has_newline:
+                content = content.rstrip("\r\n")
+            if content != str(row.get("content") or ""):
+                changes.append(
+                    {
+                        "path": rel,
+                        "original_has_final_newline": original_has_newline,
+                        "generated_had_final_newline": generated_has_newline,
+                        "normalized_has_final_newline": content.endswith("\n"),
+                        "policy": "preserve_existing_file_final_newline_state",
+                    }
+                )
+        row["content"] = content
+        normalized_files.append(row)
+    return {**payload, "files": normalized_files}, changes
+
+
+def js_syntax_check(project: Path, source_path: Path, rel_path: str) -> tuple[str, str]:
+    suffix = Path(rel_path).suffix.lower()
     script = f"""
 const fs = require("fs");
-const parser = require({json.dumps(str(parser_dir))});
 const source = fs.readFileSync({json.dumps(str(source_path))}, "utf8");
+const project = {json.dumps(str(project))};
+const relPath = {json.dumps(rel_path)};
+const suffix = {json.dumps(suffix)};
+function resolveFromProject(name) {{
+  try {{ return require.resolve(name, {{ paths: [project] }}); }} catch (_) {{ return null; }}
+}}
+const babelPath = resolveFromProject("@babel/parser");
+const typescriptPath = resolveFromProject("typescript");
 try {{
-  parser.parse(source, {{
-    sourceType: "module",
-    errorRecovery: false,
-    plugins: ["jsx", "typescript", "classProperties", "objectRestSpread", "dynamicImport"]
-  }});
+  if (babelPath) {{
+    const parser = require(babelPath);
+    parser.parse(source, {{
+      sourceType: "module",
+      errorRecovery: false,
+      plugins: ["jsx", "typescript", "classProperties", "objectRestSpread", "dynamicImport"]
+    }});
+  }} else if (typescriptPath) {{
+    const ts = require(typescriptPath);
+    const kind = suffix === ".tsx" ? ts.ScriptKind.TSX
+      : suffix === ".jsx" ? ts.ScriptKind.JSX
+      : suffix === ".ts" ? ts.ScriptKind.TS
+      : ts.ScriptKind.JS;
+    const parsed = ts.createSourceFile(relPath, source, ts.ScriptTarget.Latest, true, kind);
+    if (parsed.parseDiagnostics && parsed.parseDiagnostics.length) {{
+      const message = parsed.parseDiagnostics
+        .map((item) => ts.flattenDiagnosticMessageText(item.messageText, "\\n"))
+        .join("; ");
+      throw new Error(message);
+    }}
+  }} else if (suffix === ".js") {{
+    process.stderr.write("CHECKER_UNAVAILABLE:node --check fallback required");
+    process.exit(2);
+  }} else {{
+    process.stderr.write("CHECKER_UNAVAILABLE:no @babel/parser or typescript resolvable from target project");
+    process.exit(2);
+  }}
 }} catch (error) {{
   console.error(String(error && error.message || error));
   process.exit(1);
@@ -1197,9 +1264,25 @@ try {{
         check=False,
     )
     if result.returncode == 0:
-        return True, "ok"
+        return "passed", "ok"
+    if result.returncode == 2 and "CHECKER_UNAVAILABLE:" in (result.stderr or ""):
+        if suffix == ".js":
+            fallback = subprocess.run(
+                ["node", "--check", str(source_path)],
+                cwd=project,
+                text=True,
+                capture_output=True,
+                timeout=30,
+                check=False,
+            )
+            if fallback.returncode == 0:
+                return "passed", "ok_node_check"
+            detail = (fallback.stderr or fallback.stdout or "unknown parse error").strip()
+            return "failed", f"{rel_path} syntax check failed: {detail}"
+        detail = (result.stderr or result.stdout).strip().replace("CHECKER_UNAVAILABLE:", "")
+        return "unavailable", f"{rel_path} syntax checker unavailable: {detail}"
     detail = (result.stderr or result.stdout or "unknown parse error").strip()
-    return False, f"{rel_path} syntax check failed: {detail}"
+    return "failed", f"{rel_path} syntax check failed: {detail}"
 
 
 def regression_surface_tokens(source: str) -> list[str]:
@@ -1221,10 +1304,11 @@ def review_creator_sandbox(
     output_mode: str,
     file_context: list[dict[str, Any]] | None = None,
     job_dir: Path | None = None,
-) -> tuple[bool, list[str], str, list[dict[str, Any]]]:
+) -> tuple[bool, list[str], str, list[dict[str, Any]], list[str]]:
     errors: list[str] = []
+    infrastructure_errors: list[str] = []
     if not isinstance(written, list):
-        return False, ["written artifact list missing"], "contract", []
+        return False, ["written artifact list missing"], "contract", [], []
     syntax_checked = False
     written_text = ""
     written_text_by_path: dict[str, str] = {}
@@ -1244,10 +1328,12 @@ def review_creator_sandbox(
                 if content.startswith('{"files"') or content.startswith("{'files'"):
                     errors.append(f"{path} looks like an unparsed Creator JSON envelope")
                 if sandbox_path and output_mode == "single_file_raw_code":
-                    ok, detail = js_syntax_check(project, Path(str(sandbox_path)), path)
+                    syntax_status, detail = js_syntax_check(project, Path(str(sandbox_path)), path)
                     syntax_checked = True
-                    if not ok:
+                    if syntax_status == "failed":
                         errors.append(detail)
+                    elif syntax_status == "unavailable":
+                        infrastructure_errors.append(detail)
     if not written:
         errors.append("creator returned no file changes")
     errors.extend(admin_data_client_endpoint_errors(written_text_by_path, job_dir))
@@ -1295,7 +1381,7 @@ def review_creator_sandbox(
         review_level = "static_syntax"
     else:
         review_level = "contract"
-    return not errors, errors, review_level, regression_checks
+    return not errors and not infrastructure_errors, errors, review_level, regression_checks, infrastructure_errors
 
 
 def task_review_metadata(events: list[Any]) -> dict[str, dict[str, Any]]:
@@ -1471,6 +1557,51 @@ def overlay_passed_task_artifacts(project: Path, job_dir: Path, plan: dict[str, 
     return overlays
 
 
+def link_existing_dependency_trees(project: Path, overlay_dir: Path) -> list[str]:
+    """Reuse installed dependencies without copying them or invoking an installer."""
+    linked: list[str] = []
+    for root, dirs, _files in os.walk(project, topdown=True):
+        root_path = Path(root)
+        dirs[:] = [name for name in dirs if name not in {".git", ".socra"}]
+        if "node_modules" not in dirs:
+            continue
+        source = root_path / "node_modules"
+        rel = source.relative_to(project)
+        target = overlay_dir / rel
+        target.parent.mkdir(parents=True, exist_ok=True)
+        if not target.exists() and not target.is_symlink():
+            target.symlink_to(source, target_is_directory=True)
+            linked.append(rel.as_posix())
+        dirs.remove("node_modules")
+    return linked
+
+
+RUNNER_INFRASTRUCTURE_PATTERNS = (
+    "command not found",
+    "err_pnpm_ignored_builds",
+    "err_pnpm_aborted_remove_modules_dir_no_tty",
+    "err_pnpm_outdated_lockfile",
+    "err_pnpm_lockfile_config_mismatch",
+    "could not determine executable to run",
+    "jest: not found",
+    "vitest: not found",
+    "mocha: not found",
+    "tsx: not found",
+)
+RUNNER_STARTED_INFRASTRUCTURE_PATTERNS = ("listen eperm: operation not permitted",)
+
+
+def classify_gate_process(returncode: int, stdout: str, stderr: str) -> tuple[str, bool, str | None]:
+    if returncode == 0:
+        return "passed", True, None
+    combined = f"{stdout}\n{stderr}".lower()
+    if returncode in {126, 127} or any(pattern in combined for pattern in RUNNER_INFRASTRUCTURE_PATTERNS):
+        return "infrastructure_unavailable", False, "runner_infrastructure_unavailable"
+    if any(pattern in combined for pattern in RUNNER_STARTED_INFRASTRUCTURE_PATTERNS):
+        return "infrastructure_unavailable", True, "runner_infrastructure_unavailable"
+    return "test_failed", True, "test_command_failed"
+
+
 def infer_milestone_review_level(command: str) -> tuple[str, bool]:
     text = command.lower()
     if "preview" in text or "http.server" in text or "playwright" in text:
@@ -1629,6 +1760,21 @@ def latest_diff_presentation(events: list[Any], task_id: str, bundle_sha256: str
                 "event_seq": event.seq,
                 "presentation": payload,
             }
+    return None
+
+
+def matching_diff_rejection(events: list[Any], task_id: str, bundle_sha256: str, dry_run_diff_sha256: str) -> dict[str, Any] | None:
+    for event in reversed(events):
+        if event.type != "promotion_human_rejected":
+            continue
+        payload = event.payload
+        if payload.get("task_id") != task_id:
+            continue
+        if payload.get("bundle_sha256") != bundle_sha256:
+            continue
+        if payload.get("dry_run_diff_sha256") != dry_run_diff_sha256:
+            continue
+        return {"event_seq": event.seq, "rejection": payload}
     return None
 
 
@@ -1943,6 +2089,10 @@ def job_review_promotion_main(args: argparse.Namespace) -> int:
     with JobLock(job_dir / ".lock"):
         events = read_events(job_dir / "events.jsonl")
         state = replay(events)
+        plan = materialize_plan_from_events(events, load_plan(job_dir))
+        task = next((item for item in plan.get("tasks", []) if item.get("id") == args.task_id), None)
+        behavior_preference = getattr(args, "behavior_preference", None)
+        gene_evidence = getattr(args, "gene_evidence", None)
         generated = ensure_promotion_artifacts(project, job_dir, args.task_id)
         artifacts = promotion_artifact_hashes(job_dir, args.task_id)
         artifact_dir = artifacts["artifact_dir"]
@@ -1964,6 +2114,49 @@ def job_review_promotion_main(args: argparse.Namespace) -> int:
             code = 2
             print(f"Promotion review failed: {args.task_id}")
             print(f"Missing artifacts: {', '.join(missing)}")
+        elif bool(behavior_preference) != bool(gene_evidence):
+            log.append(
+                "promotion_behavior_preference_blocked",
+                {
+                    "task_id": args.task_id,
+                    "error": "behavior_and_heldout_evidence_required_together",
+                    "real_project_modified": False,
+                },
+            )
+            code = 2
+            print(f"Promotion authorization blocked: {args.task_id}")
+            print("Reason: behavior_and_heldout_evidence_required_together")
+        elif behavior_preference and behavior_overlaps_patch(
+            behavior_preference,
+            artifacts["dry_run_diff"].read_text(encoding="utf-8", errors="replace"),
+        ):
+            log.append(
+                "promotion_behavior_preference_blocked",
+                {
+                    "task_id": args.task_id,
+                    "error": "behavior_card_overlaps_patch_text",
+                    "real_project_modified": False,
+                },
+            )
+            code = 2
+            print(f"Promotion authorization blocked: {args.task_id}")
+            print("Reason: behavior_card_overlaps_patch_text")
+        elif behavior_preference and (
+            not task
+            or not isinstance(task.get("recurrence"), dict)
+            or task["recurrence"].get("status") != "assignable"
+        ):
+            log.append(
+                "promotion_behavior_preference_blocked",
+                {
+                    "task_id": args.task_id,
+                    "error": "assignable_recurrence_key_required",
+                    "real_project_modified": False,
+                },
+            )
+            code = 2
+            print(f"Promotion authorization blocked: {args.task_id}")
+            print("Reason: assignable_recurrence_key_required_for_behavior_gene")
         else:
             if args.present_diff and (args.approve_source_promotion or args.attest_reviewed):
                 log.append(
@@ -1995,6 +2188,12 @@ def job_review_promotion_main(args: argparse.Namespace) -> int:
                         str(artifacts["bundle_sha256"]),
                         str(artifacts["dry_run_diff_sha256"]),
                     )
+                    rejection_event = matching_diff_rejection(
+                        events,
+                        args.task_id,
+                        str(artifacts["bundle_sha256"]),
+                        str(artifacts["dry_run_diff_sha256"]),
+                    )
                     if args.approve_source_promotion and presentation_event is None:
                         log.append(
                             "promotion_authorization_blocked",
@@ -2011,7 +2210,47 @@ def job_review_promotion_main(args: argparse.Namespace) -> int:
                         code = 2
                         print(f"Promotion authorization blocked: {args.task_id}")
                         print("Reason: promotion_diff_presentation_required")
+                    elif args.approve_source_promotion and rejection_event is not None:
+                        log.append(
+                            "promotion_authorization_blocked",
+                            {
+                                "task_id": args.task_id,
+                                "error": "promotion_diff_rejected",
+                                "rejection_event_seq": rejection_event["event_seq"],
+                                "bundle_sha256": artifacts["bundle_sha256"],
+                                "dry_run_diff_sha256": artifacts["dry_run_diff_sha256"],
+                                "policy": "a human-rejected artifact hash cannot later be authorized",
+                                "real_project_modified": False,
+                            },
+                        )
+                        code = 2
+                        print(f"Promotion authorization blocked: {args.task_id}")
+                        print("Reason: promotion_diff_rejected")
                     else:
+                        if behavior_preference:
+                            preference_path = artifact_dir / "behavior-preference.json"
+                            write_json(preference_path, behavior_preference)
+                            evidence_path = artifact_dir / "heldout-gene-evidence.json"
+                            write_json(evidence_path, gene_evidence)
+                            log.append(
+                                "promotion_behavior_preference_bound",
+                                {
+                                    "task_id": args.task_id,
+                                    "reviewer_role": "human",
+                                    "reviewer_name": args.reviewer_name,
+                                    "bundle_sha256": artifacts["bundle_sha256"],
+                                    "recurrence_key_sha256": task["recurrence"]["recurrence_key_sha256"],
+                                    "preference": behavior_preference,
+                                    "preference_path": str(preference_path.relative_to(job_dir)),
+                                    "preference_sha256": recurrence_sha256_json(behavior_preference),
+                                    "heldout_evidence": gene_evidence,
+                                    "heldout_evidence_path": str(evidence_path.relative_to(job_dir)),
+                                    "heldout_evidence_sha256": sha256_file(evidence_path),
+                                    "contains_patch_or_source": False,
+                                    "behavior_not_answer_human_attested": True,
+                                    "policy": "reviewer_authored_prefer_behavior_bound_to_authorized_bundle",
+                                },
+                            )
                         authorization = {
                             "task_id": args.task_id,
                             "authorizer_role": "human",
@@ -2089,6 +2328,137 @@ def job_review_promotion_main(args: argparse.Namespace) -> int:
                         code = 0 if args.approve_source_promotion else 2
                         print(f"Promotion human authorization recorded: {args.task_id}")
                         print(f"Authorized for source promotion: {bool(args.approve_source_promotion)}")
+
+        events = read_events(job_dir / "events.jsonl")
+        state = replay(events)
+        plan = materialize_plan_from_events(events, load_plan(job_dir))
+        write_json(job_dir / "plan.json", plan)
+        write_state_snapshot(job_dir / "job.json", state)
+        write_handoff(job_dir, state_to_json(state), plan)
+        return code
+
+
+def job_reject_promotion_main(args: argparse.Namespace) -> int:
+    project = args.project.expanduser().resolve()
+    job_dir = find_job_dir(project, args.job_id)
+    with JobLock(job_dir / ".lock"):
+        events = read_events(job_dir / "events.jsonl")
+        state = replay(events)
+        plan = materialize_plan_from_events(events, load_plan(job_dir))
+        task = next((item for item in plan.get("tasks", []) if item.get("id") == args.task_id), None)
+        artifacts = promotion_artifact_hashes(job_dir, args.task_id)
+        log = JobEventLog(job_dir / "events.jsonl", state.job_id or job_dir.name)
+        presentation = None
+        if not artifacts.get("missing"):
+            presentation = latest_diff_presentation(
+                events,
+                args.task_id,
+                str(artifacts["bundle_sha256"]),
+                str(artifacts["dry_run_diff_sha256"]),
+            )
+        if not task or task.get("status") != "passed":
+            log.append(
+                "promotion_rejection_blocked",
+                {"task_id": args.task_id, "error": "promotion_task_not_passed", "real_project_modified": False},
+            )
+            code = 2
+            print(f"Promotion rejection blocked: {args.task_id}")
+            print("Reason: promotion_task_not_passed")
+        elif artifacts.get("missing"):
+            log.append(
+                "promotion_rejection_blocked",
+                {
+                    "task_id": args.task_id,
+                    "error": "promotion_artifacts_missing",
+                    "missing": artifacts.get("missing"),
+                    "real_project_modified": False,
+                },
+            )
+            code = 2
+            print(f"Promotion rejection blocked: {args.task_id}")
+            print("Reason: promotion_artifacts_missing")
+        elif presentation is None:
+            log.append(
+                "promotion_rejection_blocked",
+                {
+                    "task_id": args.task_id,
+                    "error": "promotion_diff_presentation_required",
+                    "required_event": "promotion_diff_presented",
+                    "bundle_sha256": artifacts["bundle_sha256"],
+                    "dry_run_diff_sha256": artifacts["dry_run_diff_sha256"],
+                    "real_project_modified": False,
+                },
+            )
+            code = 2
+            print(f"Promotion rejection blocked: {args.task_id}")
+            print("Reason: promotion_diff_presentation_required")
+        elif matching_diff_rejection(
+            events,
+            args.task_id,
+            str(artifacts["bundle_sha256"]),
+            str(artifacts["dry_run_diff_sha256"]),
+        ):
+            print(f"Promotion rejection already recorded: {args.task_id}")
+            code = 0
+        else:
+            rejection = {
+                "task_id": args.task_id,
+                "reviewer_role": "human",
+                "reviewer_name": args.reviewer_name,
+                "human_source_promotion_rejected": True,
+                "failure_class": "human_rejects_diff",
+                "error": "human_rejected_presented_diff",
+                "reason": args.reason,
+                "notes": args.notes,
+                "bundle": str(artifacts["patch_bundle"].relative_to(job_dir)),
+                "bundle_sha256": artifacts["bundle_sha256"],
+                "dry_run_diff": str(artifacts["dry_run_diff"].relative_to(job_dir)),
+                "dry_run_diff_sha256": artifacts["dry_run_diff_sha256"],
+                "rollback_manifest": str(artifacts["rollback_manifest"].relative_to(job_dir)),
+                "rollback_manifest_sha256": artifacts["rollback_manifest_sha256"],
+                "presentation_event_seq": presentation["event_seq"],
+                "policy": "human rejection is terminal for the exact presented artifact hashes",
+                "real_project_modified": False,
+            }
+            rejection_path = artifacts["artifact_dir"] / "human-promotion-rejection.json"
+            rejection_path.write_text(json.dumps(rejection, indent=2) + "\n", encoding="utf-8")
+            rejection_event = log.append(
+                "promotion_human_rejected",
+                {
+                    **rejection,
+                    "rejection": str(rejection_path.relative_to(job_dir)),
+                    "rejection_sha256": sha256_file(rejection_path),
+                },
+            )
+            try:
+                current_events = read_events(job_dir / "events.jsonl")
+                exported = export_failed_trace(project, task, current_events, rejection_event)
+                trace_event_type = "central_trace_exported" if exported.get("index_ok") else "central_trace_index_pending"
+                log.append(
+                    trace_event_type,
+                    {
+                        "task_id": args.task_id,
+                        "source_event_seq": rejection_event.seq,
+                        **exported,
+                    },
+                )
+                if not exported.get("index_ok"):
+                    print("Warning: rejection trace is durable but Mumpix indexing is pending; run `wydcode traces sync --project .`")
+            except Exception as exc:  # noqa: BLE001 - local rejection remains authoritative.
+                log.append(
+                    "central_trace_export_failed",
+                    {
+                        "task_id": args.task_id,
+                        "source_event_seq": rejection_event.seq,
+                        "error": str(exc),
+                        "ledger_status": "unknown",
+                        "next_action": "run `wydcode traces sync --project .`",
+                    },
+                )
+                print(f"Warning: rejection trace export failed; run `wydcode traces sync --project .`: {exc}")
+            code = 0
+            print(f"Promotion rejected: {args.task_id}")
+            print("Real project modified: false")
 
         events = read_events(job_dir / "events.jsonl")
         state = replay(events)
@@ -2189,7 +2559,7 @@ def job_promote_main(args: argparse.Namespace) -> int:
             apply_result = promotion_apply_bundle(project, job_dir, args.task_id)
             if apply_result.get("ok"):
                 receipt = apply_result.get("receipt") or {}
-                log.append(
+                promotion_event = log.append(
                     "promotion_applied",
                     {
                         "task_id": args.task_id,
@@ -2203,6 +2573,59 @@ def job_promote_main(args: argparse.Namespace) -> int:
                         "real_project_modified": True,
                     },
                 )
+                fired_event = next(
+                    (
+                        event
+                        for event in reversed(read_events(job_dir / "events.jsonl"))
+                        if event.type == "retrieval_fired" and event.payload.get("task_id") == args.task_id
+                    ),
+                    None,
+                )
+                fired = fired_event.to_json() if fired_event else None
+                if fired:
+                    log.append(
+                        "retrieval_backed_promotion",
+                        {
+                            "task_id": args.task_id,
+                            "retrieval_event_seq": fired.get("seq"),
+                            "retrieval_event_sha256": recurrence_sha256_json(fired),
+                            "gene_id": fired.get("payload", {}).get("gene_id"),
+                            "source_central_event_sha256": fired.get("payload", {}).get("source_central_event_sha256"),
+                            "recurrence_key_sha256": fired.get("payload", {}).get("recurrence_key_sha256"),
+                            "preference_sha256": fired.get("payload", {}).get("preference_sha256"),
+                            "promotion_event_seq": promotion_event.seq,
+                            "promotion_receipt_sha256": apply_result.get("receipt_sha256"),
+                            "classification": "route_fired_and_promoted_not_paired_capability_lift",
+                        },
+                    )
+                try:
+                    export_events = read_events(job_dir / "events.jsonl")
+                    export_result = export_promoted_trace(project, job_dir, task, export_events, promotion_event)
+                    log.append(
+                        "central_trace_exported" if export_result.get("index_ok") else "central_trace_export_partial",
+                        {
+                            "task_id": args.task_id,
+                            **export_result,
+                            "source_of_truth": "cross_project_hash_chained_jsonl",
+                            "mumpix_role": "derived_rebuildable_index",
+                            "retry_required": not export_result.get("index_ok"),
+                        },
+                    )
+                    if not export_result.get("index_ok"):
+                        print("Warning: promotion is durable, but its Mumpix index update failed.")
+                        print("Run `wydcode traces sync --project .` and verify `wydcode traces status` reports zero pending events.")
+                except Exception as exc:  # noqa: BLE001 - promotion already succeeded and must remain successful.
+                    log.append(
+                        "central_trace_export_failed",
+                        {
+                            "task_id": args.task_id,
+                            "error": str(exc)[:1000],
+                            "promotion_remains_applied": True,
+                            "retry_command": "wydcode traces sync --project .",
+                        },
+                    )
+                    print(f"Warning: promotion is durable, but central trace export failed: {exc}")
+                    print("Run `wydcode traces sync --project .` before relying on the cross-project trace index.")
                 code = 0
                 print(f"Promotion applied: {args.task_id}")
                 print(f"Applied files: {receipt.get('applied_count')}")
@@ -2367,12 +2790,14 @@ def job_run_milestone_main(args: argparse.Namespace) -> int:
             shutil.rmtree(runner_dir)
         overlay_dir = runner_dir / "project"
         overlays = overlay_passed_task_artifacts(project, job_dir, plan, overlay_dir)
+        dependency_links = link_existing_dependency_trees(project, overlay_dir) if args.prepare_deps == "none" else []
         log.append(
             "milestone_overlay_written",
             {
                 "milestone_id": milestone_id,
                 "overlay_dir": str(overlay_dir.relative_to(job_dir)),
                 "overlays": overlays,
+                "reused_dependency_trees": dependency_links,
             },
         )
 
@@ -2401,14 +2826,17 @@ def job_run_milestone_main(args: argparse.Namespace) -> int:
                 "dependency_prep": dep_payload,
                 "error": "sandbox_dependency_preparation_failed",
             }
-            log.append("milestone_runner_failed", payload)
+            log.append(
+                "milestone_runner_unavailable",
+                {**payload, "outcome": "infrastructure_unavailable", "execution_reached_test_runner": False},
+            )
             events = read_events(job_dir / "events.jsonl")
             state = replay(events)
             plan = materialize_plan_from_events(events, load_plan(job_dir))
             write_json(job_dir / "plan.json", plan)
             write_state_snapshot(job_dir / "job.json", state)
             write_handoff(job_dir, state_to_json(state), plan)
-            print(f"Milestone runner failed: {milestone_id}")
+            print(f"Milestone runner unavailable: {milestone_id}")
             print("Reason: sandbox_dependency_preparation_failed")
             print(str(dep_payload.get("stderr_tail") or dep_payload.get("stdout_tail") or "")[-2000:])
             return 2
@@ -2437,26 +2865,41 @@ def job_run_milestone_main(args: argparse.Namespace) -> int:
             print(f"Vulnerabilities: {dep_vuln_policy.get('counts')}")
             return 2
 
-        result = subprocess.run(
-            command,
-            cwd=overlay_dir,
-            shell=True,
-            text=True,
-            capture_output=True,
-            timeout=args.timeout_seconds,
-            check=False,
-        )
         output_dir = runner_dir / "logs"
         output_dir.mkdir(parents=True, exist_ok=True)
         stdout_path = output_dir / "stdout.log"
         stderr_path = output_dir / "stderr.log"
-        stdout_path.write_text(result.stdout or "", encoding="utf-8")
-        stderr_path.write_text(result.stderr or "", encoding="utf-8")
+        try:
+            runner_env = os.environ.copy()
+            if args.prepare_deps == "none":
+                # A gate may inspect existing dependencies, but it must not repair or install them implicitly.
+                runner_env["pnpm_config_verify_deps_before_run"] = "warn"
+            result = subprocess.run(
+                command,
+                cwd=overlay_dir,
+                shell=True,
+                text=True,
+                capture_output=True,
+                timeout=args.timeout_seconds,
+                check=False,
+                env=runner_env,
+            )
+            stdout = result.stdout or ""
+            stderr = result.stderr or ""
+            returncode = result.returncode
+            outcome, reached_test_runner, error = classify_gate_process(returncode, stdout, stderr)
+        except subprocess.TimeoutExpired as exc:
+            stdout = str(exc.stdout or "")
+            stderr = str(exc.stderr or "")
+            returncode = 124
+            outcome, reached_test_runner, error = "infrastructure_unavailable", False, "runner_timeout"
+        stdout_path.write_text(stdout, encoding="utf-8")
+        stderr_path.write_text(stderr, encoding="utf-8")
         manifest_after_command = dependency_manifest(overlay_dir)
         payload = {
             "milestone_id": milestone_id,
             "command": command,
-            "returncode": result.returncode,
+            "returncode": returncode,
             "stdout": str(stdout_path.relative_to(job_dir)),
             "stderr": str(stderr_path.relative_to(job_dir)),
             "overlay_dir": str(overlay_dir.relative_to(job_dir)),
@@ -2464,20 +2907,30 @@ def job_run_milestone_main(args: argparse.Namespace) -> int:
             "review_level": review_level,
             "promotion_grade": promotion_grade,
             "dependency_prep": args.prepare_deps,
+            "dependency_auto_repair": False if args.prepare_deps == "none" else None,
+            "reused_dependency_trees": dependency_links,
             "manifest_after_command": manifest_after_command,
+            "outcome": outcome,
+            "execution_reached_test_runner": reached_test_runner,
         }
         if dep_vuln_policy is not None:
             payload["dependency_vulnerability_policy"] = dep_vuln_policy
-        if result.returncode == 0:
+        if outcome == "passed":
             log.append("milestone_runner_passed", payload)
             code = 0
             print(f"Milestone runner passed: {milestone_id}")
+        elif outcome == "infrastructure_unavailable":
+            log.append("milestone_runner_unavailable", {**payload, "error": error})
+            code = 3
+            print(f"Milestone runner unavailable: {milestone_id}")
+            print(f"Reason: {error}")
+            print((stderr or stdout)[-2000:])
         else:
-            log.append("milestone_runner_failed", {**payload, "error": "runner_command_failed"})
+            log.append("milestone_runner_failed", {**payload, "error": error})
             code = 2
             print(f"Milestone runner failed: {milestone_id}")
-            print("Reason: runner_command_failed")
-            print((result.stderr or result.stdout or "")[-2000:])
+            print(f"Reason: {error}")
+            print((stderr or stdout)[-2000:])
 
         events = read_events(job_dir / "events.jsonl")
         state = replay(events)
@@ -2609,7 +3062,98 @@ def job_run_next_main(args: argparse.Namespace) -> int:
                     "prompt_layout": CREATOR_PROMPT_LAYOUT,
                 },
             )
-            messages = build_creator_messages(job_dir, project, task, file_context, retry_feedback)
+            retrieval_mode = str(task.get("retrieval_mode") or "exact")
+            if retrieval_mode == "disabled":
+                retrieval = {"status": "retrieval_disabled_control", "fired": False}
+            else:
+                retrieval = retrieve_validated_behavior(project, task)
+            recurrence = task.get("recurrence") if isinstance(task.get("recurrence"), dict) else {}
+            validated_behavior = None
+            retrieval_selection_sha256 = None
+            retrieval_fired_payload = None
+            base_messages = build_creator_messages(job_dir, project, task, file_context, retry_feedback, None)
+            base_input_tokens_estimate = (len(json.dumps(base_messages, ensure_ascii=True)) + 3) // 4
+            context_budget_tokens = int(creator.get("context_budget_tokens") or 0)
+            reserved_output_tokens = int(creator.get("max_output_tokens") or 0)
+            injection_tokens_estimate = 0
+            if retrieval.get("fired"):
+                gene = retrieval.get("gene") if isinstance(retrieval.get("gene"), dict) else {}
+                validated_behavior = gene.get("preference") if isinstance(gene.get("preference"), dict) else None
+                if validated_behavior is None:
+                    raise RuntimeError("retrieval_fired_without_behavior_preference")
+                injection_tokens_estimate = (len(recurrence_canonical_json(validated_behavior)) + 3) // 4
+                budget_decision = injection_budget_decision(
+                    context_budget_tokens,
+                    reserved_output_tokens,
+                    base_input_tokens_estimate,
+                    injection_tokens_estimate,
+                )
+                if not budget_decision["fits"]:
+                    retrieval = {
+                        **retrieval,
+                        "status": "injection_budget_unavailable",
+                        "fired": False,
+                        "available_injection_tokens": budget_decision["available_injection_tokens"],
+                    }
+                    validated_behavior = None
+                else:
+                    selection = {
+                        "schema_version": 1,
+                        "task_id": task_id,
+                        "mode": retrieval_mode,
+                        "gene_id": gene.get("gene_id"),
+                        "source_central_event_sha256": retrieval.get("source_central_event_sha256"),
+                        "recurrence_key_sha256": gene.get("recurrence_key_sha256"),
+                        "preference": validated_behavior,
+                        "preference_sha256": gene.get("preference_sha256"),
+                        "injection_policy": "prefer_behavior_only_no_patch_or_source",
+                        "paired_control": "rerun the same frozen task with --retrieval disabled",
+                    }
+                    selection_path = artifact_dir / "retrieval-selection.json"
+                    write_json(selection_path, selection)
+                    retrieval_selection_sha256 = sha256_file(selection_path)
+                    retrieval_fired_payload = {
+                            "task_id": task_id,
+                            "mode": retrieval_mode,
+                            "gene_id": gene.get("gene_id"),
+                            "source_central_event_sha256": retrieval.get("source_central_event_sha256"),
+                            "recurrence_key_sha256": gene.get("recurrence_key_sha256"),
+                            "preference_sha256": gene.get("preference_sha256"),
+                            "selection": str(selection_path.relative_to(job_dir)),
+                            "selection_sha256": retrieval_selection_sha256,
+                            "injected_chars": len(recurrence_canonical_json(validated_behavior)),
+                            "injected_tokens_estimate": injection_tokens_estimate,
+                            "base_input_tokens_estimate": base_input_tokens_estimate,
+                            "context_budget_tokens": context_budget_tokens,
+                            "reserved_output_tokens": reserved_output_tokens,
+                            "input_budget_only": True,
+                            "output_cap_unchanged": True,
+                            "paired_control_supported": True,
+                    }
+            log.append(
+                "retrieval_considered",
+                {
+                    "task_id": task_id,
+                    "mode": retrieval_mode,
+                    "status": retrieval.get("status"),
+                    "fired": bool(retrieval.get("fired")),
+                    "match_count": retrieval.get("match_count"),
+                    "project_scope_id": retrieval.get("project_scope_id"),
+                    "recurrence_key_sha256": recurrence.get("recurrence_key_sha256"),
+                    "base_input_tokens_estimate": base_input_tokens_estimate,
+                    "injection_tokens_estimate": injection_tokens_estimate,
+                    "context_budget_tokens": context_budget_tokens,
+                    "reserved_output_tokens": reserved_output_tokens,
+                    "policy": "exact_key_equality_or_abstain_no_approximate_fallback",
+                },
+            )
+            if retrieval_fired_payload:
+                log.append("retrieval_fired", retrieval_fired_payload)
+            messages = (
+                build_creator_messages(job_dir, project, task, file_context, retry_feedback, validated_behavior)
+                if validated_behavior
+                else base_messages
+            )
             request_path = artifact_dir / "creator-request.json"
             request_path.write_text(json.dumps({"messages": messages}, indent=2) + "\n", encoding="utf-8")
             log.append(
@@ -2621,6 +3165,9 @@ def job_run_next_main(args: argparse.Namespace) -> int:
                     "declared_files": task.get("declared_files", []),
                     "context_sources": context_sources,
                     "retry_feedback_count": len(retry_feedback),
+                    "retrieval_status": retrieval.get("status"),
+                    "retrieval_fired": bool(retrieval.get("fired")),
+                    "retrieval_selection_sha256": retrieval_selection_sha256,
                     "prompt_layout": CREATOR_PROMPT_LAYOUT,
                 },
             )
@@ -2756,6 +3303,18 @@ def job_run_next_main(args: argparse.Namespace) -> int:
                 },
             )
 
+            creator_payload, hygiene_changes = preserve_existing_final_newlines(creator_payload, file_context)
+            if hygiene_changes:
+                log.append(
+                    "creator_output_hygiene_normalized",
+                    {
+                        "task_id": task_id,
+                        "changes": hygiene_changes,
+                        "semantic_repair": False,
+                        "policy": "deterministic_existing_file_byte_hygiene_only",
+                    },
+                )
+
             parsed_path = artifact_dir / "creator-output-parsed.json"
             parsed_path.write_text(json.dumps(creator_payload, indent=2) + "\n", encoding="utf-8")
             violations = validate_creator_declared_files(creator_payload, allowed)
@@ -2811,7 +3370,9 @@ def job_run_next_main(args: argparse.Namespace) -> int:
                     "parser_repair": parser_repair,
                 },
             )
-            review_ok, review_errors, review_level, regression_checks = review_creator_sandbox(project, task, written, output_mode, file_context, job_dir)
+            review_ok, review_errors, review_level, regression_checks, infrastructure_errors = review_creator_sandbox(
+                project, task, written, output_mode, file_context, job_dir
+            )
             log.append(
                 "review_completed",
                 {
@@ -2822,8 +3383,33 @@ def job_run_next_main(args: argparse.Namespace) -> int:
                     "review_level": review_level,
                     "output_mode": output_mode,
                     "regression_checks": regression_checks,
+                    "infrastructure_errors": infrastructure_errors,
+                    "outcome": "infrastructure_unavailable" if infrastructure_errors else ("passed" if review_ok else "failed"),
                 },
             )
+            if infrastructure_errors:
+                log.append(
+                    "task_blocked",
+                    {
+                        "task_id": task_id,
+                        "error": "static_checker_unavailable",
+                        "infrastructure_errors": infrastructure_errors,
+                        "attempt": attempt,
+                        "task_wall_ms": elapsed_ms(task_wall_start),
+                        "creator_call_ms": creator_call_ms,
+                        "policy": "a checker that cannot run is infrastructure-unavailable, not evidence that the patch failed",
+                    },
+                )
+                events = read_events(job_dir / "events.jsonl")
+                state = replay(events)
+                plan = materialize_plan_from_events(events, load_plan(job_dir))
+                write_json(job_dir / "plan.json", plan)
+                write_state_snapshot(job_dir / "job.json", state)
+                write_handoff(job_dir, state_to_json(state), plan)
+                print(f"Blocked task: {task_id}")
+                print("Reason: static_checker_unavailable")
+                print("; ".join(infrastructure_errors))
+                return 2
             if not review_ok:
                 log.append(
                     "task_failed",

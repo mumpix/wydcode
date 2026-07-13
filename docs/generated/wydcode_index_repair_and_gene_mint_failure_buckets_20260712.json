@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "receipt_type": "central_index_repair_and_gene_mint_failure_buckets",
+  "date": "2026-07-12",
+  "source_run_receipt": "docs/generated/first_behavior_gene_mint_run_20260712.json",
+  "index_repair": {
+    "hard_stop_resolved": true,
+    "cause": "traces sync retried only job events discoverable from the current project and hid per-event bridge errors behind an aggregate count",
+    "implementation": [
+      "sweep every central-ledger event lacking an index receipt before scanning local jobs",
+      "surface event id, event hash prefix, and bridge error for every failed retry",
+      "recompute the final pending count and fail sync while any event remains pending"
+    ],
+    "before": {
+      "event_count": 18,
+      "indexed_event_count": 15,
+      "pending_index_count": 3,
+      "index_complete": false
+    },
+    "retry_result": {
+      "indexed": 3,
+      "failed": 0,
+      "pending": 0
+    },
+    "after": {
+      "event_count": 18,
+      "indexed_event_count": 18,
+      "pending_index_count": 0,
+      "index_complete": true,
+      "chain_head_sha256": "c22149ec713beed90d30a6f4be3de4cadbf5e385548d9425dd647005ef426c2f",
+      "ledger_sha256": "4502d8a7cb066f651b609cc19d5b111809e586f3c13dfc0ee3ef701c7ecc3a23",
+      "index_receipts_sha256": "16ab6a6ad5ec947d75e495b32f1b5406040a05226f9331e925af35584222a19e",
+      "mumpix_database_sha256": "b8b5053905b694a59a060d64d6964a9ba762df023954ff77896fdf67ae84993e",
+      "mumpix_index_sha256": "e9f2d6405cead74ac21e7c256c029c1b183166cf1a2a7a7a659fc5467be84e6e"
+    }
+  },
+  "failure_buckets": {
+    "attempt_count": 5,
+    "semantic_design_or_review_failures": 3,
+    "output_contract_length_failures": 1,
+    "syntactic_generation_failures": 1,
+    "infrastructure_failures": 0,
+    "hygiene_failures": 0,
+    "review_calibration_failures": 0,
+    "attempts": [
+      {
+        "attempt": 1,
+        "bucket": "semantic_design_or_review_failure",
+        "basis": "suite and held-out probe passed, but review found incomplete assignment coverage and overbroad conditional-prefix rejection",
+        "interpretation": "model design judgment failure; review criterion was explicit and correctly applied"
+      },
+      {
+        "attempt": 2,
+        "bucket": "output_contract_length_failure",
+        "basis": "completion exhausted 8192 tokens and left an unterminated regular expression",
+        "interpretation": "whole-file generation pressure produced a truncated invalid artifact; not evidence about hidden semantic correctness"
+      },
+      {
+        "attempt": 3,
+        "bucket": "semantic_design_or_review_failure",
+        "basis": "suite passed, but keyword search rejected ordinary prose containing language keywords",
+        "interpretation": "model selected an overbroad heuristic contrary to the stated prose-preservation contract"
+      },
+      {
+        "attempt": 4,
+        "bucket": "semantic_design_or_review_failure",
+        "basis": "suite passed, but treating every Python Expr as source rejected prose-shaped names and attributes",
+        "interpretation": "model selected an overbroad AST policy; human rejection was technical, not stylistic"
+      },
+      {
+        "attempt": 5,
+        "bucket": "syntactic_generation_failure",
+        "basis": "normal stop produced a malformed JavaScript declaration regular expression that failed at module import",
+        "interpretation": "model syntax failure caught by the visible gate; no length or infrastructure excuse"
+      }
+    ],
+    "envelope_interpretation": "This regex-and-language-classification target is outside the small locally derivable class that seeded four prior promotions. The run does not falsify Ornith self-seeding on the easier class and does not support relaxing review."
+  },
+  "verification": {
+    "tests": 21,
+    "test_command": "python3.12 -m unittest discover -v",
+    "status": "passed"
+  },
+  "next_run_gate": {
+    "central_index_must_remain_complete": true,
+    "target_class": "small-file locally derivable bug with baseline-red held-out probe",
+    "retrieval_claim_before_gene": "exact abstention only"
+  }
+}

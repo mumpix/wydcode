@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "receipt_type": "wydcode_registry_release",
+  "date": "2026-07-12",
+  "package": "wydcode",
+  "version": "0.4.1",
+  "status": "published_and_byte_verified",
+  "source": {
+    "canonical_commit": "3e434032a88664ac32e74578281e1362aff06c38",
+    "tag": "v0.4.1",
+    "tag_object": "e6a78d9f7259d05e212fe2036c040ecebb8f269e",
+    "source_status": "clean"
+  },
+  "artifact": {
+    "filename": "wydcode-0.4.1.tgz",
+    "files": 41,
+    "packed_bytes": 92500,
+    "unpacked_bytes": 403100,
+    "sha1": "0af3d340a9ed37cc7737c3855239ed198878e9e1",
+    "sha256": "2489b05de96d9710bcdcde324c6a3dcff851639368a6447052da44e82363e069",
+    "integrity": "sha512-MCh16iv5ucUw+G4+YIW0Tk46DQfpHbuhuWk8OGeWTaUhi/inFPgSwFCoMThU80Aby+Gin9xRNOj5hRa43ap6aw==",
+    "license": "BUSL-1.1"
+  },
+  "verification": {
+    "canonical_tests": "22 passed",
+    "installed_artifact_cli_smoke": "passed",
+    "installed_artifact_trace_sync_smoke": "passed",
+    "registry_version": "0.4.1",
+    "registry_sha1_matches": true,
+    "registry_redownload_sha256_matches": true,
+    "registry_redownload_byte_identical": true
+  },
+  "changes": [
+    "central trace sync retries every pending ledger event and surfaces per-event errors",
+    "zero-limit event reads return an empty result",
+    "first retrieval-ready probationary behavior gene is documented",
+    "corpus remains fully indexed with zero pending events"
+  ],
+  "evidence_boundary": {
+    "retrieval_ready_genes": 1,
+    "retrieval_fires": 0,
+    "validated_reuses": 0,
+    "learning_or_capability_lift_claimed": false
+  }
+}

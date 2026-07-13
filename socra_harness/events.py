@@ -27,6 +27,8 @@ class EventLog:
 def read_events(path: Path, limit: int = 200) -> list[dict[str, Any]]:
     if not path.exists():
         return []
+    if limit <= 0:
+        return []
     lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
     out = []
     for line in lines[-limit:]:

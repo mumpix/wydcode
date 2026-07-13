@@ -134,12 +134,14 @@ wydcode fix \
   --declared-file src/plugin/updateLocale/index.js
 ```
 
-Review, approve, and promote:
+Review, then approve and promote or reject:
 
 ```bash
 wydcode review --project ./my-repo
 wydcode approve --project ./my-repo
 wydcode promote --project ./my-repo
+# Or, when the staged patch is wrong:
+wydcode reject --project ./my-repo --reason "Held-out probe fails for nested arrays"
 ```
 
 Important expected behavior:
@@ -147,8 +149,83 @@ Important expected behavior:
 ```text
 review  -> prints the exact dry-run diff and records hashes
 approve -> must be a separate command, bound to the presented diff hash
+reject  -> records a terminal human rejection for that hash and exports its trace
 promote -> the only product command that writes the real source tree
 ```
+
+Every successful promotion, gate-rejected task attempt, and explicit human
+rejection appends a
+content-free trace to the local, cross-project ledger at
+`~/.wydcode/traces/events.jsonl`. MumpixDB maintains a
+rebuildable index of those traces; the hash-chained JSONL remains the source of
+truth. Inspect the growing fix journal or repair a missed export with:
+
+```bash
+wydcode traces status
+wydcode traces sync --project ./my-repo
+```
+
+`traces status` reports both indexed and pending event counts and exits nonzero
+while pending events exist. A trace is
+durable as soon as it reaches the hash-chained JSONL ledger, but it is not
+available in the rebuildable MumpixDB index until the pending count returns to
+zero. Exact recurrence routing reads and verifies the hash-chained source ledger
+directly; it does not trust approximate index results for route selection.
+`traces sync` exits nonzero when any index update remains incomplete.
+
+Trace records contain repository identity, task and model accounting, gate and
+artifact hashes, and changed-file paths. They do not contain source or patch
+content, and they never infer a recurrence family during collection.
+
+### Exact Recurrence Retrieval
+
+Retrieval is exact-or-abstain. It never uses embeddings, model relevance
+scores, thresholds, nearest neighbors, or approximate fallback. A fix opts in
+with a structured card compiled under the frozen four-field grammar:
+
+```bash
+wydcode fix \
+  "A later instance violates the same terminal-state invariant" \
+  --project ./my-repo \
+  --declared-file src/state.js \
+  --recurrence-card recurrence-card.json
+```
+
+After reading a passing diff, a reviewer may bind behavior rather than source
+or patch text. Minting also requires a passing held-out evidence artifact with
+hidden feedback disabled:
+
+```bash
+wydcode approve \
+  --project ./my-repo \
+  --behavior-card behavior-preference.json \
+  --heldout-evidence heldout-evidence.json
+wydcode promote --project ./my-repo
+```
+
+The promotion mints a probationary project-scoped `PREFER` gene only when the
+task gate, full-suite milestone, held-out probe, human authorization, bundle
+hash, repository identity, and exact key all agree. A later task fires only
+when exactly one prior gene has the same complete key. Missing keys, collisions,
+project mismatches, and exact task replays abstain.
+Injection also abstains unless the configured context budget preserves the full
+output cap, the existing prompt, and a fixed safety margin; retrieval never
+borrows output headroom.
+
+For a paired cold control, create the same frozen task in an isolated checkout
+with `--retrieval disabled`. A route fire or retrieval-backed promotion is not
+by itself a capability lift; that claim requires the gene-backed arm to pass
+where its paired cold arm fails under the same budgets and gates.
+
+Examples: [recurrence card](examples/exact-recurrence-card.json),
+[behavior card](examples/behavior-preference-card.json), and
+[held-out evidence](examples/heldout-gene-evidence.json). Existing traces that
+predate this mechanism are not retroactively enriched or treated as genes.
+
+Gate outcomes distinguish a patch failure from a gate that could not execute.
+A syntax or test failure is evidence against the patch. A missing parser,
+compiler, test runner, or dependency is reported as infrastructure unavailable
+and blocks the task without classifying the patch as bad.
 
 Plan-only smoke without a live model:
 
@@ -205,6 +282,8 @@ to pretend every model can fix every bug.
 - The model can see the source files included in its prompt.
 - The model writes staged artifacts under `.socra/`.
 - Product source writes require `review -> approve -> promote`.
+- A reviewed patch can instead end with `reject`; that exact artifact hash can
+  never be approved afterward.
 - Approval is hash-bound to the exact presented diff.
 - `fix` requires the configured local endpoint to be reachable before creating a
   real job.
@@ -225,6 +304,7 @@ These are append-only evidence, not marketing claims.
 | Overnight Day.js run | 2026-07-09 | `qwen2.5-coder:14b` | `human_rejects_diff` | the gate caught a plausible task-green but semantically unsafe fix |
 | Cold yargs run | 2026-07-09 | `qwen2.5-coder:14b` | `bad_fix_gate_red`, subtype `not_a_patch` | advisory prose died at static review before tests or source writes |
 | Scope inference rerun | 2026-07-09 | `qwen2.5-coder:14b` | scope fixed, patch still rejected | inference improved; model quality remained bounded |
+| Acquisition false-negative audit | 2026-07-12 | `ornith-1.0-35b-Q6_K` | frozen `0/10`; repaired tail `4/5` promoted | failure-layer bucketing found a deterministic newline defect in Wydcode, not a pure model ceiling |
 
 Receipt index:
 
@@ -236,6 +316,8 @@ Receipt index:
 - [Overnight Day.js result](docs/generated/overnight_real_repo_run_v1_result.json)
 - [Cold real-issue VM result](docs/generated/cold_real_issue_vm_run_v1_result.json)
 - [Scope inference rerun receipt](docs/generated/scope_inference_after_overnight_arm_a.json)
+- [Frozen acquisition result](docs/generated/ornith35b_acquisition_stopping_result_v1_20260712.json)
+- [Repaired acquisition-tail result](docs/generated/wydcode_final_newline_repair_tail_replication_result_v1_20260712.json)
 - [Moment-to-Day.js transfer writeup](docs/stress_tests/moment_to_dayjs_transfer_writeup.md)
 - [Scope inference v1.1 spec](docs/SCOPE_INFERENCE_V1_1_SPEC.md)
 

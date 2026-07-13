@@ -1,0 +1,12 @@
+{
+  "approach": "Preserve the arithmetic contract while correcting the failing branch.",
+  "invariants_to_preserve": [
+    "Inputs remain immutable and ordinary numeric addition remains unchanged."
+  ],
+  "checks_to_run": [
+    "Exercise positive, negative, and zero operands through the public API."
+  ],
+  "known_nonmatches": [
+    "Do not apply this behavior to multiplication or string concatenation failures."
+  ]
+}

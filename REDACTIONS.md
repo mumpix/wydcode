@@ -6,13 +6,14 @@ derivatives of private originals. Every changed JSON receipt embeds its
 sidecar. Redactions substitute machine paths and maintainer identifiers only.
 They do not alter outcomes, measurements, classifications, or artifact hashes.
 
-Private canonical source commit: `909465605b24dd1c26b8331ac45a67724ed4fb88`
+Private canonical source commit: `3e434032a88664ac32e74578281e1362aff06c38`
 
 Files intentionally omitted from the public snapshot:
 
 - `docs/NAMING_SHORTLIST_V1.md` (private naming deliberation)
 - `docs/launch_post_draft_v1.md` (staged launch copy pending the human gate)
 - `scripts/build_public_snapshot.py` (private publication-boundary tooling)
+- model-tier sweep binding, compiler, rescore, and runner scripts (private evaluation infrastructure)
 
 ## Derivative Manifest
 

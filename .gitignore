@@ -11,6 +11,8 @@ __pycache__/
 *.p12
 *.mobileprovision
 *.log
+docs/stress_tests/generated/dayjs_moment_transfer_v3/server-state.json
+docs/stress_tests/generated/dayjs_moment_transfer_v3/ornith_serve_events_resume.jsonl
 node_modules/
 coverage/
 .pytest_cache/

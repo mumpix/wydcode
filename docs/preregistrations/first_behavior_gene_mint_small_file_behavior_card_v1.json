@@ -1,0 +1,17 @@
+{
+  "approach": "Honor caller-supplied event-history bounds at the boundary while preserving chronological order for positive limits.",
+  "invariants_to_preserve": [
+    "Missing event logs continue to produce an empty result.",
+    "Malformed event lines remain ignored rather than aborting the read.",
+    "Positive limits retain the newest events in their original chronological order."
+  ],
+  "checks_to_run": [
+    "Exercise empty, zero, one, and multi-event bounds.",
+    "Exercise malformed lines mixed with valid events.",
+    "Run the complete repository test suite."
+  ],
+  "known_nonmatches": [
+    "This behavior does not change the hash-chained job event ledger.",
+    "This behavior does not select or inject recurrence genes."
+  ]
+}
