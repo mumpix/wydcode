@@ -23,6 +23,34 @@ held-out reuse, model-weight learning, or cross-domain generalization. The
 `score` command over the archived V1 responses is a source-integrity self-check,
 not an external replication.
 
+## Report Classes
+
+Every live run must self-classify its provenance. The scientific verdict and
+the provenance class are separate fields:
+
+- `self_run`: the package author or an affiliated operator controls the run,
+  including an agent using that operator's hardware, account, or API key. This
+  is useful self-replication and cannot earn the independent-reproduction rung.
+- `platform_attested`: a third-party CI or attested-compute platform publishes
+  the execution logs and hashes, but no unaffiliated principal stakes an
+  authenticated identity on the result. This is stronger chronology and
+  execution evidence than a self-run, but it does not earn the rung.
+- `independent`: an unaffiliated principal chooses to run or authorize the
+  package and takes responsibility for the published report. An agent may be
+  that principal's tooling. The report remains identity-asserted until it is
+  separately signed or otherwise bound to an authenticated principal.
+
+The runner records the selected class but cannot prove independence. A passing
+`independent` report becomes milestone-eligible only after its principal binding
+is verified outside this package.
+
+An agent operated by the package author is still `self_run`, regardless of how
+fresh its context is. A cold agent can audit whether these instructions are
+self-contained; that is an epistemic-stranger usability audit, not reproduction
+evidence and not an independent principal. If an unaffiliated person uses an
+agent on their own authority and binds their identity to the result, the person
+is the principal and the agent is only their tooling.
+
 ## Frozen Target
 
 - Model alias: `ornith-1.0-35b-Q6_K.gguf`
@@ -36,8 +64,56 @@ not an external replication.
 - Required stable families: `3/10`
 
 The model file is not included. Obtain the exact bytes independently and verify
-the hash before serving them. Configure the local endpoint to expose the exact
-model alias above and to support llama.cpp GBNF grammar requests.
+the hash before serving them. The frozen file is published at:
+
+```text
+https://huggingface.co/deepreinforce-ai/Ornith-1.0-35B-GGUF/resolve/main/ornith-1.0-35b-Q6_K.gguf
+```
+
+The file is approximately 28.5 GB. The original run used Apple Silicon with
+48 GB unified memory; that is descriptive hardware context, not a requirement
+for a canonical-level reproduction. Budget at least 35 GB of free storage for
+the model, runtime, and report artifacts. Python 3.9 or newer is required.
+
+Build `llama-server` with CMake and a C/C++ toolchain at the pinned upstream
+revision corresponding to the archived V1 server fingerprint:
+
+```bash
+git clone https://github.com/ggml-org/llama.cpp.git
+cd llama.cpp
+git checkout 45cac7ca703fb9085eae62b9121fca01d20177f6
+cmake -B build
+cmake --build build --config Release --target llama-server
+```
+
+Then launch a single local slot in one terminal:
+
+```bash
+./build/bin/llama-server \
+  --model /absolute/path/to/ornith-1.0-35b-Q6_K.gguf \
+  --alias ornith-1.0-35b-Q6_K.gguf \
+  --host 127.0.0.1 \
+  --port 8080 \
+  --ctx-size 8192 \
+  --parallel 1 \
+  --jinja
+```
+
+The runner accepts a different `llama-server` build because cross-hardware
+canonical reproduction is the required layer. It hashes both supplied files and
+checks the endpoint's served alias. The OpenAI-compatible API does not attest
+that the endpoint process loaded those exact paths; independent or
+platform-attested reports must publish their launch log alongside `report.json`.
+
+The canonical public package path is:
+
+```text
+https://github.com/mumpix/wydcode/tree/main/docs/reproduction/v1-control
+```
+
+A detached copy's internal manifest proves consistency, not origin. Authenticate
+it by comparing the full manifest SHA-256 with the digest published by a named
+repository commit or release before running it.
 
 ## Verify Package Bytes
 
@@ -56,7 +132,7 @@ Expected shape:
 ## Run the Reproduction
 
 Start a local OpenAI-compatible endpoint whose base path ends in `/v1`. Then
-run:
+run from a fresh output path that does not already contain files:
 
 ```bash
 python3 run_reproduction.py run \
@@ -64,13 +140,25 @@ python3 run_reproduction.py run \
   --model-file /path/to/ornith-1.0-35b-Q6_K.gguf \
   --runtime-file /path/to/llama-server \
   --output-dir ./external-v1-result \
+  --report-class independent \
   --replicator-label your-public-label \
-  --hardware-label your-hardware-description
+  --hardware-label your-hardware-description \
+  --identity-evidence-uri https://example.org/your-signed-report \
+  --identity-evidence-sha256 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
 ```
 
-The runner verifies the package, hashes the full model and runtime files,
-checks the served model identity, sends the 30 frozen payloads sequentially,
-archives every raw response, and writes `external-v1-result/report.json`.
+For `platform_attested`, replace the report class and provide an absolute HTTPS
+`--attestation-uri` pointing to the public CI, transparency, or TEE record plus
+`--attestation-sha256` binding the cited evidence bytes. Identity evidence, when
+supplied, likewise requires an absolute HTTPS URI and `--identity-evidence-sha256`.
+The runner validates syntax and binding fields; it does not fetch or authenticate
+the cited evidence. A self-run needs neither pair.
+
+The runner verifies the package, requires a new or empty output directory,
+hashes the full model and runtime files, checks the served model identity, sends
+the 30 frozen payloads sequentially, archives every successfully parsed raw JSON
+response, and writes `external-v1-result/report.json`. A transport failure or
+invalid response envelope may leave no response body for that cell.
 
 Required success:
 
@@ -82,18 +170,41 @@ v1_control_replicated_canonical
 `infrastructure_unavailable` means the required comparison was not completed.
 Neither outcome may be rewritten as the other.
 
+Validate the generated report before publication:
+
+```bash
+python3 run_reproduction.py verify-report \
+  --report ./external-v1-result/report.json \
+  --responses-dir ./external-v1-result/responses
+```
+
+The runner applies structural and cross-field checks before its atomic write.
+The explicit command additionally recomputes every cell, metric, family result,
+and verdict from the 30 archived response envelopes. It therefore detects both
+later report tampering and a summary that is not bound to the published evidence.
+
+Errors before report generation, such as a missing model file, wrong model hash,
+nonlocal endpoint, nonempty output directory, or incomplete provenance fields,
+exit with code `2` and do not create experimental evidence.
+
 ## Publish a Result
 
 Publish these items together:
 
 - `report.json`;
 - the package manifest SHA-256;
-- the source repository commit;
+- the public `wydcode` repository commit containing this package;
 - the runtime binary SHA-256 and hardware description; and
-- the archived response directory, unless local policy prohibits it.
+- the exact server launch log; and
+- the complete archived response directory.
+
+Without the response directory, recipients can authenticate a signed assertion
+but cannot independently reconstruct the report's scientific verdict.
 
 The `replicator_label` is an asserted label. It does not authenticate identity
 unless the resulting report is separately signed through an authenticated key.
+The report's `independent_reproduction_milestone` field therefore never treats
+the self-selected provenance class alone as proof of independence.
 
 ## Source-Archive Self-Check
 
@@ -107,3 +218,5 @@ python3 run_reproduction.py score \
 ```
 
 That command must not be represented as independent reproduction evidence.
+It requires the full source repository; it is intentionally unavailable from a
+detached five-file package.

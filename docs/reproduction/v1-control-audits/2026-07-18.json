@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "receipt_type": "epistemic_stranger_usability_audit",
+  "package_id": "rlp-v1-control-canonical-reproduction-v1",
+  "audit_date": "2026-07-18",
+  "operator_relationship": "package_author",
+  "provenance_class": "self_run",
+  "audit_scope": "fresh_context_agent_usability_only",
+  "independent_reproduction_evidence": false,
+  "model_calls": 0,
+  "network_access": false,
+  "package_manifest_sha256": "341766d534595c3795f5577c894fedecb83dd97067ce2a94c8903a4c5b131f43",
+  "completed_audits": [
+    {
+      "ordinal": 1,
+      "verdict": "self_contained_fail",
+      "finding": "Exact model acquisition, runtime construction, storage and Python prerequisites, stale-output handling, provenance requirements, and package-origin guidance were incomplete."
+    },
+    {
+      "ordinal": 2,
+      "verdict": "self_contained_fail",
+      "finding": "Labels and evidence URIs were weakly validated, report semantics were not enforced, the runtime revision moved, and detached-package authentication was underspecified."
+    },
+    {
+      "ordinal": 3,
+      "verdict": "self_contained_fail",
+      "finding": "A structurally consistent report could be fabricated without reconstruction from the frozen response evidence."
+    },
+    {
+      "ordinal": 4,
+      "verdict": "self_contained_fail",
+      "finding": "Some invalid URI and digest relationships failed only after model hashing or calls, and the schema omitted the identity-digest-to-URI direction."
+    },
+    {
+      "ordinal": 5,
+      "verdict": "self_contained_pass",
+      "finding": "No blocker remained after package, provenance-preflight, response-reconstruction, schema, verdict, scope, and cold-agent provenance checks."
+    }
+  ],
+  "final_checks": {
+    "package_files": 5,
+    "frozen_requests_verified": 30,
+    "provenance_relations_checked_before_model_contact": true,
+    "nonempty_output_rejected_before_model_contact": true,
+    "report_reconstructed_from_response_bytes": true,
+    "cold_agent_distinguished_from_independent_principal": true
+  },
+  "limitations": [
+    "The audit was operated by the package author and is not independent reproduction.",
+    "Evidence URI and digest fields bind asserted artifacts but the runner does not fetch or authenticate them.",
+    "The endpoint API attests a served alias, not the process paths of the supplied model and runtime files.",
+    "The bundled verifier enforces scientific cross-field invariants that JSON Schema alone cannot express."
+  ],
+  "milestone_effect": "none_55_percent_rung_remains_unearned"
+}

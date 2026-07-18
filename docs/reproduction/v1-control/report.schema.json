@@ -9,6 +9,8 @@
     "package_id",
     "package_manifest_sha256",
     "scope",
+    "report_class",
+    "report_class_scope",
     "replicator",
     "environment",
     "metrics",
@@ -16,14 +18,131 @@
     "cells",
     "verdict",
     "required_replication_passed",
+    "independent_reproduction_milestone",
     "claim_boundary"
   ],
   "properties": {
     "schema_version": { "const": 1 },
     "receipt_type": { "const": "v1_control_canonical_reproduction_report" },
     "package_id": { "const": "rlp-v1-control-canonical-reproduction-v1" },
-    "package_manifest_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "package_manifest_sha256": { "$ref": "#/$defs/sha256" },
     "scope": { "enum": ["external_reproduction", "source_archive_self_check"] },
+    "report_class": { "enum": ["self_run", "platform_attested", "independent"] },
+    "report_class_scope": { "type": "string", "minLength": 1 },
+    "replicator": {
+      "type": "object",
+      "required": [
+        "label",
+        "identity_scope",
+        "hardware_label",
+        "platform_attestation_uri",
+        "platform_attestation_sha256",
+        "identity_evidence_uri",
+        "identity_evidence_sha256"
+      ],
+      "properties": {
+        "label": { "$ref": "#/$defs/nonblank" },
+        "identity_scope": { "const": "asserted_label_not_authenticated_identity" },
+        "hardware_label": { "$ref": "#/$defs/nonblank" },
+        "platform_attestation_uri": { "$ref": "#/$defs/nullableHttpsUri" },
+        "platform_attestation_sha256": {
+          "anyOf": [{ "$ref": "#/$defs/sha256" }, { "type": "null" }]
+        },
+        "identity_evidence_uri": { "$ref": "#/$defs/nullableHttpsUri" },
+        "identity_evidence_sha256": {
+          "anyOf": [{ "$ref": "#/$defs/sha256" }, { "type": "null" }]
+        }
+      },
+      "additionalProperties": false
+    },
+    "environment": {
+      "type": "object",
+      "required": [
+        "model_id",
+        "model_sha256",
+        "required_model_sha256",
+        "model_hash_matches",
+        "runtime_sha256",
+        "endpoint_binding_scope",
+        "baseline_llama_server_sha256",
+        "baseline_runtime_bundle_sha256",
+        "baseline_runtime_matches"
+      ],
+      "properties": {
+        "model_id": { "$ref": "#/$defs/nonblank" },
+        "model_sha256": { "anyOf": [{ "$ref": "#/$defs/sha256" }, { "type": "null" }] },
+        "required_model_sha256": { "$ref": "#/$defs/sha256" },
+        "model_hash_matches": { "type": ["boolean", "null"] },
+        "runtime_sha256": { "anyOf": [{ "$ref": "#/$defs/sha256" }, { "type": "null" }] },
+        "endpoint_binding_scope": { "$ref": "#/$defs/nonblank" },
+        "baseline_llama_server_sha256": { "$ref": "#/$defs/sha256" },
+        "baseline_runtime_bundle_sha256": { "$ref": "#/$defs/sha256" },
+        "baseline_runtime_matches": { "type": ["boolean", "null"] }
+      },
+      "additionalProperties": false
+    },
+    "metrics": {
+      "type": "object",
+      "required": [
+        "expected_calls",
+        "available_responses",
+        "canonical_signature_matches",
+        "family_stability_matches",
+        "observed_stable_family_count",
+        "content_byte_identity_matches_optional"
+      ],
+      "properties": {
+        "expected_calls": { "const": 30 },
+        "available_responses": { "type": "integer", "minimum": 0, "maximum": 30 },
+        "canonical_signature_matches": { "type": "integer", "minimum": 0, "maximum": 30 },
+        "family_stability_matches": { "type": "integer", "minimum": 0, "maximum": 10 },
+        "observed_stable_family_count": { "type": "integer", "minimum": 0, "maximum": 10 },
+        "content_byte_identity_matches_optional": { "type": "integer", "minimum": 0, "maximum": 30 }
+      },
+      "additionalProperties": false
+    },
+    "families": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "required": ["family_id", "stable", "expected_stable", "matches_v1"],
+        "properties": {
+          "family_id": { "$ref": "#/$defs/nonblank" },
+          "stable": { "type": "boolean" },
+          "expected_stable": { "type": "boolean" },
+          "matches_v1": { "type": "boolean" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "cells": {
+      "type": "array",
+      "minItems": 30,
+      "maxItems": 30,
+      "items": {
+        "type": "object",
+        "required": ["sequence", "family_id", "ordinal", "request_sha256", "available"],
+        "properties": {
+          "sequence": { "type": "integer", "minimum": 1, "maximum": 30 },
+          "family_id": { "$ref": "#/$defs/nonblank" },
+          "ordinal": { "type": "integer", "minimum": 1, "maximum": 3 },
+          "request_sha256": { "$ref": "#/$defs/sha256" },
+          "available": { "type": "boolean" },
+          "error": { "type": "string" },
+          "response_path": { "type": "string" },
+          "response_sha256": { "$ref": "#/$defs/sha256" },
+          "content_sha256": { "$ref": "#/$defs/sha256" },
+          "parsed_action_sha256": { "anyOf": [{ "$ref": "#/$defs/sha256" }, { "type": "null" }] },
+          "observed": { "type": "object" },
+          "expected": { "type": "object" },
+          "canonical_signature_match": { "type": "boolean" },
+          "content_byte_identical_to_v1": { "type": "boolean" }
+        },
+        "additionalProperties": false
+      }
+    },
     "verdict": {
       "enum": [
         "v1_control_replicated_canonical",
@@ -32,8 +151,151 @@
       ]
     },
     "required_replication_passed": { "type": "boolean" },
-    "families": { "type": "array", "minItems": 10, "maxItems": 10 },
-    "cells": { "type": "array", "minItems": 30, "maxItems": 30 }
+    "independent_reproduction_milestone": {
+      "type": "object",
+      "required": ["status", "authenticated_principal_required", "note"],
+      "properties": {
+        "status": {
+          "enum": [
+            "not_eligible_self_run",
+            "not_eligible_platform_attested",
+            "pending_passing_verdict",
+            "pending_authenticated_principal_binding"
+          ]
+        },
+        "authenticated_principal_required": { "const": true },
+        "note": { "$ref": "#/$defs/nonblank" }
+      },
+      "additionalProperties": false
+    },
+    "claim_boundary": { "$ref": "#/$defs/nonblank" },
+    "infrastructure_error": { "type": "string", "minLength": 1 }
   },
-  "additionalProperties": true
+  "allOf": [
+    {
+      "if": { "properties": { "verdict": { "const": "v1_control_replicated_canonical" } }, "required": ["verdict"] },
+      "then": { "properties": { "required_replication_passed": { "const": true } } },
+      "else": { "properties": { "required_replication_passed": { "const": false } } }
+    },
+    {
+      "if": { "properties": { "report_class": { "const": "self_run" } }, "required": ["report_class"] },
+      "then": {
+        "properties": {
+          "replicator": {
+            "properties": {
+              "platform_attestation_uri": { "type": "null" },
+              "platform_attestation_sha256": { "type": "null" }
+            }
+          },
+          "independent_reproduction_milestone": {
+            "properties": { "status": { "const": "not_eligible_self_run" } }
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "report_class": { "const": "independent" } }, "required": ["report_class"] },
+      "then": {
+        "properties": {
+          "replicator": {
+            "properties": {
+              "platform_attestation_uri": { "type": "null" },
+              "platform_attestation_sha256": { "type": "null" }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "report_class": { "const": "platform_attested" } }, "required": ["report_class"] },
+      "then": {
+        "properties": {
+          "replicator": {
+            "properties": {
+              "platform_attestation_uri": { "$ref": "#/$defs/httpsUri" },
+              "platform_attestation_sha256": { "$ref": "#/$defs/sha256" }
+            }
+          },
+          "independent_reproduction_milestone": {
+            "properties": { "status": { "const": "not_eligible_platform_attested" } }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "report_class": { "const": "independent" },
+          "required_replication_passed": { "const": true }
+        },
+        "required": ["report_class", "required_replication_passed"]
+      },
+      "then": {
+        "properties": {
+          "independent_reproduction_milestone": {
+            "properties": { "status": { "const": "pending_authenticated_principal_binding" } }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "report_class": { "const": "independent" },
+          "required_replication_passed": { "const": false }
+        },
+        "required": ["report_class", "required_replication_passed"]
+      },
+      "then": {
+        "properties": {
+          "independent_reproduction_milestone": {
+            "properties": { "status": { "const": "pending_passing_verdict" } }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "replicator": {
+            "properties": { "identity_evidence_uri": { "type": "string" } },
+            "required": ["identity_evidence_uri"]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "replicator": {
+            "properties": { "identity_evidence_sha256": { "$ref": "#/$defs/sha256" } }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "replicator": {
+            "properties": { "identity_evidence_sha256": { "type": "string" } },
+            "required": ["identity_evidence_sha256"]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "replicator": {
+            "properties": { "identity_evidence_uri": { "$ref": "#/$defs/httpsUri" } }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "nonblank": { "type": "string", "pattern": ".*\\S.*" },
+    "httpsUri": { "type": "string", "format": "uri", "pattern": "^https://" },
+    "nullableHttpsUri": {
+      "anyOf": [{ "$ref": "#/$defs/httpsUri" }, { "type": "null" }]
+    }
+  },
+  "additionalProperties": false
 }
