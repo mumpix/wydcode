@@ -18,6 +18,19 @@ parties as a commercial hosted service. Each version converts to Apache-2.0 on
 the earlier of its stated Change Date or four years after its first public BUSL
 distribution. This release's Change Date is 2030-07-09. See [LICENSE](LICENSE).
 
+## External V1 Reproduction
+
+The [V1 control canonical-reproduction package](docs/reproduction/v1-control/README.md)
+contains 30 frozen OpenAI-compatible request payloads, the expected canonical
+action and family-stability vector, a fail-closed runner, and a machine-readable
+report schema. It requires the exact Ornith-35B model bytes but permits an
+identified alternate runtime; canonical-hash and verdict-level agreement are
+required, while raw response-byte identity is reported only as a diagnostic.
+
+The package is ready for an independent party to run. Its checked-in
+source-archive self-check is not external replication evidence and does not, by
+itself, satisfy the program's independent-reproduction milestone.
+
 ## 90-Second Check
 
 Prerequisites:

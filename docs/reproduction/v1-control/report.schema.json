@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mumpixdb.com/schemas/v1-control-external-reproduction-report.json",
+  "title": "V1 control external reproduction report",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "receipt_type",
+    "package_id",
+    "package_manifest_sha256",
+    "scope",
+    "replicator",
+    "environment",
+    "metrics",
+    "families",
+    "cells",
+    "verdict",
+    "required_replication_passed",
+    "claim_boundary"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "receipt_type": { "const": "v1_control_canonical_reproduction_report" },
+    "package_id": { "const": "rlp-v1-control-canonical-reproduction-v1" },
+    "package_manifest_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "scope": { "enum": ["external_reproduction", "source_archive_self_check"] },
+    "verdict": {
+      "enum": [
+        "v1_control_replicated_canonical",
+        "v1_control_not_replicated_canonical",
+        "infrastructure_unavailable"
+      ]
+    },
+    "required_replication_passed": { "type": "boolean" },
+    "families": { "type": "array", "minItems": 10, "maxItems": 10 },
+    "cells": { "type": "array", "minItems": 30, "maxItems": 30 }
+  },
+  "additionalProperties": true
+}
